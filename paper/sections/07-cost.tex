@@ -1,0 +1,24 @@
+\section{Quality, observed cost, and supporting F1 evidence}
+\label{sec:cost}
+\subsection{Parameter savings and elapsed time measure different trade-offs}
+Figure~\ref{fig:cost} displays all 162 runs against parameter count and measured training wall time. The different host runtime regimes remain visible after applying the same read/write variants. At width 256, residual-controller operations, normalization, and repeated small tensor operations can materially affect elapsed time. The recorded cost includes periodic validation, saving, and diagnostics, which are important components of the actual experimental workload.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{generated/quality_cost.pdf}
+\caption{Independent T1 test CE and original measured cost for all 162 AT1 runs. Each point is a seed. Parameter counts reflect the retained architecture, including terminal pruning where applicable. Runtime includes validation, saving, and diagnostics. These observations describe the tested implementation and experimental workload.}
+\label{fig:cost}
+\end{figure}
+
+For separate-read models, full output projections increase recorded total training time over shared outputs by approximately 5.2\% in HC, 2.4\% in mHC, and 5.0\% in GR. The low-rank output versions add approximately 7.6\%, 3.7\%, and 7.5\%, respectively. Consequently, full outputs are slightly faster than the tested low-rank implementation despite their larger parameter count. This distinction makes it useful to consider storage, matrix structure, and implementation overhead separately when evaluating a low-rank design.
+
+Full outputs thus offer a favorable measured quality/cost position, while low-rank branches retain a parameter-storage advantage. Kernel fusion, wider matrices, different batch sizes, and decoding workloads may change these relative overheads; the present measurements establish a small-model implementation reference.
+
+The separate T1 sweep took 22.254 hours of scoring (22.460 hours including per-job overhead). These evaluation times are recorded independently and are excluded from the training-time axis. The preceding development scoring sweep took 22.190 hours. Inference or training throughput comparisons would require their own matched workloads.
+
+\subsection{F1: holdout support for a write-organization choice}
+F1 provides a complementary result at a larger token budget and, for its primary comparisons, greater depth. Balanced FFN broadcasting at 32 layers improves holdout CE over the full-width single-stream baseline by $0.034529$ nats on average. The accepted F1 analysis reports an improvement interval $[0.027214,0.041843]$ and Holm-adjusted $p=0.002415$. Relative to independent FFNs, the improvement is $0.023693$, with interval $[0.010377,0.037009]$ and adjusted $p=0.008319$. MUDD has the lowest descriptive F1 mean holdout CE, $3.189126$.
+
+F1's gated-broadcast intervention supplies another example of learned dependence on writing. Replacing trained dynamic gates by fixed constants raises development CE by approximately $0.074$--$0.080$ across seeds; replacing them by ones raises it by $0.409$--$0.463$. The finding is aligned with the AT1 intervention theme: a trained network can make use of the details of its write operation. The two experiments vary different components and are presented under their own protocols.
+
+F1's prescribed comparisons and holdout evidence complement AT1's architectural decomposition, T1's new-text evaluation, and the fixed-model dependency measurements, each under its own protocol.
+

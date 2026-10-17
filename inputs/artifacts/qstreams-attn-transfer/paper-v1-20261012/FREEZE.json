@@ -1,0 +1,31 @@
+{
+  "version": "v1",
+  "at": "2026-10-12T10:19:47.466589+00:00",
+  "pid": 33816,
+  "scope": "Accepted AT1 162 and separate F1 only; frozen before additional offline analyses and new mechanism execution",
+  "files": {
+    "main.pdf": "dee2d0881c5fd8fd99722e5d62ea8669ef5b7e781a8cdc5a8d7445f7815f7df9",
+    "main.tex": "9bcedd2af7ca793b80012cca77056fafd95d6376997ffd04b4ddba0d406f5409",
+    "references.bib": "25388945ca6b794cf7c7d327b6badb1f3dbb6f73007c0a211046264725905edd",
+    "claims-zh.md": "8c7ad10cc3f07ca8eba7b98443c4783a2d11a73bd01c630b2e3b8705ed6ce33a",
+    "independent-evidence-review.json": "db8ba3c4e0c7fa94bcdd1f9d8f48428a8ebef4c7264334fceb38dd39ad04543f",
+    "visual-review.json": "7a2c697ec07a2a74e28bbb6da68b271213e22eb93e224a5fc519aef9542e31d6",
+    "generated/architecture.pdf": "40ebf93059912a69be75394a7205bf4f0fbd9025375468b1776398d270e32aa0",
+    "generated/architecture.png": "edc6e32f5df8e5729f474b02abf77076cf7ebbac7724e068593145f56f029ced",
+    "generated/full_table.tex": "d2d142dd390267f986230a8c899ce30a9b0faf1a2b607a2e1f17e7df448e14e3",
+    "generated/paired_effects.pdf": "63e2d4cfc6d02151d7672eebea6c1ff6cb68923dae7891bc7ff36fc9f3f2631e",
+    "generated/paired_effects.png": "fa7bb91a7a64c46a04cdfa8a928a29f0308264167ff41b3eada6d88f0edfe24a",
+    "generated/paper-data.json": "cc7ecb3d65e49c590884b7107f810310a38342820b22a4f3e751018dc9cca594",
+    "generated/quality_cost.pdf": "a667bf850b1af7a620761b995b806ed9f424b7d31ec72afe5915840ec8f54037",
+    "generated/quality_cost.png": "316c159c720070136f62a9a79c6ad646ccc7121da33f095b3c9b50fc97f576cb",
+    "generated/readout_interaction.pdf": "e5adc3171f356d1329fe15d543f09ac85145586b27c995b71cbf2680f66e322c",
+    "generated/readout_interaction.png": "ecbfc4e9f53f4858dfd188d2e18d1e9db59ff65eb832c7203f272e8f5c3ae096",
+    "source/build.py": "49ef8de4b8f2663706cb9f95c016bfc171bdba320e0975990004641613baa4bf",
+    "source/build_evidence.py": "43b44a3612e0bed6f1317ca8a21ee0afcb455d30254a81e52b6ebfea2f0a4d83",
+    "source/claims-zh.md": "8c7ad10cc3f07ca8eba7b98443c4783a2d11a73bd01c630b2e3b8705ed6ce33a",
+    "source/main.tex": "9bcedd2af7ca793b80012cca77056fafd95d6376997ffd04b4ddba0d406f5409",
+    "source/README.md": "fe7d4862cb94ee53f4583fab612836e84f1ae9de8fad9a5cc73423fd518c30f4",
+    "source/references.bib": "25388945ca6b794cf7c7d327b6badb1f3dbb6f73007c0a211046264725905edd",
+    "source/review_evidence.py": "e78254d5177cb8d2d1e152841237bd24080e0d1fcfed86a19038d7df0148bacd"
+  }
+}

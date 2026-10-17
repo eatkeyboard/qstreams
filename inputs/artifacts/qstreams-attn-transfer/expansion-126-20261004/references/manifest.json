@@ -1,0 +1,33 @@
+{
+  "captured_utc": "2026-10-04T03:12:52.722256+00:00",
+  "purpose": "read-only primary-source archive; not imported or executed",
+  "files": [
+    {
+      "repo": "MoonshotAI/Attention-Residuals",
+      "commit": "85e22310fe5ee860b4a023de312d791de8a5a5e6",
+      "source_path": "README.md",
+      "url": "https://raw.githubusercontent.com/MoonshotAI/Attention-Residuals/85e22310fe5ee860b4a023de312d791de8a5a5e6/README.md",
+      "local_path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\expansion-126-20261004\\references\\MoonshotAI__Attention-Residuals__README.md",
+      "bytes": 5997,
+      "sha256": "c7eea370100a97524225ce6af5b493bd02e84021183470ecf2c4055696ce7ae7"
+    },
+    {
+      "repo": "LUMIA-Group/Depth-Attention",
+      "commit": "9d7496963c780ab8c15cf03f7b8424d4d54bcca3",
+      "source_path": "README.md",
+      "url": "https://raw.githubusercontent.com/LUMIA-Group/Depth-Attention/9d7496963c780ab8c15cf03f7b8424d4d54bcca3/README.md",
+      "local_path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\expansion-126-20261004\\references\\LUMIA-Group__Depth-Attention__README.md",
+      "bytes": 11507,
+      "sha256": "9834ddb12705103ede75b99dc4cc64209495d7740160b6992be52c366d5083ab"
+    },
+    {
+      "repo": "LUMIA-Group/Depth-Attention",
+      "commit": "9d7496963c780ab8c15cf03f7b8424d4d54bcca3",
+      "source_path": "src/llamafactory/model/modeling/modeling_llama_depth_attention.py",
+      "url": "https://raw.githubusercontent.com/LUMIA-Group/Depth-Attention/9d7496963c780ab8c15cf03f7b8424d4d54bcca3/src/llamafactory/model/modeling/modeling_llama_depth_attention.py",
+      "local_path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\expansion-126-20261004\\references\\LUMIA-Group__Depth-Attention__src__llamafactory__model__modeling__modeling_llama_depth_attention.py",
+      "bytes": 150891,
+      "sha256": "1c42dd09631519c5d3767c4cca9002b256c4da02e997ea432272f3395f740e33"
+    }
+  ]
+}

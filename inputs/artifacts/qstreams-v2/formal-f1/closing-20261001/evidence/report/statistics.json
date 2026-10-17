@@ -1,0 +1,2832 @@
+{
+  "at": "2026-09-30T20:28:42.965655+00:00",
+  "costs": [
+    {
+      "condition": "L32_B",
+      "label": "32层·标准单流",
+      "parameters": 33374464,
+      "peak_allocated_bytes": 12723624448,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 266906687623921664,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 168100.34003027398,
+      "training_seconds_including_overhead": 5948.715248404071
+    },
+    {
+      "condition": "L32_B_FULL",
+      "label": "32层·等资源加宽单流",
+      "parameters": 39469312,
+      "peak_allocated_bytes": 14383389184,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 303475082859118592,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 160202.1294440031,
+      "training_seconds_including_overhead": 6241.9960300810635
+    },
+    {
+      "condition": "L32_F_B_bal",
+      "label": "32层·四流均分·广播",
+      "parameters": 39469312,
+      "peak_allocated_bytes": 11295542272,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 303475082859118592,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 86374.39290968096,
+      "training_seconds_including_overhead": 11577.286071876064
+    },
+    {
+      "condition": "L32_F_I_bal",
+      "label": "32层·四流均分·独立",
+      "parameters": 39469312,
+      "peak_allocated_bytes": 11296066560,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 303475082859118592,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 86656.79243224052,
+      "training_seconds_including_overhead": 11539.55769574456
+    },
+    {
+      "condition": "L32_F_G_bal",
+      "label": "32层·四流均分·门控广播",
+      "parameters": 39493213,
+      "peak_allocated_bytes": 17180162048,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": false,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 303617928153006080,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 44856.22002911091,
+      "training_seconds_including_overhead": 22293.029937677085
+    },
+    {
+      "condition": "L32_HC",
+      "label": "32层·动态 HC 适配",
+      "parameters": 33507200,
+      "peak_allocated_bytes": 22488751616,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": false,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 271625190234914816,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 57862.227441883435,
+      "training_seconds_including_overhead": 17282.10440920852
+    },
+    {
+      "condition": "L32_MHC",
+      "label": "32层·mHC 适配",
+      "parameters": 34949056,
+      "peak_allocated_bytes": 21575540224,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": false,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 278702944151404544,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 19466.43624101125,
+      "training_seconds_including_overhead": 51369.497920388356
+    },
+    {
+      "condition": "L32_GR",
+      "label": "32层·GR 适配",
+      "parameters": 37880064,
+      "peak_allocated_bytes": 19841457664,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 294431286188048384,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 81507.61446490527,
+      "training_seconds_including_overhead": 12268.559969088063
+    },
+    {
+      "condition": "L32_MUDD",
+      "label": "32层·MUDDFormer 深窄适配",
+      "parameters": 34178641,
+      "peak_allocated_bytes": 21496299520,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 274760034847293440,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 91528.35211484591,
+      "training_seconds_including_overhead": 10925.369384398684
+    },
+    {
+      "condition": "L16_B_FULL",
+      "label": "16层·等资源加宽单流",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 7700912640,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 230959.26550065758,
+      "training_seconds_including_overhead": 4329.685816381127
+    },
+    {
+      "condition": "L16_F_B_bal",
+      "label": "16层·四流均分·广播",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 10942785536,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 166112.94455315865,
+      "training_seconds_including_overhead": 6019.886401327327
+    },
+    {
+      "condition": "L16_F_I_bal",
+      "label": "16层·四流均分·独立",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 10942785536,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 167694.34258296902,
+      "training_seconds_including_overhead": 5963.1174230296165
+    },
+    {
+      "condition": "L16_F_B_merge",
+      "label": "16层·四流均分·广播·合并读取",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 8891770880,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 1001,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 172346.40267616138,
+      "training_seconds_including_overhead": 5802.157982252538
+    },
+    {
+      "condition": "L32_MUDD",
+      "label": "32层·MUDDFormer 深窄适配",
+      "parameters": 34178641,
+      "peak_allocated_bytes": 21496299520,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 274760034847293440,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 91733.82431756739,
+      "training_seconds_including_overhead": 10900.897934203967
+    },
+    {
+      "condition": "L32_GR",
+      "label": "32层·GR 适配",
+      "parameters": 37880064,
+      "peak_allocated_bytes": 19841457664,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 294431286188048384,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 81667.39136959643,
+      "training_seconds_including_overhead": 12244.557334695011
+    },
+    {
+      "condition": "L32_MHC",
+      "label": "32层·mHC 适配",
+      "parameters": 34949056,
+      "peak_allocated_bytes": 21575540224,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": false,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 278702944151404544,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 19302.843172851542,
+      "training_seconds_including_overhead": 51804.858333326876
+    },
+    {
+      "condition": "L32_HC",
+      "label": "32层·动态 HC 适配",
+      "parameters": 33507200,
+      "peak_allocated_bytes": 22488751616,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": false,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 271625190234914816,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 57291.59481936346,
+      "training_seconds_including_overhead": 17454.23668433167
+    },
+    {
+      "condition": "L32_F_G_bal",
+      "label": "32层·四流均分·门控广播",
+      "parameters": 39493213,
+      "peak_allocated_bytes": 17180162048,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": false,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 303617928153006080,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 45160.71660679963,
+      "training_seconds_including_overhead": 22142.718963176012
+    },
+    {
+      "condition": "L32_F_I_bal",
+      "label": "32层·四流均分·独立",
+      "parameters": 39469312,
+      "peak_allocated_bytes": 11296066560,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 303475082859118592,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 86644.42770372017,
+      "training_seconds_including_overhead": 11541.20446636714
+    },
+    {
+      "condition": "L32_F_B_bal",
+      "label": "32层·四流均分·广播",
+      "parameters": 39469312,
+      "peak_allocated_bytes": 11295542272,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 303475082859118592,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 85608.59333089134,
+      "training_seconds_including_overhead": 11680.849049054086
+    },
+    {
+      "condition": "L32_B_FULL",
+      "label": "32层·等资源加宽单流",
+      "parameters": 39469312,
+      "peak_allocated_bytes": 14383389184,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 303475082859118592,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 160322.14695501304,
+      "training_seconds_including_overhead": 6237.323258155957
+    },
+    {
+      "condition": "L32_B",
+      "label": "32层·标准单流",
+      "parameters": 33374464,
+      "peak_allocated_bytes": 12723624448,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 266906687623921664,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 168394.88873238635,
+      "training_seconds_including_overhead": 5938.3100254852325
+    },
+    {
+      "condition": "L16_F_B_merge",
+      "label": "16层·四流均分·广播·合并读取",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 8891770880,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 172420.86683790205,
+      "training_seconds_including_overhead": 5799.652178643271
+    },
+    {
+      "condition": "L16_F_I_bal",
+      "label": "16层·四流均分·独立",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 10942785536,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 165312.0348282395,
+      "training_seconds_including_overhead": 6049.051764676347
+    },
+    {
+      "condition": "L16_F_B_bal",
+      "label": "16层·四流均分·广播",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 10942785536,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 164872.16280216118,
+      "training_seconds_including_overhead": 6065.190381471068
+    },
+    {
+      "condition": "L16_B_FULL",
+      "label": "16层·等资源加宽单流",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 7700912640,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 2002,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 230365.21692938695,
+      "training_seconds_including_overhead": 4340.850885950029
+    },
+    {
+      "condition": "L32_F_G_bal",
+      "label": "32层·四流均分·门控广播",
+      "parameters": 39493213,
+      "peak_allocated_bytes": 17180162048,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": false,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 303617928153006080,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 45466.39906295251,
+      "training_seconds_including_overhead": 21993.847689926624
+    },
+    {
+      "condition": "L32_HC",
+      "label": "32层·动态 HC 适配",
+      "parameters": 33507200,
+      "peak_allocated_bytes": 22488751616,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": false,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 271625190234914816,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 56066.491706005916,
+      "training_seconds_including_overhead": 17835.627405466512
+    },
+    {
+      "condition": "L32_MHC",
+      "label": "32层·mHC 适配",
+      "parameters": 34949056,
+      "peak_allocated_bytes": 21575540224,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": false,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 278702944151404544,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 19583.84317198257,
+      "training_seconds_including_overhead": 51061.53308205679
+    },
+    {
+      "condition": "L32_GR",
+      "label": "32层·GR 适配",
+      "parameters": 37880064,
+      "peak_allocated_bytes": 19841457664,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 294431286188048384,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 81740.47024287713,
+      "training_seconds_including_overhead": 12233.61026708968
+    },
+    {
+      "condition": "L32_MUDD",
+      "label": "32层·MUDDFormer 深窄适配",
+      "parameters": 34178641,
+      "peak_allocated_bytes": 21496299520,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 274760034847293440,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 91543.37829887136,
+      "training_seconds_including_overhead": 10923.576063964516
+    },
+    {
+      "condition": "L32_B",
+      "label": "32层·标准单流",
+      "parameters": 33374464,
+      "peak_allocated_bytes": 12723624448,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 266906687623921664,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 169434.03928180435,
+      "training_seconds_including_overhead": 5901.889964016154
+    },
+    {
+      "condition": "L32_B_FULL",
+      "label": "32层·等资源加宽单流",
+      "parameters": 39469312,
+      "peak_allocated_bytes": 14383389184,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 303475082859118592,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 159785.93749589214,
+      "training_seconds_including_overhead": 6258.2544601317495
+    },
+    {
+      "condition": "L32_F_B_bal",
+      "label": "32层·四流均分·广播",
+      "parameters": 39469312,
+      "peak_allocated_bytes": 11295542272,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 303475082859118592,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 86503.73257849542,
+      "training_seconds_including_overhead": 11559.975809050724
+    },
+    {
+      "condition": "L32_F_I_bal",
+      "label": "32层·四流均分·独立",
+      "parameters": 39469312,
+      "peak_allocated_bytes": 11296066560,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 16,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 303475082859118592,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 84291.58742201047,
+      "training_seconds_including_overhead": 11863.3553665746
+    },
+    {
+      "condition": "L16_F_I_bal",
+      "label": "16层·四流均分·独立",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 10942785536,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 167480.38328269075,
+      "training_seconds_including_overhead": 5970.735416291282
+    },
+    {
+      "condition": "L16_F_B_merge",
+      "label": "16层·四流均分·广播·合并读取",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 8891770880,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 171403.42571657253,
+      "training_seconds_including_overhead": 5834.078588683158
+    },
+    {
+      "condition": "L16_B_FULL",
+      "label": "16层·等资源加宽单流",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 7700912640,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 231129.80405545232,
+      "training_seconds_including_overhead": 4326.491168400273
+    },
+    {
+      "condition": "L16_F_B_bal",
+      "label": "16层·四流均分·广播",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 10942785536,
+      "runtime": {
+        "checkpoint_head": true,
+        "compiled": true,
+        "head_precision": "fp32",
+        "micro_batch": 32,
+        "output_chunk": 2048,
+        "precision": "bf16",
+        "prefetch": 0
+      },
+      "seed": 3003,
+      "theoretical_train_ops": 183915107846193152,
+      "tokens": 999981056,
+      "tokens_per_second_including_overhead": 166501.67337774628,
+      "training_seconds_including_overhead": 6005.831867715344
+    }
+  ],
+  "depth_broadcast_interaction": {
+    "all_positive": false,
+    "ci95": [
+      -0.019161806960635307,
+      0.020695663316898472
+    ],
+    "differences": [
+      0.0031791958127862507,
+      -0.008184820708782237,
+      0.007306409430390737
+    ],
+    "mean": 0.0007669281781315836,
+    "one_sided_p": 0.4418553581489699
+  },
+  "independent_unit": "training seed",
+  "numerical_scope": "13 full7 final seed1001; 26 basic3; complete is not full numerical qualification; EA1 corrected cache summaries; raw original records retained",
+  "posthoc_admission": {
+    "audit_ce_limit": 0.0005,
+    "automatic_retry": false,
+    "cache_summary_joint_signed_and_window_mae": true,
+    "execution_ce_ce1_limit": 0.001,
+    "execution_ce_exceedance_blocks_eager_scoring": false,
+    "execution_ce_exceedance_remains_failure": true,
+    "execution_ce_original_limit": 0.0005,
+    "new_budget_hours": 0,
+    "non_ce_hard_gates_unchanged": true,
+    "posthoc_amendment": true,
+    "raw_evidence_immutable": true,
+    "retrain": false,
+    "scope": "all39 final models; eager batch1 scoring only",
+    "scoring_runtime": {
+      "compiled": false,
+      "micro_batch": 1
+    },
+    "threshold_change": false,
+    "training_change": false,
+    "user_authorization": "2026-09-30: 行吧，修一下然后继续",
+    "version": "qstreams-v2-formal-ea1"
+  },
+  "posthoc_notice": "EA1 posthoc scoring-admission amendment, explicitly authorized after the recorded CE1 stop. Scoring remains the originally frozen eager batch1 path. Compiled/eager execution CE failures remain failures: the original 0.0005 and CE1 0.001 limits are unchanged; these finite CE deviations no longer block eager scoring. All gradient, logits, finite, repeatability, causality, cache-history and frozen-backend hard checks remain blocking. The original CE1 amendment changed execution CE limits from 0.0005 to 0.001; EA1 does not change them again. Cache summaries now require both absolute signed-mean CE and mean absolute window CE under the unchanged audit 0.0005 limit. Original audit files, failed jobs and both old/new verdicts are retained. Results do not establish compiled/eager equivalence, safety of long-training numerical drift, or success under the original unamended admission protocol.",
+  "primary": [
+    {
+      "all_positive": true,
+      "baseline": "L32_B_FULL",
+      "candidate": "L32_F_B_bal",
+      "ci95": [
+        0.027213947882109873,
+        0.04184309731244186
+      ],
+      "confirmed_practical_gain": true,
+      "differences": [
+        0.03120003033131047,
+        0.03679360872148596,
+        0.035591928739031164
+      ],
+      "holm_p": 0.0024153157851077747,
+      "mean": 0.03452852259727587,
+      "one_sided_p": 0.0012076578925538874,
+      "split": "holdout"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_I_bal",
+      "candidate": "L32_F_B_bal",
+      "ci95": [
+        0.010376689246565792,
+        0.03700897147795635
+      ],
+      "confirmed_practical_gain": true,
+      "differences": [
+        0.022091426480745913,
+        0.019315574391840507,
+        0.029671490214196794
+      ],
+      "holm_p": 0.008319075253389537,
+      "mean": 0.02369283036226107,
+      "one_sided_p": 0.008319075253389537,
+      "split": "holdout"
+    }
+  ],
+  "primary_endpoint": "new holdout; dev is descriptive",
+  "rows": [
+    {
+      "ce": 3.2713367337812516,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B",
+      "eager_scoring_admitted": true,
+      "label": "32层·标准单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "B"
+    },
+    {
+      "ce": 3.3127549178879163,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B",
+      "eager_scoring_admitted": true,
+      "label": "32层·标准单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "B"
+    },
+    {
+      "ce": 3.239307911013198,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "32层·等资源加宽单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.280228127689231,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "32层·等资源加宽单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.207685654964914,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·广播",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "F_B_bal"
+    },
+    {
+      "ce": 3.2490280973579204,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·广播",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "F_B_bal"
+    },
+    {
+      "ce": 3.2295754041428886,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·独立",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0;effective_batch_64",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0;effective_batch_64",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.2711195238386663,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·独立",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0;effective_batch_64",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0;effective_batch_64",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.195083647678643,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_G_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·门控广播",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "F_G_bal"
+    },
+    {
+      "ce": 3.236480820433867,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_G_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·门控广播",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "F_G_bal"
+    },
+    {
+      "ce": 3.1891524202238726,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_HC",
+      "eager_scoring_admitted": true,
+      "label": "32层·动态 HC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "HC"
+    },
+    {
+      "ce": 3.229825044399563,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_HC",
+      "eager_scoring_admitted": true,
+      "label": "32层·动态 HC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "HC"
+    },
+    {
+      "ce": 3.1940335310000503,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MHC",
+      "eager_scoring_admitted": true,
+      "label": "32层·mHC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "MHC"
+    },
+    {
+      "ce": 3.23473754628489,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MHC",
+      "eager_scoring_admitted": true,
+      "label": "32层·mHC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0;effective_batch_32;effective_batch_64;precision_stress_1;precision_stress_8",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "MHC"
+    },
+    {
+      "ce": 3.2280697854686866,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_GR",
+      "eager_scoring_admitted": true,
+      "label": "32层·GR 适配",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "GR"
+    },
+    {
+      "ce": 3.2690462343162365,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_GR",
+      "eager_scoring_admitted": true,
+      "label": "32层·GR 适配",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "GR"
+    },
+    {
+      "ce": 3.1504311241578393,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MUDD",
+      "eager_scoring_admitted": true,
+      "label": "32层·MUDDFormer 深窄适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_32;effective_batch_64;precision_stress_8",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_32;effective_batch_64;precision_stress_8",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "MUDD"
+    },
+    {
+      "ce": 3.1911487183515286,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MUDD",
+      "eager_scoring_admitted": true,
+      "label": "32层·MUDDFormer 深窄适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_32;effective_batch_64;precision_stress_8",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_32;effective_batch_64;precision_stress_8",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "MUDD"
+    },
+    {
+      "ce": 3.339333871700352,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "16层·等资源加宽单流",
+      "layers": 16,
+      "numerical_failures": "effective_batch_32",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "effective_batch_32",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.381210298874126,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "16层·等资源加宽单流",
+      "layers": 16,
+      "numerical_failures": "effective_batch_32",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "effective_batch_32",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.316428202556848,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播",
+      "layers": 16,
+      "numerical_failures": "effective_batch_32;effective_batch_64;precision_stress_8",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_32;effective_batch_64;precision_stress_8",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "F_B_bal"
+    },
+    {
+      "ce": 3.359659488210205,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播",
+      "layers": 16,
+      "numerical_failures": "effective_batch_32;effective_batch_64;precision_stress_8",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_32;effective_batch_64;precision_stress_8",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "F_B_bal"
+    },
+    {
+      "ce": 3.3357629381956175,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·独立",
+      "layers": 16,
+      "numerical_failures": "effective_batch_32;effective_batch_64",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_32;effective_batch_64",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.3785717188781645,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·独立",
+      "layers": 16,
+      "numerical_failures": "effective_batch_32;effective_batch_64",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_32;effective_batch_64",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.336906514620921,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_B_merge",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播·合并读取",
+      "layers": 16,
+      "numerical_failures": "effective_batch_32",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_32",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "dev",
+      "variant": "F_B_merge"
+    },
+    {
+      "ce": 3.3796160030433984,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_B_merge",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播·合并读取",
+      "layers": 16,
+      "numerical_failures": "effective_batch_32",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_32",
+      "original_numerical_status": "failed",
+      "seed": 1001,
+      "split": "holdout",
+      "variant": "F_B_merge"
+    },
+    {
+      "ce": 3.1447764449540796,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MUDD",
+      "eager_scoring_admitted": true,
+      "label": "32层·MUDDFormer 深窄适配",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "MUDD"
+    },
+    {
+      "ce": 3.1856441276077834,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MUDD",
+      "eager_scoring_admitted": true,
+      "label": "32层·MUDDFormer 深窄适配",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "MUDD"
+    },
+    {
+      "ce": 3.222742813684543,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_GR",
+      "eager_scoring_admitted": true,
+      "label": "32层·GR 适配",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "GR"
+    },
+    {
+      "ce": 3.2644109648163786,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_GR",
+      "eager_scoring_admitted": true,
+      "label": "32层·GR 适配",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "GR"
+    },
+    {
+      "ce": 3.1918049221145623,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MHC",
+      "eager_scoring_admitted": true,
+      "label": "32层·mHC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "MHC"
+    },
+    {
+      "ce": 3.23252267135082,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MHC",
+      "eager_scoring_admitted": true,
+      "label": "32层·mHC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "MHC"
+    },
+    {
+      "ce": 3.193816503132052,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_HC",
+      "eager_scoring_admitted": true,
+      "label": "32层·动态 HC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "HC"
+    },
+    {
+      "ce": 3.234187190642733,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_HC",
+      "eager_scoring_admitted": true,
+      "label": "32层·动态 HC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "HC"
+    },
+    {
+      "ce": 3.197346447717007,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_G_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·门控广播",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "F_G_bal"
+    },
+    {
+      "ce": 3.238281167554367,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_G_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·门控广播",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "F_G_bal"
+    },
+    {
+      "ce": 3.2292357515433547,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·独立",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.270473371797398,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·独立",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.2104216847723777,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·广播",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "F_B_bal"
+    },
+    {
+      "ce": 3.2511577974055577,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·广播",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "F_B_bal"
+    },
+    {
+      "ce": 3.2462893668140294,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "32层·等资源加宽单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.2879514061270436,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "32层·等资源加宽单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.2699724439037623,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B",
+      "eager_scoring_admitted": true,
+      "label": "32层·标准单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "B"
+    },
+    {
+      "ce": 3.31180721861829,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B",
+      "eager_scoring_admitted": true,
+      "label": "32层·标准单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "B"
+    },
+    {
+      "ce": 3.3502417335270693,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_B_merge",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播·合并读取",
+      "layers": 16,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "F_B_merge"
+    },
+    {
+      "ce": 3.392203084689877,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_B_merge",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播·合并读取",
+      "layers": 16,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "F_B_merge"
+    },
+    {
+      "ce": 3.3403973824248236,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·独立",
+      "layers": 16,
+      "numerical_failures": "caches;effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.383075198791184,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·独立",
+      "layers": 16,
+      "numerical_failures": "caches;effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.3132362189671234,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播",
+      "layers": 16,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "F_B_bal"
+    },
+    {
+      "ce": 3.355574803690561,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播",
+      "layers": 16,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "F_B_bal"
+    },
+    {
+      "ce": 3.3334926011385795,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "16层·等资源加宽单流",
+      "layers": 16,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "dev",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.3752810317850246,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "16层·等资源加宽单流",
+      "layers": 16,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 2002,
+      "split": "holdout",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.193041812742168,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_G_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·门控广播",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "F_G_bal"
+    },
+    {
+      "ce": 3.2345536966085504,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_G_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·门控广播",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "F_G_bal"
+    },
+    {
+      "ce": 3.197997670389059,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_HC",
+      "eager_scoring_admitted": true,
+      "label": "32层·动态 HC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "HC"
+    },
+    {
+      "ce": 3.23851245156997,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_HC",
+      "eager_scoring_admitted": true,
+      "label": "32层·动态 HC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "HC"
+    },
+    {
+      "ce": 3.1924030795079363,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MHC",
+      "eager_scoring_admitted": true,
+      "label": "32层·mHC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "MHC"
+    },
+    {
+      "ce": 3.233460558249621,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MHC",
+      "eager_scoring_admitted": true,
+      "label": "32层·mHC 适配",
+      "layers": 32,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "MHC"
+    },
+    {
+      "ce": 3.2239085728233055,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_GR",
+      "eager_scoring_admitted": true,
+      "label": "32层·GR 适配",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "GR"
+    },
+    {
+      "ce": 3.26489304523361,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_GR",
+      "eager_scoring_admitted": true,
+      "label": "32层·GR 适配",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "GR"
+    },
+    {
+      "ce": 3.1500977645597885,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MUDD",
+      "eager_scoring_admitted": true,
+      "label": "32层·MUDDFormer 深窄适配",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "MUDD"
+    },
+    {
+      "ce": 3.1905853798648236,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_MUDD",
+      "eager_scoring_admitted": true,
+      "label": "32层·MUDDFormer 深窄适配",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "MUDD"
+    },
+    {
+      "ce": 3.263066189559125,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B",
+      "eager_scoring_admitted": true,
+      "label": "32层·标准单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "B"
+    },
+    {
+      "ce": 3.3041150249192266,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B",
+      "eager_scoring_admitted": true,
+      "label": "32层·标准单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "B"
+    },
+    {
+      "ce": 3.2394065530648226,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "32层·等资源加宽单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.2801000949153507,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "32层·等资源加宽单流",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.2037421796702614,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·广播",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "F_B_bal"
+    },
+    {
+      "ce": 3.2445081661763195,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·广播",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "F_B_bal"
+    },
+    {
+      "ce": 3.232533564052487,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·独立",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.2741796563905163,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L32_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "32层·四流均分·独立",
+      "layers": 32,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.335734629609712,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·独立",
+      "layers": 16,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.3780411033174755,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_I_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·独立",
+      "layers": 16,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "F_I_bal"
+    },
+    {
+      "ce": 3.3490626652824975,
+      "compiled_eager_execution_qualified": false,
+      "condition": "L16_F_B_merge",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播·合并读取",
+      "layers": 16,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "F_B_merge"
+    },
+    {
+      "ce": 3.390390088509005,
+      "compiled_eager_execution_qualified": false,
+      "condition": "L16_F_B_merge",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播·合并读取",
+      "layers": 16,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "F_B_merge"
+    },
+    {
+      "ce": 3.3367838458246823,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "16层·等资源加宽单流",
+      "layers": 16,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.378812126026061,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_B_FULL",
+      "eager_scoring_admitted": true,
+      "label": "16层·等资源加宽单流",
+      "layers": 16,
+      "numerical_failures": "",
+      "numerical_status": "passed_measured",
+      "original_execution_ce_passed": false,
+      "original_numerical_failures": "",
+      "original_numerical_status": "passed_measured",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "B_FULL"
+    },
+    {
+      "ce": 3.3131435794950472,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播",
+      "layers": 16,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 3003,
+      "split": "dev",
+      "variant": "F_B_bal"
+    },
+    {
+      "ce": 3.3556760225336695,
+      "compiled_eager_execution_qualified": true,
+      "condition": "L16_F_B_bal",
+      "eager_scoring_admitted": true,
+      "label": "16层·四流均分·广播",
+      "layers": 16,
+      "numerical_failures": "effective_batch_0",
+      "numerical_status": "failed",
+      "original_execution_ce_passed": true,
+      "original_numerical_failures": "effective_batch_0",
+      "original_numerical_status": "failed",
+      "seed": 3003,
+      "split": "holdout",
+      "variant": "F_B_bal"
+    }
+  ],
+  "secondary": [
+    {
+      "all_positive": true,
+      "baseline": "L32_B",
+      "candidate": "L32_B_FULL",
+      "ci95": [
+        0.014475628642438398,
+        0.03912272648676679
+      ],
+      "differences": [
+        0.03252679019868543,
+        0.023855812491246464,
+        0.02401493000387589
+      ],
+      "mean": 0.026799177564602594,
+      "one_sided_p": 0.005615156429888194,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B",
+      "candidate": "L32_F_B_bal",
+      "ci95": [
+        0.0560064429051661,
+        0.06664895741859082
+      ],
+      "differences": [
+        0.0637268205299959,
+        0.060649421212732424,
+        0.059606858742907054
+      ],
+      "mean": 0.06132770016187846,
+      "one_sided_p": 0.00020321124851040495,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B",
+      "candidate": "L32_F_I_bal",
+      "ci95": [
+        0.02106649575051015,
+        0.054203243848724623
+      ],
+      "differences": [
+        0.041635394049249985,
+        0.04133384682089192,
+        0.02993536852871026
+      ],
+      "mean": 0.03763486979961739,
+      "one_sided_p": 0.005153721988191004,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B",
+      "candidate": "L32_F_G_bal",
+      "ci95": [
+        0.06473724486011143,
+        0.08150373969232105
+      ],
+      "differences": [
+        0.07627409745404945,
+        0.07352605106392307,
+        0.06956132831067618
+      ],
+      "mean": 0.07312049227621624,
+      "one_sided_p": 0.0003546349458234924,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B",
+      "candidate": "L32_HC",
+      "ci95": [
+        0.05333148299561094,
+        0.09743683354650035
+      ],
+      "differences": [
+        0.08292987348835323,
+        0.077620027975557,
+        0.06560257334925668
+      ],
+      "mean": 0.07538415827105564,
+      "one_sided_p": 0.0022954144237844224,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B",
+      "candidate": "L32_MHC",
+      "ci95": [
+        0.06440925597707582,
+        0.08756166771632513
+      ],
+      "differences": [
+        0.07801737160302613,
+        0.07928454726746992,
+        0.0706544666696054
+      ],
+      "mean": 0.07598546184670048,
+      "one_sided_p": 0.0006256811869738569,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B",
+      "candidate": "L32_GR",
+      "ci95": [
+        0.03327313449026105,
+        0.05361147688254418
+      ],
+      "differences": [
+        0.043708683571679785,
+        0.04739625380191148,
+        0.03922197968561658
+      ],
+      "mean": 0.043442305686402616,
+      "one_sided_p": 0.0014733971487980225,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B",
+      "candidate": "L32_MUDD",
+      "ci95": [
+        0.10453967496039208,
+        0.13632628210713957
+      ],
+      "differences": [
+        0.12160619953638774,
+        0.1261630910105067,
+        0.113529645054403
+      ],
+      "mean": 0.12043297853376582,
+      "one_sided_p": 0.0004697022210080734,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B_FULL",
+      "candidate": "L32_F_B_bal",
+      "ci95": [
+        0.027213947882109873,
+        0.04184309731244186
+      ],
+      "differences": [
+        0.03120003033131047,
+        0.03679360872148596,
+        0.035591928739031164
+      ],
+      "mean": 0.03452852259727587,
+      "one_sided_p": 0.0012076578925538874,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B_FULL",
+      "candidate": "L32_F_I_bal",
+      "ci95": [
+        -0.003992681329028705,
+        0.02566406579905829
+      ],
+      "differences": [
+        0.009108603850564556,
+        0.017478034329645453,
+        0.0059204385248343705
+      ],
+      "mean": 0.010835692235014793,
+      "one_sided_p": 0.04400443766786796,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B_FULL",
+      "candidate": "L32_F_G_bal",
+      "ci95": [
+        0.03877810040344562,
+        0.05386452901978166
+      ],
+      "differences": [
+        0.04374730725536402,
+        0.049670238572676606,
+        0.045546398306800295
+      ],
+      "mean": 0.04632131471161364,
+      "one_sided_p": 0.0007146882132752808,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B_FULL",
+      "candidate": "L32_HC",
+      "ci95": [
+        0.032963259932878096,
+        0.064206701480028
+      ],
+      "differences": [
+        0.050403083289667805,
+        0.05376421548431054,
+        0.04158764334538079
+      ],
+      "mean": 0.04858498070645304,
+      "one_sided_p": 0.002769055297399937,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B_FULL",
+      "candidate": "L32_MHC",
+      "ci95": [
+        0.03568112489487152,
+        0.06269144366932426
+      ],
+      "differences": [
+        0.0454905814043407,
+        0.055428734776223454,
+        0.04663953666572951
+      ],
+      "mean": 0.04918628428209789,
+      "one_sided_p": 0.0020237916629502646,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B_FULL",
+      "candidate": "L32_GR",
+      "ci95": [
+        0.000985143317086927,
+        0.032301112926513116
+      ],
+      "differences": [
+        0.011181893372994356,
+        0.023540441310665017,
+        0.015207049681740692
+      ],
+      "mean": 0.01664312812180002,
+      "one_sided_p": 0.022317236194686636,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_B_FULL",
+      "candidate": "L32_MUDD",
+      "ci95": [
+        0.07496648828009002,
+        0.11230111365823643
+      ],
+      "differences": [
+        0.08907940933770231,
+        0.10230727851926025,
+        0.0895147150505271
+      ],
+      "mean": 0.09363380096916323,
+      "one_sided_p": 0.0010700395533292518,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L32_F_B_bal",
+      "candidate": "L32_F_I_bal",
+      "ci95": [
+        -0.03700897147795635,
+        -0.010376689246565792
+      ],
+      "differences": [
+        -0.022091426480745913,
+        -0.019315574391840507,
+        -0.029671490214196794
+      ],
+      "mean": -0.02369283036226107,
+      "one_sided_p": 0.9916809247466105,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_B_bal",
+      "candidate": "L32_F_G_bal",
+      "ci95": [
+        0.007816859531713762,
+        0.01576872469696179
+      ],
+      "differences": [
+        0.012547276924053552,
+        0.012876629851190646,
+        0.00995446956776913
+      ],
+      "mean": 0.011792792114337777,
+      "one_sided_p": 0.0030420377791119586,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_B_bal",
+      "candidate": "L32_HC",
+      "ci95": [
+        -0.0035051206099212615,
+        0.031618036828275624
+      ],
+      "differences": [
+        0.019203052958357336,
+        0.01697060676282458,
+        0.0059957146063496225
+      ],
+      "mean": 0.01405645810917718,
+      "one_sided_p": 0.03747880121281143,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_B_bal",
+      "candidate": "L32_MHC",
+      "ci95": [
+        0.005200489041275085,
+        0.024115034328368964
+      ],
+      "differences": [
+        0.014290551073030233,
+        0.018635126054737494,
+        0.011047607926698344
+      ],
+      "mean": 0.014657761684822024,
+      "one_sided_p": 0.01087774285175571,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L32_F_B_bal",
+      "candidate": "L32_GR",
+      "ci95": [
+        -0.027861232118578952,
+        -0.007909556832372731
+      ],
+      "differences": [
+        -0.020018136958316113,
+        -0.013253167410820943,
+        -0.020384879057290473
+      ],
+      "mean": -0.01788539447547584,
+      "one_sided_p": 0.9918037162625818,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_B_bal",
+      "candidate": "L32_MUDD",
+      "ci95": [
+        0.044469033486064964,
+        0.07374152325770975
+      ],
+      "differences": [
+        0.05787937900639184,
+        0.06551366979777429,
+        0.05392278631149594
+      ],
+      "mean": 0.05910527837188736,
+      "one_sided_p": 0.001647983827179808,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_I_bal",
+      "candidate": "L32_F_G_bal",
+      "ci95": [
+        0.026074334947168158,
+        0.044896910006029536
+      ],
+      "differences": [
+        0.034638703404799465,
+        0.03219220424303115,
+        0.039625959781965925
+      ],
+      "mean": 0.035485622476598845,
+      "one_sided_p": 0.0018889658271670235,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_I_bal",
+      "candidate": "L32_HC",
+      "ci95": [
+        0.03008377434444754,
+        0.045414802598428956
+      ],
+      "differences": [
+        0.04129447943910325,
+        0.03628618115466509,
+        0.035667204820546416
+      ],
+      "mean": 0.03774928847143825,
+      "one_sided_p": 0.001109978080273359,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_I_bal",
+      "candidate": "L32_MHC",
+      "ci95": [
+        0.032895327943945125,
+        0.04380585615022107
+      ],
+      "differences": [
+        0.036381977553776146,
+        0.037950700446578,
+        0.04071909814089514
+      ],
+      "mean": 0.0383505920470831,
+      "one_sided_p": 0.0005455989487261587,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_I_bal",
+      "candidate": "L32_GR",
+      "ci95": [
+        -0.00316878182701397,
+        0.014783653600584427
+      ],
+      "differences": [
+        0.0020732895224298,
+        0.0060624069810195635,
+        0.009286611156906321
+      ],
+      "mean": 0.005807435886785228,
+      "one_sided_p": 0.05422703607543644,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_I_bal",
+      "candidate": "L32_MUDD",
+      "ci95": [
+        0.07652522125107496,
+        0.0890709962172219
+      ],
+      "differences": [
+        0.07997080548713775,
+        0.0848292441896148,
+        0.08359427652569273
+      ],
+      "mean": 0.08279810873414843,
+      "one_sided_p": 0.0001549493141011548,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L32_F_G_bal",
+      "candidate": "L32_HC",
+      "ci95": [
+        -0.011495765277574382,
+        0.01602309726725319
+      ],
+      "differences": [
+        0.006655776034303784,
+        0.004093976911633934,
+        -0.003958754961419508
+      ],
+      "mean": 0.0022636659948394033,
+      "one_sided_p": 0.2762023878474526,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_G_bal",
+      "candidate": "L32_MHC",
+      "ci95": [
+        -0.0034121084585744007,
+        0.009142047599542895
+      ],
+      "differences": [
+        0.0017432741489766812,
+        0.005758496203546848,
+        0.0010931383589292132
+      ],
+      "mean": 0.0028649695704842473,
+      "one_sided_p": 0.09425953723315349,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L32_F_G_bal",
+      "candidate": "L32_GR",
+      "ci95": [
+        -0.03779722949083961,
+        -0.021559143688787634
+      ],
+      "differences": [
+        -0.032565413882369665,
+        -0.02612979726201159,
+        -0.030339348625059603
+      ],
+      "mean": -0.02967818658981362,
+      "one_sided_p": 0.9979908676540865,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_G_bal",
+      "candidate": "L32_MUDD",
+      "ci95": [
+        0.035733064849358495,
+        0.058891907665740664
+      ],
+      "differences": [
+        0.04533210208233829,
+        0.05263703994658364,
+        0.04396831674372681
+      ],
+      "mean": 0.04731248625754958,
+      "one_sided_p": 0.0016099709425231852,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L32_HC",
+      "candidate": "L32_MHC",
+      "ci95": [
+        -0.011984749650561797,
+        0.013187356801851484
+      ],
+      "differences": [
+        -0.004912501885327103,
+        0.0016645192919129137,
+        0.0050518933203487215
+      ],
+      "mean": 0.000601303575644844,
+      "one_sided_p": 0.4280790347135268,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L32_HC",
+      "candidate": "L32_GR",
+      "ci95": [
+        -0.04831344586385659,
+        -0.015570259305449453
+      ],
+      "differences": [
+        -0.03922118991667345,
+        -0.030223774173645523,
+        -0.026380593663640095
+      ],
+      "mean": -0.03194185258465302,
+      "one_sided_p": 0.9930524269561245,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_HC",
+      "candidate": "L32_MUDD",
+      "ci95": [
+        0.03131817219861509,
+        0.058779468326805265
+      ],
+      "differences": [
+        0.038676326048034504,
+        0.04854306303494971,
+        0.04792707170514632
+      ],
+      "mean": 0.045048820262710176,
+      "one_sided_p": 0.002490339506099637,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L32_MHC",
+      "candidate": "L32_GR",
+      "ci95": [
+        -0.03638335264528024,
+        -0.0287029596753155
+      ],
+      "differences": [
+        -0.034308688031346346,
+        -0.03188829346555844,
+        -0.03143248698398882
+      ],
+      "mean": -0.03254315616029787,
+      "one_sided_p": 0.9996243396933161,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_MHC",
+      "candidate": "L32_MUDD",
+      "ci95": [
+        0.03914299943453776,
+        0.04975203393959291
+      ],
+      "differences": [
+        0.04358882793336161,
+        0.046878543743036794,
+        0.042875178384797596
+      ],
+      "mean": 0.044447516687065335,
+      "one_sided_p": 0.0003842318034322612,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_GR",
+      "candidate": "L32_MUDD",
+      "ci95": [
+        0.07111852296210015,
+        0.08286282273262625
+      ],
+      "differences": [
+        0.07789751596470795,
+        0.07876683720859523,
+        0.07430766536878641
+      ],
+      "mean": 0.0769906728473632,
+      "one_sided_p": 0.00015704018770345873,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L16_B_FULL",
+      "candidate": "L16_F_B_bal",
+      "ci95": [
+        0.01720018350597877,
+        0.02572857799453884
+      ],
+      "differences": [
+        0.021550810663921283,
+        0.01970622809446354,
+        0.02313610349239159
+      ],
+      "mean": 0.021464380750258805,
+      "one_sided_p": 0.0010625494728268847,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L16_B_FULL",
+      "candidate": "L16_F_I_bal",
+      "ci95": [
+        -0.01528117549673042,
+        0.012358132628989054
+      ],
+      "differences": [
+        0.0026385799959616207,
+        -0.007794167006159203,
+        0.0007710227085855337
+      ],
+      "mean": -0.0014615214338706828,
+      "one_sided_p": 0.6531466857089607,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L16_B_FULL",
+      "candidate": "L16_F_B_merge",
+      "ci95": [
+        -0.03264235044832765,
+        0.01470520407694847
+      ],
+      "differences": [
+        0.0015942958307277877,
+        -0.016922052904852602,
+        -0.01157796248294396
+      ],
+      "mean": -0.008968573185689591,
+      "one_sided_p": 0.8776687762185615,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L16_F_B_bal",
+      "candidate": "L16_F_I_bal",
+      "ci95": [
+        -0.03366100854764909,
+        -0.012190795820609883
+      ],
+      "differences": [
+        -0.018912230667959662,
+        -0.027500395100622743,
+        -0.022365080783806057
+      ],
+      "mean": -0.022925902184129487,
+      "one_sided_p": 0.9941813224199916,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L16_F_B_bal",
+      "candidate": "L16_F_B_merge",
+      "ci95": [
+        -0.053096253914097634,
+        -0.007769653957799161
+      ],
+      "differences": [
+        -0.019956514833193495,
+        -0.03662828099931614,
+        -0.03471406597533555
+      ],
+      "mean": -0.030432953935948397,
+      "one_sided_p": 0.9856630385799575,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    },
+    {
+      "all_positive": false,
+      "baseline": "L16_F_I_bal",
+      "candidate": "L16_F_B_merge",
+      "ci95": [
+        -0.021974758892606288,
+        0.006960655388968469
+      ],
+      "differences": [
+        -0.001044284165233833,
+        -0.0091278858986934,
+        -0.012348985191529493
+      ],
+      "mean": -0.007507051751818909,
+      "one_sided_p": 0.9223881911555626,
+      "status": "secondary_descriptive_no_confirmatory_selection"
+    }
+  ]
+}

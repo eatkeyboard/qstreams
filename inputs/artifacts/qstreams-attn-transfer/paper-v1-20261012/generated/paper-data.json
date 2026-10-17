@@ -1,0 +1,4038 @@
+{
+  "schema": "qstreams-paper-v1-evidence",
+  "rows": [
+    {
+      "ce": 3.517177931879055,
+      "condition": "HC_base",
+      "dev_seconds": 228.31807464547455,
+      "family": "HC",
+      "mode": "base",
+      "numeric_status": "passed",
+      "parameters": 20849728,
+      "peak_allocated_bytes": 22235945472,
+      "ppl": 33.68922090958587,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 2796.3042188677937
+    },
+    {
+      "ce": 3.5221441327376435,
+      "condition": "HC_merged",
+      "dev_seconds": 258.40074662305415,
+      "family": "HC",
+      "mode": "merged",
+      "numeric_status": "numerical_failure",
+      "parameters": 20845568,
+      "peak_allocated_bytes": 22222535168,
+      "ppl": 33.856944477138995,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3089.179935855791
+    },
+    {
+      "ce": 3.5075666968178556,
+      "condition": "HC_qkv",
+      "dev_seconds": 258.6022709235549,
+      "family": "HC",
+      "mode": "qkv",
+      "numeric_status": "passed",
+      "parameters": 20845568,
+      "peak_allocated_bytes": 20611914240,
+      "ppl": 33.366976950241195,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3044.6747837997973
+    },
+    {
+      "ce": 3.5005613956466823,
+      "condition": "HC_o",
+      "dev_seconds": 270.7813268136233,
+      "family": "HC",
+      "mode": "o",
+      "numeric_status": "numerical_failure",
+      "parameters": 23995456,
+      "peak_allocated_bytes": 23890622976,
+      "ppl": 33.13404804865341,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 2954.1024379767478
+    },
+    {
+      "ce": 3.484953641004129,
+      "condition": "HC_qkv_o",
+      "dev_seconds": 298.6288776323199,
+      "family": "HC",
+      "mode": "qkv_o",
+      "numeric_status": "numerical_failure",
+      "parameters": 23991296,
+      "peak_allocated_bytes": 22267378176,
+      "ppl": 32.62091480195054,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3222.097103787586
+    },
+    {
+      "ce": 3.514018570787261,
+      "condition": "HC_o_lora",
+      "dev_seconds": 297.3100128825754,
+      "family": "HC",
+      "mode": "o_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21242944,
+      "peak_allocated_bytes": 23902444032,
+      "ppl": 33.582952454436274,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3039.5918021835387
+    },
+    {
+      "ce": 3.4993320135653163,
+      "condition": "HC_qkv_lora",
+      "dev_seconds": 325.1482521481812,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21238784,
+      "peak_allocated_bytes": 22279199232,
+      "ppl": 33.093338672515344,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3281.979219464585
+    },
+    {
+      "ce": 3.4981811637757807,
+      "condition": "HC_o_ffn_lora",
+      "dev_seconds": 346.053569983691,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 22225984,
+      "peak_allocated_bytes": 25576413696,
+      "ppl": 33.05527511758726,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3351.7845207192004
+    },
+    {
+      "ce": 3.488797608898381,
+      "condition": "HC_qkv_ffn_lora",
+      "dev_seconds": 377.0231942143291,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 22221824,
+      "peak_allocated_bytes": 23953168896,
+      "ppl": 32.74654986500522,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3595.54941236414
+    },
+    {
+      "ce": 3.5004788302110796,
+      "condition": "HC_ffn_lora",
+      "dev_seconds": 292.52094380930066,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21832768,
+      "peak_allocated_bytes": 23909915136,
+      "ppl": 33.13131243447814,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3090.192128812894
+    },
+    {
+      "ce": 3.4941634509870436,
+      "condition": "HC_qkv_ffn_only_lora",
+      "dev_seconds": 321.86587006412446,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21828608,
+      "peak_allocated_bytes": 22286670336,
+      "ppl": 32.9227349484671,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3357.21988562122
+    },
+    {
+      "ce": 3.5150463804302667,
+      "condition": "MHC_base",
+      "dev_seconds": 950.9885543994606,
+      "family": "MHC",
+      "mode": "base",
+      "numeric_status": "passed",
+      "parameters": 21570656,
+      "peak_allocated_bytes": 21314591232,
+      "ppl": 33.61748708128061,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 5658.647577537224
+    },
+    {
+      "ce": 3.5270376380084585,
+      "condition": "MHC_merged",
+      "dev_seconds": 1172.649712882936,
+      "family": "MHC",
+      "mode": "merged",
+      "numeric_status": "passed",
+      "parameters": 21505040,
+      "peak_allocated_bytes": 23431936512,
+      "ppl": 34.02302965130087,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 6110.42453109473
+    },
+    {
+      "ce": 3.521126032276198,
+      "condition": "MHC_qkv",
+      "dev_seconds": 1028.0522582028061,
+      "family": "MHC",
+      "mode": "qkv",
+      "numeric_status": "numerical_failure",
+      "parameters": 21505040,
+      "peak_allocated_bytes": 21821315584,
+      "ppl": 33.82249224723516,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 6110.360468080267
+    },
+    {
+      "ce": 3.4939266541162226,
+      "condition": "MHC_o",
+      "dev_seconds": 1056.3545286431909,
+      "family": "MHC",
+      "mode": "o",
+      "numeric_status": "passed",
+      "parameters": 24716384,
+      "peak_allocated_bytes": 22969268736,
+      "ppl": 32.91493987081385,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 5918.283279884607
+    },
+    {
+      "ce": 3.4980607495155276,
+      "condition": "MHC_qkv_o",
+      "dev_seconds": 1095.4798132386059,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "numeric_status": "numerical_failure",
+      "parameters": 24650768,
+      "peak_allocated_bytes": 23475993088,
+      "ppl": 33.05129503072093,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 6259.106781449169
+    },
+    {
+      "ce": 3.5182500770528558,
+      "condition": "MHC_o_lora",
+      "dev_seconds": 1070.9828987438232,
+      "family": "MHC",
+      "mode": "o_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21963872,
+      "peak_allocated_bytes": 22981089792,
+      "ppl": 33.72536001491506,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 6039.412584094331
+    },
+    {
+      "ce": 3.517840129431314,
+      "condition": "MHC_qkv_lora",
+      "dev_seconds": 1056.1150938961655,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21898256,
+      "peak_allocated_bytes": 23487814144,
+      "ppl": 33.7115372172964,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 6337.795751295984
+    },
+    {
+      "ce": 3.511801685712559,
+      "condition": "MHC_o_ffn_lora",
+      "dev_seconds": 1075.9188590031117,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 22946912,
+      "peak_allocated_bytes": 24655845888,
+      "ppl": 33.50858537047176,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 6324.231330603361
+    },
+    {
+      "ce": 3.507920501036347,
+      "condition": "MHC_qkv_ffn_lora",
+      "dev_seconds": 1125.9132389836013,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 22881296,
+      "peak_allocated_bytes": 25162045952,
+      "ppl": 33.37878441608694,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 6633.95553345792
+    },
+    {
+      "ce": 3.517758149742069,
+      "condition": "MHC_ffn_lora",
+      "dev_seconds": 1067.1910229586065,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 22553696,
+      "peak_allocated_bytes": 22989347328,
+      "ppl": 33.70877366923031,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 6200.465578950942
+    },
+    {
+      "ce": 3.50905981360664,
+      "condition": "MHC_qkv_ffn_only_lora",
+      "dev_seconds": 1054.8022877741605,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "numeric_status": "passed",
+      "parameters": 22488080,
+      "peak_allocated_bytes": 23496071680,
+      "ppl": 33.416834956366806,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 7172.134713692591
+    },
+    {
+      "ce": 3.568579625307094,
+      "condition": "GR_base",
+      "dev_seconds": 217.83139441162348,
+      "family": "GR",
+      "mode": "base",
+      "numeric_status": "passed",
+      "parameters": 23036160,
+      "peak_allocated_bytes": 24477817344,
+      "ppl": 35.466182091310024,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3211.484143598005
+    },
+    {
+      "ce": 3.5560382948907696,
+      "condition": "GR_merged",
+      "dev_seconds": 233.03812849149108,
+      "family": "GR",
+      "mode": "merged",
+      "numeric_status": "passed",
+      "parameters": 21987584,
+      "peak_allocated_bytes": 22183524864,
+      "ppl": 35.02416650835363,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3108.551132835448
+    },
+    {
+      "ce": 3.5434195942762092,
+      "condition": "GR_qkv",
+      "dev_seconds": 221.04228583723307,
+      "family": "GR",
+      "mode": "qkv",
+      "numeric_status": "passed",
+      "parameters": 21987584,
+      "peak_allocated_bytes": 22183516672,
+      "ppl": 34.584983821959106,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3085.8828010223806
+    },
+    {
+      "ce": 3.5511918450312696,
+      "condition": "GR_o",
+      "dev_seconds": 248.94625276885927,
+      "family": "GR",
+      "mode": "o",
+      "numeric_status": "passed",
+      "parameters": 26181888,
+      "peak_allocated_bytes": 26133281280,
+      "ppl": 34.854834302962146,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3373.889996556565
+    },
+    {
+      "ce": 3.532869462382133,
+      "condition": "GR_qkv_o",
+      "dev_seconds": 244.6339088883251,
+      "family": "GR",
+      "mode": "qkv_o",
+      "numeric_status": "passed",
+      "parameters": 25133312,
+      "peak_allocated_bytes": 23838980608,
+      "ppl": 34.22202567583014,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3230.3677252475172
+    },
+    {
+      "ce": 3.5689234246384296,
+      "condition": "GR_o_lora",
+      "dev_seconds": 282.12200118228793,
+      "family": "GR",
+      "mode": "o_lora",
+      "numeric_status": "passed",
+      "parameters": 23429376,
+      "peak_allocated_bytes": 26144315904,
+      "ppl": 35.47837743725382,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3452.389410065487
+    },
+    {
+      "ce": 3.53831892294014,
+      "condition": "GR_qkv_lora",
+      "dev_seconds": 303.7653413247317,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "numeric_status": "passed",
+      "parameters": 22380800,
+      "peak_allocated_bytes": 23850015232,
+      "ppl": 34.40902631850528,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3300.9914191924036
+    },
+    {
+      "ce": 3.5610398057326242,
+      "condition": "GR_o_ffn_lora",
+      "dev_seconds": 332.40550877153873,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 24412416,
+      "peak_allocated_bytes": 27819072000,
+      "ppl": 35.19977905481919,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3727.8761868849397
+    },
+    {
+      "ce": 3.5307777926542614,
+      "condition": "GR_qkv_ffn_lora",
+      "dev_seconds": 336.3273381832987,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 23363840,
+      "peak_allocated_bytes": 25525557760,
+      "ppl": 34.15051931061781,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3596.019424436614
+    },
+    {
+      "ce": 3.5730633634193563,
+      "condition": "GR_ffn_lora",
+      "dev_seconds": 275.504734326154,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 24019200,
+      "peak_allocated_bytes": 26152573440,
+      "ppl": 35.625560201492576,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3528.477038765326
+    },
+    {
+      "ce": 3.529362687218139,
+      "condition": "GR_qkv_ffn_only_lora",
+      "dev_seconds": 282.9572834279388,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "numeric_status": "passed",
+      "parameters": 22970624,
+      "peak_allocated_bytes": 23858272768,
+      "ppl": 34.10222690257842,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3387.024077197537
+    },
+    {
+      "ce": 3.536931362480548,
+      "condition": "GR_qkv_ffn_only_lora",
+      "dev_seconds": 287.7452278677374,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "numeric_status": "passed",
+      "parameters": 22970624,
+      "peak_allocated_bytes": 23858272768,
+      "ppl": 34.361314823079915,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3366.2684204708785
+    },
+    {
+      "ce": 3.5624696277257937,
+      "condition": "GR_ffn_lora",
+      "dev_seconds": 278.6815113276243,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 24019200,
+      "peak_allocated_bytes": 26152573440,
+      "ppl": 35.250144471275995,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3502.527227504179
+    },
+    {
+      "ce": 3.544817297251014,
+      "condition": "GR_qkv_ffn_lora",
+      "dev_seconds": 333.6616453193128,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 23363840,
+      "peak_allocated_bytes": 25525557760,
+      "ppl": 34.63335715463106,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3602.642912266776
+    },
+    {
+      "ce": 3.565639068889937,
+      "condition": "GR_o_ffn_lora",
+      "dev_seconds": 336.6230753622949,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 24412416,
+      "peak_allocated_bytes": 27819072000,
+      "ppl": 35.36204496755148,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3738.2273956760764
+    },
+    {
+      "ce": 3.5471425291780525,
+      "condition": "GR_qkv_lora",
+      "dev_seconds": 278.9107171446085,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "numeric_status": "passed",
+      "parameters": 22380800,
+      "peak_allocated_bytes": 23850015232,
+      "ppl": 34.71398144118415,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3301.421589296311
+    },
+    {
+      "ce": 3.566826520756471,
+      "condition": "GR_o_lora",
+      "dev_seconds": 287.02008672617376,
+      "family": "GR",
+      "mode": "o_lora",
+      "numeric_status": "passed",
+      "parameters": 23429376,
+      "peak_allocated_bytes": 26144315904,
+      "ppl": 35.40406063470688,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3435.6222859472036
+    },
+    {
+      "ce": 3.5361068345479705,
+      "condition": "GR_qkv_o",
+      "dev_seconds": 253.137619163841,
+      "family": "GR",
+      "mode": "qkv_o",
+      "numeric_status": "passed",
+      "parameters": 25133312,
+      "peak_allocated_bytes": 23838980608,
+      "ppl": 34.33299463620522,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3218.77259025909
+    },
+    {
+      "ce": 3.551893229893953,
+      "condition": "GR_o",
+      "dev_seconds": 244.60652597248554,
+      "family": "GR",
+      "mode": "o",
+      "numeric_status": "passed",
+      "parameters": 26181888,
+      "peak_allocated_bytes": 26133281280,
+      "ppl": 34.879289531394555,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3353.6331486292183
+    },
+    {
+      "ce": 3.5531282637976656,
+      "condition": "GR_qkv",
+      "dev_seconds": 218.905955016613,
+      "family": "GR",
+      "mode": "qkv",
+      "numeric_status": "passed",
+      "parameters": 21987584,
+      "peak_allocated_bytes": 22183516672,
+      "ppl": 34.92239324830024,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3064.005073064938
+    },
+    {
+      "ce": 3.5649621623443166,
+      "condition": "GR_merged",
+      "dev_seconds": 225.9717110041529,
+      "family": "GR",
+      "mode": "merged",
+      "numeric_status": "passed",
+      "parameters": 21987584,
+      "peak_allocated_bytes": 22183524864,
+      "ppl": 35.33811626750696,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3093.934370189905
+    },
+    {
+      "ce": 3.574210247159853,
+      "condition": "GR_base",
+      "dev_seconds": 225.17844949662685,
+      "family": "GR",
+      "mode": "base",
+      "numeric_status": "passed",
+      "parameters": 23036160,
+      "peak_allocated_bytes": 24477817344,
+      "ppl": 35.666442016096845,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3207.538944626227
+    },
+    {
+      "ce": 3.497059448746913,
+      "condition": "MHC_qkv_ffn_only_lora",
+      "dev_seconds": 1063.949878057465,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "numeric_status": "passed",
+      "parameters": 22488080,
+      "peak_allocated_bytes": 23496071680,
+      "ppl": 33.01821730674184,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6433.877144319937
+    },
+    {
+      "ce": 3.522769393450992,
+      "condition": "MHC_ffn_lora",
+      "dev_seconds": 1072.8601585570723,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 22553696,
+      "peak_allocated_bytes": 22989347328,
+      "ppl": 33.878120513976626,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6141.776425147429
+    },
+    {
+      "ce": 3.50013910955331,
+      "condition": "MHC_qkv_ffn_lora",
+      "dev_seconds": 1157.199088247493,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 22881296,
+      "peak_allocated_bytes": 25162045952,
+      "ppl": 33.1200589548531,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6659.688378274441
+    },
+    {
+      "ce": 3.511849829248482,
+      "condition": "MHC_o_ffn_lora",
+      "dev_seconds": 1074.593065051362,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 22946912,
+      "peak_allocated_bytes": 24655845888,
+      "ppl": 33.510198631089,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6525.990984933451
+    },
+    {
+      "ce": 3.5026058664872095,
+      "condition": "MHC_qkv_lora",
+      "dev_seconds": 1107.1774707995355,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21898256,
+      "peak_allocated_bytes": 23487814144,
+      "ppl": 33.20185893879128,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6342.660748362541
+    },
+    {
+      "ce": 3.520481739053794,
+      "condition": "MHC_o_lora",
+      "dev_seconds": 1084.2240066248924,
+      "family": "MHC",
+      "mode": "o_lora",
+      "numeric_status": "passed",
+      "parameters": 21963872,
+      "peak_allocated_bytes": 22981089792,
+      "ppl": 33.80070766329894,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6069.999352812767
+    },
+    {
+      "ce": 3.492075179921711,
+      "condition": "MHC_qkv_o",
+      "dev_seconds": 1025.72210996598,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "numeric_status": "numerical_failure",
+      "parameters": 24650768,
+      "peak_allocated_bytes": 23475993088,
+      "ppl": 32.854055089722195,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6274.670953499153
+    },
+    {
+      "ce": 3.500473529482263,
+      "condition": "MHC_o",
+      "dev_seconds": 1053.5334296841174,
+      "family": "MHC",
+      "mode": "o",
+      "numeric_status": "numerical_failure",
+      "parameters": 24716384,
+      "peak_allocated_bytes": 22969268736,
+      "ppl": 33.131136814841035,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 5963.501096770167
+    },
+    {
+      "ce": 3.504135778740759,
+      "condition": "MHC_qkv",
+      "dev_seconds": 996.4037559200078,
+      "family": "MHC",
+      "mode": "qkv",
+      "numeric_status": "numerical_failure",
+      "parameters": 21505040,
+      "peak_allocated_bytes": 21821315584,
+      "ppl": 33.252693746104214,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6118.021824043244
+    },
+    {
+      "ce": 3.531661514815627,
+      "condition": "MHC_merged",
+      "dev_seconds": 986.9034655187279,
+      "family": "MHC",
+      "mode": "merged",
+      "numeric_status": "numerical_failure",
+      "parameters": 21505040,
+      "peak_allocated_bytes": 23431936512,
+      "ppl": 34.18071222046156,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6274.328881544992
+    },
+    {
+      "ce": 3.5189365038933333,
+      "condition": "MHC_base",
+      "dev_seconds": 1014.3935659527779,
+      "family": "MHC",
+      "mode": "base",
+      "numeric_status": "numerical_failure",
+      "parameters": 21570656,
+      "peak_allocated_bytes": 21314591232,
+      "ppl": 33.7485179544404,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 5824.9863004703075
+    },
+    {
+      "ce": 3.479459754783218,
+      "condition": "HC_qkv_ffn_only_lora",
+      "dev_seconds": 320.82490055449307,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "numeric_status": "passed",
+      "parameters": 21828608,
+      "peak_allocated_bytes": 22286670336,
+      "ppl": 32.442190602348,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3345.0273173078895
+    },
+    {
+      "ce": 3.4973368549991433,
+      "condition": "HC_ffn_lora",
+      "dev_seconds": 285.6805690396577,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21832768,
+      "peak_allocated_bytes": 23909915136,
+      "ppl": 33.02737803722343,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3111.760192083195
+    },
+    {
+      "ce": 3.479238683140253,
+      "condition": "HC_qkv_ffn_lora",
+      "dev_seconds": 383.3948147892952,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 22221824,
+      "peak_allocated_bytes": 23953168896,
+      "ppl": 32.43501934667999,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3576.2288801241666
+    },
+    {
+      "ce": 3.499007862680144,
+      "condition": "HC_o_ffn_lora",
+      "dev_seconds": 347.2866099756211,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 22225984,
+      "peak_allocated_bytes": 25576413696,
+      "ppl": 33.082613175924855,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3337.5110880434513
+    },
+    {
+      "ce": 3.4894521627927455,
+      "condition": "HC_qkv_lora",
+      "dev_seconds": 317.625228388235,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21238784,
+      "peak_allocated_bytes": 22279199232,
+      "ppl": 32.7679912632562,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3280.2251987103373
+    },
+    {
+      "ce": 3.503667490269325,
+      "condition": "HC_o_lora",
+      "dev_seconds": 288.14418606832623,
+      "family": "HC",
+      "mode": "o_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21242944,
+      "peak_allocated_bytes": 23902444032,
+      "ppl": 33.23712553846935,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3053.053264984861
+    },
+    {
+      "ce": 3.472170683072824,
+      "condition": "HC_qkv_o",
+      "dev_seconds": 307.2699721381068,
+      "family": "HC",
+      "mode": "qkv_o",
+      "numeric_status": "numerical_failure",
+      "parameters": 23991296,
+      "peak_allocated_bytes": 22267378176,
+      "ppl": 32.20657689440168,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3205.822345174849
+    },
+    {
+      "ce": 3.4847262145616122,
+      "condition": "HC_o",
+      "dev_seconds": 276.55821774341166,
+      "family": "HC",
+      "mode": "o",
+      "numeric_status": "numerical_failure",
+      "parameters": 23995456,
+      "peak_allocated_bytes": 23890622976,
+      "ppl": 32.61349678690386,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 2960.5971092805266
+    },
+    {
+      "ce": 3.4956847528002135,
+      "condition": "HC_qkv",
+      "dev_seconds": 257.5573973245919,
+      "family": "HC",
+      "mode": "qkv",
+      "numeric_status": "numerical_failure",
+      "parameters": 20845568,
+      "peak_allocated_bytes": 20611914240,
+      "ppl": 32.97285848168271,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3057.762769570574
+    },
+    {
+      "ce": 3.5061399735891507,
+      "condition": "HC_merged",
+      "dev_seconds": 264.24872175976634,
+      "family": "HC",
+      "mode": "merged",
+      "numeric_status": "numerical_failure",
+      "parameters": 20845568,
+      "peak_allocated_bytes": 22222535168,
+      "ppl": 33.319405452904235,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3095.8465837370604
+    },
+    {
+      "ce": 3.5161231302138702,
+      "condition": "HC_base",
+      "dev_seconds": 226.9420264083892,
+      "family": "HC",
+      "mode": "base",
+      "numeric_status": "numerical_failure",
+      "parameters": 20849728,
+      "peak_allocated_bytes": 22235945472,
+      "ppl": 33.65370419810788,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 2809.2350501790643
+    },
+    {
+      "ce": 3.5089241289307216,
+      "condition": "MHC_o_lora",
+      "dev_seconds": 1035.4594128858298,
+      "family": "MHC",
+      "mode": "o_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21963872,
+      "peak_allocated_bytes": 22981089792,
+      "ppl": 33.41230111153912,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6058.5601871833205
+    },
+    {
+      "ce": 3.5075755523574195,
+      "condition": "MHC_qkv_lora",
+      "dev_seconds": 1125.4492619484663,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21898256,
+      "peak_allocated_bytes": 23487814144,
+      "ppl": 33.36727243413404,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6377.717202629894
+    },
+    {
+      "ce": 3.509648812733346,
+      "condition": "MHC_o_ffn_lora",
+      "dev_seconds": 1141.1631338112056,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 22946912,
+      "peak_allocated_bytes": 24655845888,
+      "ppl": 33.4365232405953,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6380.5692105814815
+    },
+    {
+      "ce": 3.5055433156266207,
+      "condition": "MHC_qkv_ffn_lora",
+      "dev_seconds": 1113.6117346454412,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 22881296,
+      "peak_allocated_bytes": 25162045952,
+      "ppl": 33.299531094020836,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6729.752810699865
+    },
+    {
+      "ce": 3.5094198698997316,
+      "condition": "MHC_ffn_lora",
+      "dev_seconds": 1062.3323014769703,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 22553696,
+      "peak_allocated_bytes": 22989347328,
+      "ppl": 33.42886906443621,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6118.317200085148
+    },
+    {
+      "ce": 3.5064786752564787,
+      "condition": "MHC_qkv_ffn_only_lora",
+      "dev_seconds": 1058.876852164045,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "numeric_status": "passed",
+      "parameters": 22488080,
+      "peak_allocated_bytes": 23496071680,
+      "ppl": 33.33069270248273,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6446.652101259679
+    },
+    {
+      "ce": 3.5621943331170516,
+      "condition": "GR_base",
+      "dev_seconds": 211.03485183604062,
+      "family": "GR",
+      "mode": "base",
+      "numeric_status": "passed",
+      "parameters": 23036160,
+      "peak_allocated_bytes": 24477817344,
+      "ppl": 35.2404416321766,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3199.3180639520288
+    },
+    {
+      "ce": 3.5628128461575503,
+      "condition": "GR_merged",
+      "dev_seconds": 227.40797370672226,
+      "family": "GR",
+      "mode": "merged",
+      "numeric_status": "passed",
+      "parameters": 21987584,
+      "peak_allocated_bytes": 22183524864,
+      "ppl": 35.26224504703215,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3082.837949614972
+    },
+    {
+      "ce": 3.544367912522019,
+      "condition": "GR_qkv",
+      "dev_seconds": 230.90822771005332,
+      "family": "GR",
+      "mode": "qkv",
+      "numeric_status": "passed",
+      "parameters": 21987584,
+      "peak_allocated_bytes": 22183516672,
+      "ppl": 34.61779694933311,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3066.4476077519357
+    },
+    {
+      "ce": 3.5535745662409335,
+      "condition": "GR_o",
+      "dev_seconds": 253.07701675221324,
+      "family": "GR",
+      "mode": "o",
+      "numeric_status": "passed",
+      "parameters": 26181888,
+      "peak_allocated_bytes": 26133281280,
+      "ppl": 34.93798267627285,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3355.983806371689
+    },
+    {
+      "ce": 3.5355248818066896,
+      "condition": "GR_qkv_o",
+      "dev_seconds": 256.4114769846201,
+      "family": "GR",
+      "mode": "qkv_o",
+      "numeric_status": "passed",
+      "parameters": 25133312,
+      "peak_allocated_bytes": 23838980608,
+      "ppl": 34.31302026849304,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3223.792533017695
+    },
+    {
+      "ce": 3.5605248667926155,
+      "condition": "GR_o_lora",
+      "dev_seconds": 282.3346517588943,
+      "family": "GR",
+      "mode": "o_lora",
+      "numeric_status": "passed",
+      "parameters": 23429376,
+      "peak_allocated_bytes": 26144315904,
+      "ppl": 35.181657983927096,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3436.0841562487185
+    },
+    {
+      "ce": 3.547672304019663,
+      "condition": "GR_qkv_lora",
+      "dev_seconds": 283.19872559420764,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "numeric_status": "passed",
+      "parameters": 22380800,
+      "peak_allocated_bytes": 23850015232,
+      "ppl": 34.73237690750122,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3300.594751019031
+    },
+    {
+      "ce": 3.5622172220397945,
+      "condition": "GR_o_ffn_lora",
+      "dev_seconds": 335.0710356384516,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 24412416,
+      "peak_allocated_bytes": 27819072000,
+      "ppl": 35.2412482571539,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3729.8327354229987
+    },
+    {
+      "ce": 3.531760685425403,
+      "condition": "GR_qkv_ffn_lora",
+      "dev_seconds": 336.26359071955085,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 23363840,
+      "peak_allocated_bytes": 25525557760,
+      "ppl": 34.18410211062099,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3616.4344617854804
+    },
+    {
+      "ce": 3.5632103411914597,
+      "condition": "GR_ffn_lora",
+      "dev_seconds": 280.5710797328502,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 24019200,
+      "peak_allocated_bytes": 26152573440,
+      "ppl": 35.27626440044993,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3535.7456841226667
+    },
+    {
+      "ce": 3.543455217544027,
+      "condition": "GR_qkv_ffn_only_lora",
+      "dev_seconds": 277.97679648548365,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "numeric_status": "passed",
+      "parameters": 22970624,
+      "peak_allocated_bytes": 23858272768,
+      "ppl": 34.586215874045,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3393.1692974362522
+    },
+    {
+      "ce": 3.5052159991039837,
+      "condition": "HC_base",
+      "dev_seconds": 227.20791164971888,
+      "family": "HC",
+      "mode": "base",
+      "numeric_status": "numerical_failure",
+      "parameters": 20849728,
+      "peak_allocated_bytes": 22235945472,
+      "ppl": 33.28863339089414,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 2824.8187666907907
+    },
+    {
+      "ce": 3.503944619447186,
+      "condition": "HC_merged",
+      "dev_seconds": 261.78354626894,
+      "family": "HC",
+      "mode": "merged",
+      "numeric_status": "numerical_failure",
+      "parameters": 20845568,
+      "peak_allocated_bytes": 22222535168,
+      "ppl": 33.24633779217749,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3114.2611690517515
+    },
+    {
+      "ce": 3.489046519071582,
+      "condition": "HC_qkv",
+      "dev_seconds": 264.3038398735225,
+      "family": "HC",
+      "mode": "qkv",
+      "numeric_status": "numerical_failure",
+      "parameters": 20845568,
+      "peak_allocated_bytes": 20611914240,
+      "ppl": 32.75470182891514,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3057.977654883638
+    },
+    {
+      "ce": 3.4841614371887903,
+      "condition": "HC_o",
+      "dev_seconds": 264.3234676551074,
+      "family": "HC",
+      "mode": "o",
+      "numeric_status": "numerical_failure",
+      "parameters": 23995456,
+      "peak_allocated_bytes": 23890622976,
+      "ppl": 32.59508262231123,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 2985.73296908848
+    },
+    {
+      "ce": 3.4572956825778696,
+      "condition": "HC_qkv_o",
+      "dev_seconds": 296.39654863625765,
+      "family": "HC",
+      "mode": "qkv_o",
+      "numeric_status": "numerical_failure",
+      "parameters": 23991296,
+      "peak_allocated_bytes": 22267378176,
+      "ppl": 31.731049550021023,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3212.5024376027286
+    },
+    {
+      "ce": 3.496252623143627,
+      "condition": "HC_o_lora",
+      "dev_seconds": 291.26827915757895,
+      "family": "HC",
+      "mode": "o_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21242944,
+      "peak_allocated_bytes": 23902444032,
+      "ppl": 32.99158810764827,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3062.1195299122483
+    },
+    {
+      "ce": 3.4829811167636895,
+      "condition": "HC_qkv_lora",
+      "dev_seconds": 340.06393186189234,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21238784,
+      "peak_allocated_bytes": 22279199232,
+      "ppl": 32.556632676626286,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3294.6965397316962
+    },
+    {
+      "ce": 3.4881219447128897,
+      "condition": "HC_o_ffn_lora",
+      "dev_seconds": 347.9429605733603,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 22225984,
+      "peak_allocated_bytes": 25576413696,
+      "ppl": 32.724431667141566,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3348.9203149341047
+    },
+    {
+      "ce": 3.470394350104593,
+      "condition": "HC_qkv_ffn_lora",
+      "dev_seconds": 382.916920280084,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 22221824,
+      "peak_allocated_bytes": 23953168896,
+      "ppl": 32.14941807165065,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3625.8287039678544
+    },
+    {
+      "ce": 3.4974808058268163,
+      "condition": "HC_ffn_lora",
+      "dev_seconds": 289.7318647541106,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21832768,
+      "peak_allocated_bytes": 23909915136,
+      "ppl": 33.032132697838215,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3109.5959260948002
+    },
+    {
+      "ce": 3.4753385586298884,
+      "condition": "HC_qkv_ffn_only_lora",
+      "dev_seconds": 320.65102369338274,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 21828608,
+      "peak_allocated_bytes": 22286670336,
+      "ppl": 32.30876509641729,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3356.404920650646
+    },
+    {
+      "ce": 3.5195166847398505,
+      "condition": "MHC_base",
+      "dev_seconds": 1026.0182517450303,
+      "family": "MHC",
+      "mode": "base",
+      "numeric_status": "passed",
+      "parameters": 21570656,
+      "peak_allocated_bytes": 21314591232,
+      "ppl": 33.76810387929574,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 5862.258605768904
+    },
+    {
+      "ce": 3.525711729590118,
+      "condition": "MHC_merged",
+      "dev_seconds": 1043.771306488663,
+      "family": "MHC",
+      "mode": "merged",
+      "numeric_status": "numerical_failure",
+      "parameters": 21505040,
+      "peak_allocated_bytes": 23431936512,
+      "ppl": 33.977948123461964,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6136.772995205596
+    },
+    {
+      "ce": 3.5131284756834513,
+      "condition": "MHC_qkv",
+      "dev_seconds": 1047.784368896857,
+      "family": "MHC",
+      "mode": "qkv",
+      "numeric_status": "passed",
+      "parameters": 21505040,
+      "peak_allocated_bytes": 21821315584,
+      "ppl": 33.553073732309905,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6148.041186455637
+    },
+    {
+      "ce": 3.4983481618027334,
+      "condition": "MHC_o",
+      "dev_seconds": 1051.9863535016775,
+      "family": "MHC",
+      "mode": "o",
+      "numeric_status": "passed",
+      "parameters": 24716384,
+      "peak_allocated_bytes": 22969268736,
+      "ppl": 33.06079574426633,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6007.4693292714655
+    },
+    {
+      "ce": 3.494908827509773,
+      "condition": "MHC_qkv_o",
+      "dev_seconds": 1078.825616568327,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "numeric_status": "passed",
+      "parameters": 24650768,
+      "peak_allocated_bytes": 23475993088,
+      "ppl": 32.94728393014243,
+      "score_admission": "SA1-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6281.939635500312
+    },
+    {
+      "ce": 3.4958126590381178,
+      "condition": "HC_o_full_ffn_lora",
+      "dev_seconds": 330.51687150262296,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 24978496,
+      "peak_allocated_bytes": 25564592640,
+      "ppl": 32.977076185693626,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3273.8193475566804
+    },
+    {
+      "ce": 3.4765623261538887,
+      "condition": "HC_qkv_o_full_ffn_lora",
+      "dev_seconds": 362.49712614156306,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 24974336,
+      "peak_allocated_bytes": 23941347840,
+      "ppl": 32.34832771667032,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3527.877268364653
+    },
+    {
+      "ce": 3.4938391603264387,
+      "condition": "MHC_o_full_ffn_lora",
+      "dev_seconds": 1131.6017166376114,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 25699424,
+      "peak_allocated_bytes": 24644024832,
+      "ppl": 32.91206014396499,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 6360.778207439929
+    },
+    {
+      "ce": 3.489587578678928,
+      "condition": "MHC_qkv_o_full_ffn_lora",
+      "dev_seconds": 1152.5456497948617,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 25633808,
+      "peak_allocated_bytes": 25150749184,
+      "ppl": 32.772428870286,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 6633.447055369616
+    },
+    {
+      "ce": 3.549084270742871,
+      "condition": "GR_o_full_ffn_lora",
+      "dev_seconds": 315.42596934363246,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 27164928,
+      "peak_allocated_bytes": 27807250944,
+      "ppl": 34.781452506315446,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3704.7966727763414
+    },
+    {
+      "ce": 3.51765183403994,
+      "condition": "GR_qkv_o_full_ffn_lora",
+      "dev_seconds": 314.0934653803706,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 26116352,
+      "peak_allocated_bytes": 25512950272,
+      "ppl": 33.70519008778862,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3532.6826770976186
+    },
+    {
+      "ce": 3.475480016503222,
+      "condition": "MUDD_baseline",
+      "dev_seconds": 243.0136092826724,
+      "family": "MUDD",
+      "mode": "baseline",
+      "numeric_status": "passed",
+      "parameters": 20985377,
+      "peak_allocated_bytes": 20861752832,
+      "ppl": 32.31333574888763,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 2705.1718855574727
+    },
+    {
+      "ce": 3.5258987508996595,
+      "condition": "ATTNRES_FULL_baseline",
+      "dev_seconds": 176.41358262114227,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "numeric_status": "numerical_failure",
+      "parameters": 20799744,
+      "peak_allocated_bytes": 11269834752,
+      "ppl": 33.98430331807543,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 8611.328453002498
+    },
+    {
+      "ce": 3.503896657138828,
+      "condition": "DEPTH_ATTN_baseline",
+      "dev_seconds": 170.16990871727467,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "numeric_status": "passed",
+      "parameters": 20783360,
+      "peak_allocated_bytes": 10600094208,
+      "ppl": 33.24474325931157,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 1683.7701681666076
+    },
+    {
+      "ce": 3.5010312867128888,
+      "condition": "DEPTH_ATTN_baseline",
+      "dev_seconds": 165.58175584301353,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "numeric_status": "passed",
+      "parameters": 20783360,
+      "peak_allocated_bytes": 10600094208,
+      "ppl": 33.14962110035112,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 1688.4705760218203
+    },
+    {
+      "ce": 3.522778044593495,
+      "condition": "ATTNRES_FULL_baseline",
+      "dev_seconds": 176.7464973963797,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "numeric_status": "passed",
+      "parameters": 20799744,
+      "peak_allocated_bytes": 11269834752,
+      "ppl": 33.878413599692685,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 8599.761260764673
+    },
+    {
+      "ce": 3.4614423924083404,
+      "condition": "MUDD_baseline",
+      "dev_seconds": 240.09002621285617,
+      "family": "MUDD",
+      "mode": "baseline",
+      "numeric_status": "passed",
+      "parameters": 20985377,
+      "peak_allocated_bytes": 20861752832,
+      "ppl": 31.8629021935117,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 2705.036565694958
+    },
+    {
+      "ce": 3.52083024206534,
+      "condition": "GR_qkv_o_full_ffn_lora",
+      "dev_seconds": 317.4859887100756,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 26116352,
+      "peak_allocated_bytes": 25512950272,
+      "ppl": 33.812489364571924,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3532.8584376312792
+    },
+    {
+      "ce": 3.5558719418565565,
+      "condition": "GR_o_full_ffn_lora",
+      "dev_seconds": 309.2328968979418,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 27164928,
+      "peak_allocated_bytes": 27807250944,
+      "ppl": 35.018340616575,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3666.971391968429
+    },
+    {
+      "ce": 3.490264698491902,
+      "condition": "MHC_qkv_o_full_ffn_lora",
+      "dev_seconds": 1137.8863093145192,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 25633808,
+      "peak_allocated_bytes": 25150749184,
+      "ppl": 32.79462724582515,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6617.129599176347
+    },
+    {
+      "ce": 3.494573483679181,
+      "condition": "MHC_o_full_ffn_lora",
+      "dev_seconds": 1107.7583073079586,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 25699424,
+      "peak_allocated_bytes": 24644024832,
+      "ppl": 32.93623711408603,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6316.105695027858
+    },
+    {
+      "ce": 3.466472458438093,
+      "condition": "HC_qkv_o_full_ffn_lora",
+      "dev_seconds": 354.6305423974991,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 24974336,
+      "peak_allocated_bytes": 23941347840,
+      "ppl": 32.0235784627866,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3536.0534936394542
+    },
+    {
+      "ce": 3.4803705412526367,
+      "condition": "HC_o_full_ffn_lora",
+      "dev_seconds": 342.8712596744299,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 24978496,
+      "peak_allocated_bytes": 25564592640,
+      "ppl": 32.47175197059051,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3286.249598033726
+    },
+    {
+      "ce": 3.5466589787129736,
+      "condition": "GR_o_full_ffn_lora",
+      "dev_seconds": 313.4780169110745,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 27164928,
+      "peak_allocated_bytes": 27807250944,
+      "ppl": 34.69719953708929,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3686.8644936922938
+    },
+    {
+      "ce": 3.5312809467891575,
+      "condition": "GR_qkv_o_full_ffn_lora",
+      "dev_seconds": 303.3493737913668,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "numeric_status": "passed",
+      "parameters": 26116352,
+      "peak_allocated_bytes": 25512950272,
+      "ppl": 34.167706609185366,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3564.5503695122898
+    },
+    {
+      "ce": 3.470161877623312,
+      "condition": "MUDD_baseline",
+      "dev_seconds": 259.2707404792309,
+      "family": "MUDD",
+      "mode": "baseline",
+      "numeric_status": "passed",
+      "parameters": 20985377,
+      "peak_allocated_bytes": 20861752832,
+      "ppl": 32.141945085325275,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 2711.773867484182
+    },
+    {
+      "ce": 3.5118595055923225,
+      "condition": "ATTNRES_FULL_baseline",
+      "dev_seconds": 187.7484923209995,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "numeric_status": "passed",
+      "parameters": 20799744,
+      "peak_allocated_bytes": 11269834752,
+      "ppl": 33.51052288886193,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 8588.192883724347
+    },
+    {
+      "ce": 3.5091391193924575,
+      "condition": "DEPTH_ATTN_baseline",
+      "dev_seconds": 158.48040186613798,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "numeric_status": "numerical_failure",
+      "parameters": 20783360,
+      "peak_allocated_bytes": 10600094208,
+      "ppl": 33.41948520981138,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 1668.3859234880656
+    },
+    {
+      "ce": 3.47890256282248,
+      "condition": "HC_o_full_ffn_lora",
+      "dev_seconds": 318.0984488222748,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 24978496,
+      "peak_allocated_bytes": 25564592640,
+      "ppl": 32.424119109668396,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3279.17823144421
+    },
+    {
+      "ce": 3.4472194209407157,
+      "condition": "HC_qkv_o_full_ffn_lora",
+      "dev_seconds": 349.21831100061536,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 24974336,
+      "peak_allocated_bytes": 23941347840,
+      "ppl": 31.41292463927559,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3521.4144004695117
+    },
+    {
+      "ce": 3.4961581879300785,
+      "condition": "MHC_o_full_ffn_lora",
+      "dev_seconds": 1133.2003947999328,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 25699424,
+      "peak_allocated_bytes": 24644024832,
+      "ppl": 32.988472687085036,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6315.562188990414
+    },
+    {
+      "ce": 3.495983513197425,
+      "condition": "MHC_qkv_o_full_ffn_lora",
+      "dev_seconds": 1150.6104685459286,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "numeric_status": "numerical_failure",
+      "parameters": 25633808,
+      "peak_allocated_bytes": 25150749184,
+      "ppl": 32.982710937668436,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6622.663159135729
+    },
+    {
+      "ce": 3.561249061750351,
+      "condition": "JOINT_FFN_qkv_o_bottleneck",
+      "dev_seconds": 209.63067816384137,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck",
+      "numeric_status": "passed",
+      "parameters": 23929088,
+      "peak_allocated_bytes": 13184858624,
+      "ppl": 35.20714559112821,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 2391.617823274806
+    },
+    {
+      "ce": 3.565630410150994,
+      "condition": "JOINT_FFN_qkv_o_bottleneck",
+      "dev_seconds": 213.58903029933572,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck",
+      "numeric_status": "passed",
+      "parameters": 23929088,
+      "peak_allocated_bytes": 13184858624,
+      "ppl": 35.36173877816124,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 2407.827751919627
+    },
+    {
+      "ce": 3.556082935827332,
+      "condition": "JOINT_FFN_qkv_o_bottleneck",
+      "dev_seconds": 216.84042372368276,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck",
+      "numeric_status": "passed",
+      "parameters": 23929088,
+      "peak_allocated_bytes": 13184858624,
+      "ppl": 35.02573005484771,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 2387.411749191582
+    },
+    {
+      "ce": 3.5457231868061605,
+      "condition": "JOINT_FFN_qkv_o_bottleneck_main",
+      "dev_seconds": 211.48226868733764,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck_main",
+      "numeric_status": "passed",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 13182892544,
+      "ppl": 34.66474536611703,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 2386.1123029571027
+    },
+    {
+      "ce": 3.5351723501408756,
+      "condition": "JOINT_FFN_qkv_o_bottleneck_main",
+      "dev_seconds": 224.0848727505654,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck_main",
+      "numeric_status": "passed",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 13182892544,
+      "ppl": 34.300925974234794,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 2384.4174538329244
+    },
+    {
+      "ce": 3.539007375987963,
+      "condition": "JOINT_FFN_qkv_o_bottleneck_main",
+      "dev_seconds": 213.21168078109622,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck_main",
+      "numeric_status": "passed",
+      "parameters": 23732480,
+      "peak_allocated_bytes": 13182892544,
+      "ppl": 34.4327234738003,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 2380.2947454396635
+    },
+    {
+      "ce": 3.5462789381262345,
+      "condition": "INDEPENDENT_FFN_qkv_o_independent",
+      "dev_seconds": 273.01408353075385,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent",
+      "numeric_status": "passed",
+      "parameters": 23929088,
+      "peak_allocated_bytes": 14796257792,
+      "ppl": 34.684015698374594,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 2723.8738296963274
+    },
+    {
+      "ce": 3.5570494332326423,
+      "condition": "INDEPENDENT_FFN_qkv_o_independent_main",
+      "dev_seconds": 265.6964947525412,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent_main",
+      "numeric_status": "passed",
+      "parameters": 23339264,
+      "peak_allocated_bytes": 14435283968,
+      "ppl": 35.05959869640547,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 2656.6034151483327
+    },
+    {
+      "ce": 3.5431387761869457,
+      "condition": "SINGLE_MATCHED_ffn_5p5d",
+      "dev_seconds": 144.06414760276675,
+      "family": "SINGLE_MATCHED",
+      "mode": "ffn_5p5d",
+      "numeric_status": "passed",
+      "parameters": 23929088,
+      "peak_allocated_bytes": 8886327808,
+      "ppl": 34.57527309642252,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 1500.8429988939315
+    },
+    {
+      "ce": 3.549450939125328,
+      "condition": "SINGLE_MATCHED_ffn_5p5d",
+      "dev_seconds": 141.59680017270148,
+      "family": "SINGLE_MATCHED",
+      "mode": "ffn_5p5d",
+      "numeric_status": "passed",
+      "parameters": 23929088,
+      "peak_allocated_bytes": 8886327808,
+      "ppl": 34.794208103639654,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 1502.62069757469
+    },
+    {
+      "ce": 3.550694706729837,
+      "condition": "INDEPENDENT_FFN_qkv_o_independent_main",
+      "dev_seconds": 265.0525551382452,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent_main",
+      "numeric_status": "numerical_failure",
+      "parameters": 23339264,
+      "peak_allocated_bytes": 14435283968,
+      "ppl": 34.83751093625139,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 2665.6013665590435
+    },
+    {
+      "ce": 3.5349986922343564,
+      "condition": "INDEPENDENT_FFN_qkv_o_independent",
+      "dev_seconds": 269.8992269244045,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent",
+      "numeric_status": "passed",
+      "parameters": 23929088,
+      "peak_allocated_bytes": 14796257792,
+      "ppl": 34.29496986441618,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 2746.231159258634
+    },
+    {
+      "ce": 3.5510986780655642,
+      "condition": "INDEPENDENT_FFN_qkv_o_independent_main",
+      "dev_seconds": 265.17147158272564,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent_main",
+      "numeric_status": "passed",
+      "parameters": 23339264,
+      "peak_allocated_bytes": 14435283968,
+      "ppl": 34.85158713507671,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 2689.7043796144426
+    },
+    {
+      "ce": 3.5599768757955568,
+      "condition": "SINGLE_MATCHED_ffn_5p5d",
+      "dev_seconds": 141.12340446934104,
+      "family": "SINGLE_MATCHED",
+      "mode": "ffn_5p5d",
+      "numeric_status": "numerical_failure",
+      "parameters": 23929088,
+      "peak_allocated_bytes": 8886327808,
+      "ppl": 35.162384033548264,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 1512.0499053820968
+    },
+    {
+      "ce": 3.5338167170140817,
+      "condition": "INDEPENDENT_FFN_qkv_o_independent",
+      "dev_seconds": 268.62989773228765,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent",
+      "numeric_status": "passed",
+      "parameters": 23929088,
+      "peak_allocated_bytes": 14796257792,
+      "ppl": 34.2544580065789,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 2735.958119723946
+    },
+    {
+      "ce": 3.584931564643043,
+      "condition": "SINGLE_STANDARD_ffn_4d",
+      "dev_seconds": 145.4987029992044,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "numeric_status": "passed",
+      "parameters": 20783360,
+      "peak_allocated_bytes": 8030820864,
+      "ppl": 36.050890478878436,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 1474.1188803557307
+    },
+    {
+      "ce": 3.575285298820048,
+      "condition": "SINGLE_STANDARD_ffn_4d",
+      "dev_seconds": 139.63136857375503,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "numeric_status": "passed",
+      "parameters": 20783360,
+      "peak_allocated_bytes": 8030820864,
+      "ppl": 35.70480590168406,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 1471.8351210933179
+    },
+    {
+      "ce": 3.5744146698986836,
+      "condition": "SINGLE_STANDARD_ffn_4d",
+      "dev_seconds": 152.92757740803063,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "numeric_status": "numerical_failure",
+      "parameters": 20783360,
+      "peak_allocated_bytes": 8030820864,
+      "ppl": 35.67373379313524,
+      "score_admission": "S45-SA2-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 1482.3702886886895
+    },
+    {
+      "ce": 3.5217920912191607,
+      "condition": "HC_base_main",
+      "dev_seconds": 222.64770281128585,
+      "family": "HC",
+      "mode": "base_main",
+      "numeric_status": "numerical_failure",
+      "parameters": 20848945,
+      "peak_allocated_bytes": 22130554368,
+      "ppl": 33.84502752474816,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 2836.106104504317
+    },
+    {
+      "ce": 3.4811844948676485,
+      "condition": "HC_qkv_o_full_ffn_lora_main",
+      "dev_seconds": 356.047868905589,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "numeric_status": "numerical_failure",
+      "parameters": 24912113,
+      "peak_allocated_bytes": 23732070912,
+      "ppl": 32.49819323001226,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3521.8522016387433
+    },
+    {
+      "ce": 3.519178899380068,
+      "condition": "MHC_base_main",
+      "dev_seconds": 1120.499345721677,
+      "family": "MHC",
+      "mode": "base_main",
+      "numeric_status": "passed",
+      "parameters": 21567581,
+      "peak_allocated_bytes": 21310228992,
+      "ppl": 33.75669943441339,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 5951.81462623924
+    },
+    {
+      "ce": 3.4878724157489893,
+      "condition": "MHC_qkv_o_full_ffn_lora_main",
+      "dev_seconds": 1103.002539679408,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "numeric_status": "numerical_failure",
+      "parameters": 25569293,
+      "peak_allocated_bytes": 25043811840,
+      "ppl": 32.71626699231722,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 7006.565154762939
+    },
+    {
+      "ce": 3.5650105472778697,
+      "condition": "GR_base_main",
+      "dev_seconds": 215.93640862591565,
+      "family": "GR",
+      "mode": "base_main",
+      "numeric_status": "passed",
+      "parameters": 23033088,
+      "peak_allocated_bytes": 24477256192,
+      "ppl": 35.339826141280184,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3216.7433726862073
+    },
+    {
+      "ce": 3.524910890529461,
+      "condition": "GR_qkv_o_full_ffn_lora_main",
+      "dev_seconds": 303.4925583079457,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "numeric_status": "passed",
+      "parameters": 26051840,
+      "peak_allocated_bytes": 25407454720,
+      "ppl": 33.950748148258725,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 1001,
+      "train_seconds_including_overhead": 3517.314946545288
+    },
+    {
+      "ce": 3.5156493090948406,
+      "condition": "GR_qkv_o_full_ffn_lora_main",
+      "dev_seconds": 305.62008319981396,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "numeric_status": "passed",
+      "parameters": 26051840,
+      "peak_allocated_bytes": 25407454720,
+      "ppl": 33.63776213946553,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3514.4882324505597
+    },
+    {
+      "ce": 3.561433055648923,
+      "condition": "GR_base_main",
+      "dev_seconds": 217.24503400176764,
+      "family": "GR",
+      "mode": "base_main",
+      "numeric_status": "passed",
+      "parameters": 23033088,
+      "peak_allocated_bytes": 24477256192,
+      "ppl": 35.21362408708669,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3223.5452558677644
+    },
+    {
+      "ce": 3.500870989916213,
+      "condition": "MHC_qkv_o_full_ffn_lora_main",
+      "dev_seconds": 1098.1862070281059,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "numeric_status": "numerical_failure",
+      "parameters": 25569293,
+      "peak_allocated_bytes": 25043811840,
+      "ppl": 33.14430774814576,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 6488.975918494165
+    },
+    {
+      "ce": 3.521601575560114,
+      "condition": "MHC_base_main",
+      "dev_seconds": 978.9867169521749,
+      "family": "MHC",
+      "mode": "base_main",
+      "numeric_status": "numerical_failure",
+      "parameters": 21567581,
+      "peak_allocated_bytes": 21310228992,
+      "ppl": 33.838580131208055,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 5760.320937691256
+    },
+    {
+      "ce": 3.4733732299176694,
+      "condition": "HC_qkv_o_full_ffn_lora_main",
+      "dev_seconds": 353.5815482959151,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "numeric_status": "numerical_failure",
+      "parameters": 24912113,
+      "peak_allocated_bytes": 23732070912,
+      "ppl": 32.245330108436804,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 3474.3314772360027
+    },
+    {
+      "ce": 3.509083418161139,
+      "condition": "HC_base_main",
+      "dev_seconds": 232.23685283772647,
+      "family": "HC",
+      "mode": "base_main",
+      "numeric_status": "numerical_failure",
+      "parameters": 20848945,
+      "peak_allocated_bytes": 22130554368,
+      "ppl": 33.417623755178305,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 2002,
+      "train_seconds_including_overhead": 2782.115280231461
+    },
+    {
+      "ce": 3.489329610749798,
+      "condition": "MHC_qkv_o_full_ffn_lora_main",
+      "dev_seconds": 1100.9669386185706,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "numeric_status": "passed",
+      "parameters": 25569293,
+      "peak_allocated_bytes": 25043811840,
+      "ppl": 32.76397572504483,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 6559.429650168866
+    },
+    {
+      "ce": 3.5711048628772324,
+      "condition": "GR_base_main",
+      "dev_seconds": 213.98239356651902,
+      "family": "GR",
+      "mode": "base_main",
+      "numeric_status": "passed",
+      "parameters": 23033088,
+      "peak_allocated_bytes": 24477256192,
+      "ppl": 35.555855802856314,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3198.927025506273
+    },
+    {
+      "ce": 3.5276028329000404,
+      "condition": "GR_qkv_o_full_ffn_lora_main",
+      "dev_seconds": 307.25301687419415,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "numeric_status": "passed",
+      "parameters": 26051840,
+      "peak_allocated_bytes": 25407454720,
+      "ppl": 34.04226472912774,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3496.635210463777
+    },
+    {
+      "ce": 3.5078949829065693,
+      "condition": "HC_base_main",
+      "dev_seconds": 229.72881722450256,
+      "family": "HC",
+      "mode": "base_main",
+      "numeric_status": "numerical_failure",
+      "parameters": 20848945,
+      "peak_allocated_bytes": 22130554368,
+      "ppl": 33.37793266280201,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 2780.0722144655883
+    },
+    {
+      "ce": 3.4605109224966224,
+      "condition": "HC_qkv_o_full_ffn_lora_main",
+      "dev_seconds": 343.22691657207906,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "numeric_status": "numerical_failure",
+      "parameters": 24912113,
+      "peak_allocated_bytes": 23732070912,
+      "ppl": 31.833236677231252,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 3472.6131966989487
+    },
+    {
+      "ce": 3.514497162158827,
+      "condition": "MHC_base_main",
+      "dev_seconds": 960.763389762491,
+      "family": "MHC",
+      "mode": "base_main",
+      "numeric_status": "passed",
+      "parameters": 21567581,
+      "peak_allocated_bytes": 21310228992,
+      "ppl": 33.59902881240892,
+      "score_admission": "SA3-post-hoc-full-sequence-only",
+      "seed": 3003,
+      "train_seconds_including_overhead": 5780.4973817858845
+    }
+  ],
+  "cells": [
+    {
+      "family": "HC",
+      "mode": "base",
+      "ce": {
+        "values": [
+          3.517177931879055,
+          3.5161231302138702,
+          3.5052159991039837
+        ],
+        "mean": 3.5128390203989697,
+        "sample_sd": 0.0066227631609529795
+      },
+      "parameters": 20849728,
+      "train_hours": {
+        "values": [
+          0.7767511719077205,
+          0.7803430694941845,
+          0.7846718796363308
+        ],
+        "mean": 0.7805887070127453,
+        "sample_sd": 0.003966063044558202
+      },
+      "numeric_passed": 1
+    },
+    {
+      "family": "HC",
+      "mode": "merged",
+      "ce": {
+        "values": [
+          3.5221441327376435,
+          3.5061399735891507,
+          3.503944619447186
+        ],
+        "mean": 3.5107429085913266,
+        "sample_sd": 0.009934577443357934
+      },
+      "parameters": 20845568,
+      "train_hours": {
+        "values": [
+          0.8581055377377197,
+          0.8599573843714057,
+          0.8650725469588199
+        ],
+        "mean": 0.8610451563559818,
+        "sample_sd": 0.0036086341307404782
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "HC",
+      "mode": "qkv",
+      "ce": {
+        "values": [
+          3.5075666968178556,
+          3.4956847528002135,
+          3.489046519071582
+        ],
+        "mean": 3.4974326562298836,
+        "sample_sd": 0.00938299636246243
+      },
+      "parameters": 20845568,
+      "train_hours": {
+        "values": [
+          0.8457429954999437,
+          0.8493785471029373,
+          0.8494382374676772
+        ],
+        "mean": 0.8481865933568528,
+        "sample_sd": 0.0021164282647017562
+      },
+      "numeric_passed": 1
+    },
+    {
+      "family": "HC",
+      "mode": "o",
+      "ce": {
+        "values": [
+          3.5005613956466823,
+          3.4847262145616122,
+          3.4841614371887903
+        ],
+        "mean": 3.4898163491323615,
+        "sample_sd": 0.009309767011928892
+      },
+      "parameters": 23995456,
+      "train_hours": {
+        "values": [
+          0.8205840105490966,
+          0.8223880859112574,
+          0.8293702691912445
+        ],
+        "mean": 0.8241141218838661,
+        "sample_sd": 0.0046404725369011786
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "HC",
+      "mode": "qkv_o",
+      "ce": {
+        "values": [
+          3.484953641004129,
+          3.472170683072824,
+          3.4572956825778696
+        ],
+        "mean": 3.4714733355516074,
+        "sample_sd": 0.013842159739404173
+      },
+      "parameters": 23991296,
+      "train_hours": {
+        "values": [
+          0.8950269732743295,
+          0.8905062069930136,
+          0.8923617882229802
+        ],
+        "mean": 0.8926316561634411,
+        "sample_sd": 0.0022724333810998647
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "HC",
+      "mode": "o_lora",
+      "ce": {
+        "values": [
+          3.514018570787261,
+          3.503667490269325,
+          3.496252623143627
+        ],
+        "mean": 3.5046462280667376,
+        "sample_sd": 0.008923321672793708
+      },
+      "parameters": 21242944,
+      "train_hours": {
+        "values": [
+          0.844331056162094,
+          0.8480703513846836,
+          0.8505887583089579
+        ],
+        "mean": 0.8476633886185785,
+        "sample_sd": 0.003148638286539591
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "HC",
+      "mode": "qkv_lora",
+      "ce": {
+        "values": [
+          3.4993320135653163,
+          3.4894521627927455,
+          3.4829811167636895
+        ],
+        "mean": 3.490588431040584,
+        "sample_sd": 0.008234457219674328
+      },
+      "parameters": 21238784,
+      "train_hours": {
+        "values": [
+          0.9116608942957181,
+          0.911173666308427,
+          0.9151934832588046
+        ],
+        "mean": 0.9126760146209832,
+        "sample_sd": 0.002193760250052523
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "ce": {
+        "values": [
+          3.4981811637757807,
+          3.499007862680144,
+          3.4881219447128897
+        ],
+        "mean": 3.4951036570562715,
+        "sample_sd": 0.006060452805188369
+      },
+      "parameters": 22225984,
+      "train_hours": {
+        "values": [
+          0.9310512557553334,
+          0.9270864133454031,
+          0.9302556430372513
+        ],
+        "mean": 0.9294644373793293,
+        "sample_sd": 0.002097498183251037
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "ce": {
+        "values": [
+          3.488797608898381,
+          3.479238683140253,
+          3.470394350104593
+        ],
+        "mean": 3.479476880714409,
+        "sample_sd": 0.009203941390569223
+      },
+      "parameters": 22221824,
+      "train_hours": {
+        "values": [
+          0.9987637256567056,
+          0.9933969111456018,
+          1.0071746399910706
+        ],
+        "mean": 0.9997784255977926,
+        "sample_sd": 0.006944686098928254
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "HC",
+      "mode": "ffn_lora",
+      "ce": {
+        "values": [
+          3.5004788302110796,
+          3.4973368549991433,
+          3.4974808058268163
+        ],
+        "mean": 3.498432163679013,
+        "sample_sd": 0.0017739259793768134
+      },
+      "parameters": 21832768,
+      "train_hours": {
+        "values": [
+          0.8583867024480262,
+          0.8643778311342208,
+          0.8637766461374445
+        ],
+        "mean": 0.8621803932398971,
+        "sample_sd": 0.0032991549248758243
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "ce": {
+        "values": [
+          3.4941634509870436,
+          3.479459754783218,
+          3.4753385586298884
+        ],
+        "mean": 3.48298725480005,
+        "sample_sd": 0.009895786241688059
+      },
+      "parameters": 21828608,
+      "train_hours": {
+        "values": [
+          0.9325610793392277,
+          0.9291742548077471,
+          0.932334700180735
+        ],
+        "mean": 0.9313566781092366,
+        "sample_sd": 0.0018934203128236882
+      },
+      "numeric_passed": 1
+    },
+    {
+      "family": "MHC",
+      "mode": "base",
+      "ce": {
+        "values": [
+          3.5150463804302667,
+          3.5189365038933333,
+          3.5195166847398505
+        ],
+        "mean": 3.517833189687817,
+        "sample_sd": 0.002430819168951402
+      },
+      "parameters": 21570656,
+      "train_hours": {
+        "values": [
+          1.5718465493158955,
+          1.618051750130641,
+          1.62840516826914
+        ],
+        "mean": 1.6061011559052256,
+        "sample_sd": 0.030113649251294325
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "MHC",
+      "mode": "merged",
+      "ce": {
+        "values": [
+          3.5270376380084585,
+          3.531661514815627,
+          3.525711729590118
+        ],
+        "mean": 3.5281369608047344,
+        "sample_sd": 0.003123518691352944
+      },
+      "parameters": 21505040,
+      "train_hours": {
+        "values": [
+          1.697340147526314,
+          1.742869133762498,
+          1.7046591653348877
+        ],
+        "mean": 1.7149561488745666,
+        "sample_sd": 0.024448784211816586
+      },
+      "numeric_passed": 1
+    },
+    {
+      "family": "MHC",
+      "mode": "qkv",
+      "ce": {
+        "values": [
+          3.521126032276198,
+          3.504135778740759,
+          3.5131284756834513
+        ],
+        "mean": 3.5127967622334695,
+        "sample_sd": 0.008499982597587831
+      },
+      "parameters": 21505040,
+      "train_hours": {
+        "values": [
+          1.6973223522445187,
+          1.699450506678679,
+          1.7077892184598993
+        ],
+        "mean": 1.7015206924610322,
+        "sample_sd": 0.0055320045166975945
+      },
+      "numeric_passed": 1
+    },
+    {
+      "family": "MHC",
+      "mode": "o",
+      "ce": {
+        "values": [
+          3.4939266541162226,
+          3.500473529482263,
+          3.4983481618027334
+        ],
+        "mean": 3.497582781800406,
+        "sample_sd": 0.003339872628647374
+      },
+      "parameters": 24716384,
+      "train_hours": {
+        "values": [
+          1.643967577745724,
+          1.6565280824361577,
+          1.6687414803531848
+        ],
+        "mean": 1.6564123801783555,
+        "sample_sd": 0.01238735657274515
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "MHC",
+      "mode": "qkv_o",
+      "ce": {
+        "values": [
+          3.4980607495155276,
+          3.492075179921711,
+          3.494908827509773
+        ],
+        "mean": 3.495014918982337,
+        "sample_sd": 0.0029941947817431988
+      },
+      "parameters": 24650768,
+      "train_hours": {
+        "values": [
+          1.7386407726247692,
+          1.7429641537497649,
+          1.74498323208342
+        ],
+        "mean": 1.742196052819318,
+        "sample_sd": 0.003240244169144059
+      },
+      "numeric_passed": 1
+    },
+    {
+      "family": "MHC",
+      "mode": "o_lora",
+      "ce": {
+        "values": [
+          3.5182500770528558,
+          3.520481739053794,
+          3.5089241289307216
+        ],
+        "mean": 3.515885315012457,
+        "sample_sd": 0.006130959351522307
+      },
+      "parameters": 21963872,
+      "train_hours": {
+        "values": [
+          1.6776146066928697,
+          1.6861109313368798,
+          1.6829333853287
+        ],
+        "mean": 1.6822196411194832,
+        "sample_sd": 0.0042928960168220525
+      },
+      "numeric_passed": 1
+    },
+    {
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "ce": {
+        "values": [
+          3.517840129431314,
+          3.5026058664872095,
+          3.5075755523574195
+        ],
+        "mean": 3.509340516091981,
+        "sample_sd": 0.007768977706285972
+      },
+      "parameters": 21898256,
+      "train_hours": {
+        "values": [
+          1.76049881980444,
+          1.7618502078784837,
+          1.7715881118416372
+        ],
+        "mean": 1.7646457131748536,
+        "sample_sd": 0.0060501435411141925
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "ce": {
+        "values": [
+          3.511801685712559,
+          3.511849829248482,
+          3.509648812733346
+        ],
+        "mean": 3.5111001092314624,
+        "sample_sd": 0.0012570901296631806
+      },
+      "parameters": 22946912,
+      "train_hours": {
+        "values": [
+          1.7567309251676002,
+          1.8127752735926252,
+          1.7723803362726338
+        ],
+        "mean": 1.780628845010953,
+        "sample_sd": 0.028918344867938046
+      },
+      "numeric_passed": 1
+    },
+    {
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "ce": {
+        "values": [
+          3.507920501036347,
+          3.50013910955331,
+          3.5055433156266207
+        ],
+        "mean": 3.504534308738759,
+        "sample_sd": 0.003987616396782003
+      },
+      "parameters": 22881296,
+      "train_hours": {
+        "values": [
+          1.8427654259605333,
+          1.8499134384095668,
+          1.8693757807499625
+        ],
+        "mean": 1.8540182150400208,
+        "sample_sd": 0.01377187855356943
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "ce": {
+        "values": [
+          3.517758149742069,
+          3.522769393450992,
+          3.5094198698997316
+        ],
+        "mean": 3.5166491376975975,
+        "sample_sd": 0.006743506176129833
+      },
+      "parameters": 22553696,
+      "train_hours": {
+        "values": [
+          1.7223515497085948,
+          1.706049006985397,
+          1.6995325555792078
+        ],
+        "mean": 1.7093110374243998,
+        "sample_sd": 0.01175403144491224
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "ce": {
+        "values": [
+          3.50905981360664,
+          3.497059448746913,
+          3.5064786752564787
+        ],
+        "mean": 3.5041993125366773,
+        "sample_sd": 0.0063165504824989295
+      },
+      "parameters": 22488080,
+      "train_hours": {
+        "values": [
+          1.9922596426923862,
+          1.7871880956444268,
+          1.7907366947943553
+        ],
+        "mean": 1.856728144377056,
+        "sample_sd": 0.1173871305368713
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "base",
+      "ce": {
+        "values": [
+          3.568579625307094,
+          3.574210247159853,
+          3.5621943331170516
+        ],
+        "mean": 3.5683280685279994,
+        "sample_sd": 0.00601190553658562
+      },
+      "parameters": 23036160,
+      "train_hours": {
+        "values": [
+          0.8920789287772236,
+          0.8909830401739519,
+          0.8886994622088968
+        ],
+        "mean": 0.8905871437200241,
+        "sample_sd": 0.0017241661965379184
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "merged",
+      "ce": {
+        "values": [
+          3.5560382948907696,
+          3.5649621623443166,
+          3.5628128461575503
+        ],
+        "mean": 3.561271101130879,
+        "sample_sd": 0.004657422664690051
+      },
+      "parameters": 21987584,
+      "train_hours": {
+        "values": [
+          0.8634864257876244,
+          0.8594262139416403,
+          0.8563438748930478
+        ],
+        "mean": 0.8597521715407708,
+        "sample_sd": 0.0035824146309057316
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "qkv",
+      "ce": {
+        "values": [
+          3.5434195942762092,
+          3.5531282637976656,
+          3.544367912522019
+        ],
+        "mean": 3.5469719235319648,
+        "sample_sd": 0.005352590118265351
+      },
+      "parameters": 21987584,
+      "train_hours": {
+        "values": [
+          0.8571896669506612,
+          0.8511125202958162,
+          0.8517910021533155
+        ],
+        "mean": 0.8533643964665977,
+        "sample_sd": 0.003330105871428869
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "o",
+      "ce": {
+        "values": [
+          3.5511918450312696,
+          3.551893229893953,
+          3.5535745662409335
+        ],
+        "mean": 3.552219880388719,
+        "sample_sd": 0.0012244858104704772
+      },
+      "parameters": 26181888,
+      "train_hours": {
+        "values": [
+          0.937191665710157,
+          0.9315647635081162,
+          0.9322177239921358
+        ],
+        "mean": 0.9336580510701363,
+        "sample_sd": 0.0030775661920662304
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "qkv_o",
+      "ce": {
+        "values": [
+          3.532869462382133,
+          3.5361068345479705,
+          3.5355248818066896
+        ],
+        "mean": 3.5348337262455978,
+        "sample_sd": 0.0017258089819723085
+      },
+      "parameters": 25133312,
+      "train_hours": {
+        "values": [
+          0.8973243681243104,
+          0.8941034972941917,
+          0.8954979258382486
+        ],
+        "mean": 0.8956419304189169,
+        "sample_sd": 0.001615257012217387
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "o_lora",
+      "ce": {
+        "values": [
+          3.5689234246384296,
+          3.566826520756471,
+          3.5605248667926155
+        ],
+        "mean": 3.565424937395839,
+        "sample_sd": 0.004371186384721271
+      },
+      "parameters": 23429376,
+      "train_hours": {
+        "values": [
+          0.9589970583515242,
+          0.9543395238742233,
+          0.9544678211801996
+        ],
+        "mean": 0.9559348011353157,
+        "sample_sd": 0.0026527682698166306
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "qkv_lora",
+      "ce": {
+        "values": [
+          3.53831892294014,
+          3.5471425291780525,
+          3.547672304019663
+        ],
+        "mean": 3.5443779187126188,
+        "sample_sd": 0.005253925929615362
+      },
+      "parameters": 22380800,
+      "train_hours": {
+        "values": [
+          0.9169420608867788,
+          0.9170615525823087,
+          0.9168318752830641
+        ],
+        "mean": 0.9169451629173838,
+        "sample_sd": 0.00011487006743482407
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "ce": {
+        "values": [
+          3.5610398057326242,
+          3.565639068889937,
+          3.5622172220397945
+        ],
+        "mean": 3.5629653655541187,
+        "sample_sd": 0.0023891618689557553
+      },
+      "parameters": 24412416,
+      "train_hours": {
+        "values": [
+          1.0355211630235943,
+          1.03839649879891,
+          1.0360646487286107
+        ],
+        "mean": 1.036660770183705,
+        "sample_sd": 0.001527550178265991
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "ce": {
+        "values": [
+          3.5307777926542614,
+          3.544817297251014,
+          3.531760685425403
+        ],
+        "mean": 3.5357852584435596,
+        "sample_sd": 0.007837398376656363
+      },
+      "parameters": 23363840,
+      "train_hours": {
+        "values": [
+          0.998894284565726,
+          1.0007341422963267,
+          1.0045651282737444
+        ],
+        "mean": 1.0013978517119324,
+        "sample_sd": 0.002893095181888369
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "GR",
+      "mode": "ffn_lora",
+      "ce": {
+        "values": [
+          3.5730633634193563,
+          3.5624696277257937,
+          3.5632103411914597
+        ],
+        "mean": 3.5662477774455366,
+        "sample_sd": 0.005914078392653472
+      },
+      "parameters": 24019200,
+      "train_hours": {
+        "values": [
+          0.9801325107681461,
+          0.9729242298622719,
+          0.982151578922963
+        ],
+        "mean": 0.9784027731844603,
+        "sample_sd": 0.004850771768829227
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "ce": {
+        "values": [
+          3.529362687218139,
+          3.536931362480548,
+          3.543455217544027
+        ],
+        "mean": 3.5365830890809047,
+        "sample_sd": 0.007052717456214415
+      },
+      "parameters": 22970624,
+      "train_hours": {
+        "values": [
+          0.9408400214437602,
+          0.9350745612419107,
+          0.9425470270656257
+        ],
+        "mean": 0.9394872032504322,
+        "sample_sd": 0.003915612872820365
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "ce": {
+        "values": [
+          3.4958126590381178,
+          3.4803705412526367,
+          3.47890256282248
+        ],
+        "mean": 3.4850285877044116,
+        "sample_sd": 0.009368078034778602
+      },
+      "parameters": 24978496,
+      "train_hours": {
+        "values": [
+          0.909394263210189,
+          0.912847110564924,
+          0.9108828420678361
+        ],
+        "mean": 0.911041405280983,
+        "sample_sd": 0.0017318762753723588
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "ce": {
+        "values": [
+          3.4765623261538887,
+          3.466472458438093,
+          3.4472194209407157
+        ],
+        "mean": 3.463418068510899,
+        "sample_sd": 0.014908001038295569
+      },
+      "parameters": 24974336,
+      "train_hours": {
+        "values": [
+          0.9799659078790702,
+          0.982237081566515,
+          0.9781706667970866
+        ],
+        "mean": 0.9801245520808907,
+        "sample_sd": 0.0020378440215911334
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "ce": {
+        "values": [
+          3.4938391603264387,
+          3.494573483679181,
+          3.4961581879300785
+        ],
+        "mean": 3.494856943978566,
+        "sample_sd": 0.001185214985817507
+      },
+      "parameters": 25699424,
+      "train_hours": {
+        "values": [
+          1.7668828353999804,
+          1.754473804174405,
+          1.754322830275115
+        ],
+        "mean": 1.7585598232831667,
+        "sample_sd": 0.007208335196287399
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "ce": {
+        "values": [
+          3.489587578678928,
+          3.490264698491902,
+          3.495983513197425
+        ],
+        "mean": 3.491945263456085,
+        "sample_sd": 0.0035135763177073856
+      },
+      "parameters": 25633808,
+      "train_hours": {
+        "values": [
+          1.8426241820471154,
+          1.8380915553267632,
+          1.8396286553154804
+        ],
+        "mean": 1.8401147975631196,
+        "sample_sd": 0.0023050871914566825
+      },
+      "numeric_passed": 1
+    },
+    {
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "ce": {
+        "values": [
+          3.549084270742871,
+          3.5558719418565565,
+          3.5466589787129736
+        ],
+        "mean": 3.5505383971041335,
+        "sample_sd": 0.0047755141165264775
+      },
+      "parameters": 27164928,
+      "train_hours": {
+        "values": [
+          1.0291101868823171,
+          1.0186031644356748,
+          1.024129026025637
+        ],
+        "mean": 1.023947459114543,
+        "sample_sd": 0.005255863875802418
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "ce": {
+        "values": [
+          3.51765183403994,
+          3.52083024206534,
+          3.5312809467891575
+        ],
+        "mean": 3.5232543409648125,
+        "sample_sd": 0.007130593957626413
+      },
+      "parameters": 26116352,
+      "train_hours": {
+        "values": [
+          0.9813007436382274,
+          0.9813495660086887,
+          0.9901528804200805
+        ],
+        "mean": 0.9842677300223323,
+        "sample_sd": 0.005096748209304859
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "MUDD",
+      "mode": "baseline",
+      "ce": {
+        "values": [
+          3.475480016503222,
+          3.4614423924083404,
+          3.470161877623312
+        ],
+        "mean": 3.4690280955116246,
+        "sample_sd": 0.007087158737102376
+      },
+      "parameters": 20985377,
+      "train_hours": {
+        "values": [
+          0.7514366348770758,
+          0.7513990460263772,
+          0.7532705187456061
+        ],
+        "mean": 0.7520353998830197,
+        "sample_sd": 0.0010698094147846152
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "ce": {
+        "values": [
+          3.5258987508996595,
+          3.522778044593495,
+          3.5118595055923225
+        ],
+        "mean": 3.5201787670284923,
+        "sample_sd": 0.007371721989795896
+      },
+      "parameters": 20799744,
+      "train_hours": {
+        "values": [
+          2.3920356813895824,
+          2.3888225724346315,
+          2.3856091343678743
+        ],
+        "mean": 2.388822462730696,
+        "sample_sd": 0.003213273512258618
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "ce": {
+        "values": [
+          3.503896657138828,
+          3.5010312867128888,
+          3.5091391193924575
+        ],
+        "mean": 3.5046890210813912,
+        "sample_sd": 0.004111583411907954
+      },
+      "parameters": 20783360,
+      "train_hours": {
+        "values": [
+          0.46771393560183544,
+          0.46901960445050567,
+          0.46344053430224047
+        ],
+        "mean": 0.4667246914515272,
+        "sample_sd": 0.0029181259262590566
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck",
+      "ce": {
+        "values": [
+          3.561249061750351,
+          3.565630410150994,
+          3.556082935827332
+        ],
+        "mean": 3.5609874692428924,
+        "sample_sd": 0.004779109694306635
+      },
+      "parameters": 23929088,
+      "train_hours": {
+        "values": [
+          0.6643382842430017,
+          0.6688410421998965,
+          0.663169930330995
+        ],
+        "mean": 0.6654497522579644,
+        "sample_sd": 0.002994477970967999
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck_main",
+      "ce": {
+        "values": [
+          3.5457231868061605,
+          3.5351723501408756,
+          3.539007375987963
+        ],
+        "mean": 3.5399676376449998,
+        "sample_sd": 0.005340563212046174
+      },
+      "parameters": 23732480,
+      "train_hours": {
+        "values": [
+          0.6628089730436396,
+          0.6623381816202568,
+          0.661192984844351
+        ],
+        "mean": 0.6621133798360824,
+        "sample_sd": 0.0008311175288044558
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent",
+      "ce": {
+        "values": [
+          3.5462789381262345,
+          3.5349986922343564,
+          3.5338167170140817
+        ],
+        "mean": 3.538364782458224,
+        "sample_sd": 0.006879292209846927
+      },
+      "parameters": 23929088,
+      "train_hours": {
+        "values": [
+          0.7566316193600909,
+          0.7628419886829538,
+          0.7599883665899849
+        ],
+        "mean": 0.7598206582110099,
+        "sample_sd": 0.0031085794757208574
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent_main",
+      "ce": {
+        "values": [
+          3.5570494332326423,
+          3.550694706729837,
+          3.5510986780655642
+        ],
+        "mean": 3.5529476060093477,
+        "sample_sd": 0.0035580244711556335
+      },
+      "parameters": 23339264,
+      "train_hours": {
+        "values": [
+          0.7379453930967591,
+          0.7404448240441788,
+          0.7471401054484563
+        ],
+        "mean": 0.7418434408631314,
+        "sample_sd": 0.004754238168445733
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "SINGLE_MATCHED",
+      "mode": "ffn_5p5d",
+      "ce": {
+        "values": [
+          3.5431387761869457,
+          3.549450939125328,
+          3.5599768757955568
+        ],
+        "mean": 3.550855530369277,
+        "sample_sd": 0.00850647147936853
+      },
+      "parameters": 23929088,
+      "train_hours": {
+        "values": [
+          0.4169008330260921,
+          0.4173946382151917,
+          0.420013862606138
+        ],
+        "mean": 0.4181031112824739,
+        "sample_sd": 0.0016730776601396606
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "ce": {
+        "values": [
+          3.584931564643043,
+          3.575285298820048,
+          3.5744146698986836
+        ],
+        "mean": 3.5782105111205915,
+        "sample_sd": 0.005836858660137561
+      },
+      "parameters": 20783360,
+      "train_hours": {
+        "values": [
+          0.40947746676548075,
+          0.40884308919258827,
+          0.41176952463574706
+        ],
+        "mean": 0.4100300268646054,
+        "sample_sd": 0.0015394798141263341
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "HC",
+      "mode": "base_main",
+      "ce": {
+        "values": [
+          3.5217920912191607,
+          3.509083418161139,
+          3.5078949829065693
+        ],
+        "mean": 3.5129234974289565,
+        "sample_sd": 0.007703379871868878
+      },
+      "parameters": 20848945,
+      "train_hours": {
+        "values": [
+          0.7878072512511992,
+          0.7728098000642947,
+          0.7722422817959967
+        ],
+        "mean": 0.7776197777038302,
+        "sample_sd": 0.008827172945228294
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "ce": {
+        "values": [
+          3.4811844948676485,
+          3.4733732299176694,
+          3.4605109224966224
+        ],
+        "mean": 3.47168954909398,
+        "sample_sd": 0.010439120388330498
+      },
+      "parameters": 24912113,
+      "train_hours": {
+        "values": [
+          0.9782922782329843,
+          0.9650920770100008,
+          0.9646147768608191
+        ],
+        "mean": 0.9693330440346014,
+        "sample_sd": 0.007762593762667687
+      },
+      "numeric_passed": 0
+    },
+    {
+      "family": "MHC",
+      "mode": "base_main",
+      "ce": {
+        "values": [
+          3.519178899380068,
+          3.521601575560114,
+          3.514497162158827
+        ],
+        "mean": 3.518425879033003,
+        "sample_sd": 0.003611571981342532
+      },
+      "parameters": 21567581,
+      "train_hours": {
+        "values": [
+          1.6532818406220111,
+          1.6000891493586824,
+          1.6056937171627457
+        ],
+        "mean": 1.6196882357144797,
+        "sample_sd": 0.029227564268684333
+      },
+      "numeric_passed": 2
+    },
+    {
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "ce": {
+        "values": [
+          3.4878724157489893,
+          3.500870989916213,
+          3.489329610749798
+        ],
+        "mean": 3.492691005471667,
+        "sample_sd": 0.007121443916254529
+      },
+      "parameters": 25569293,
+      "train_hours": {
+        "values": [
+          1.9462680985452607,
+          1.8024933106928236,
+          1.8220637917135738
+        ],
+        "mean": 1.8569417336505527,
+        "sample_sd": 0.07797532001103157
+      },
+      "numeric_passed": 1
+    },
+    {
+      "family": "GR",
+      "mode": "base_main",
+      "ce": {
+        "values": [
+          3.5650105472778697,
+          3.561433055648923,
+          3.5711048628772324
+        ],
+        "mean": 3.5658494886013417,
+        "sample_sd": 0.004890176957285565
+      },
+      "parameters": 23033088,
+      "train_hours": {
+        "values": [
+          0.8935398257461687,
+          0.8954292377410457,
+          0.8885908404184092
+        ],
+        "mean": 0.8925199679685412,
+        "sample_sd": 0.0035314305742150673
+      },
+      "numeric_passed": 3
+    },
+    {
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "ce": {
+        "values": [
+          3.524910890529461,
+          3.5156493090948406,
+          3.5276028329000404
+        ],
+        "mean": 3.5227210108414475,
+        "sample_sd": 0.006270435601004969
+      },
+      "parameters": 26051840,
+      "train_hours": {
+        "values": [
+          0.9770319295959133,
+          0.9762467312362666,
+          0.9712875584621603
+        ],
+        "mean": 0.9748554064314467,
+        "sample_sd": 0.0031146891441930485
+      },
+      "numeric_passed": 3
+    }
+  ],
+  "contrasts": [
+    {
+      "family": "HC",
+      "on": "qkv",
+      "off": "merged",
+      "ce": {
+        "values": [
+          -0.014577435919787884,
+          -0.010455220788937236,
+          -0.01489810037560435
+        ],
+        "mean": -0.013310252361443157,
+        "sample_sd": 0.0024777228221312896
+      },
+      "parameter_difference": 0,
+      "total_train_time_ratio": 0.985066331418032
+    },
+    {
+      "family": "HC",
+      "on": "qkv",
+      "off": "base",
+      "ce": {
+        "values": [
+          -0.00961123506119943,
+          -0.020438377413656728,
+          -0.01616948003240193
+        ],
+        "mean": -0.015406364169086029,
+        "sample_sd": 0.005453761293431068
+      },
+      "parameter_difference": -4160,
+      "total_train_time_ratio": 1.0865985963373714
+    },
+    {
+      "family": "HC",
+      "on": "qkv_o",
+      "off": "qkv",
+      "ce": {
+        "values": [
+          -0.022613055813726746,
+          -0.023514069727389675,
+          -0.03175083649371224
+        ],
+        "mean": -0.02595932067827622,
+        "sample_sd": 0.0050357917052324275
+      },
+      "parameter_difference": 3145728,
+      "total_train_time_ratio": 1.0524001005848123
+    },
+    {
+      "family": "HC",
+      "on": "qkv_lora",
+      "off": "qkv",
+      "ce": {
+        "values": [
+          -0.008234683252539288,
+          -0.0062325900074680085,
+          -0.00606540230789232
+        ],
+        "mean": -0.0068442251892998724,
+        "sample_sd": 0.0012070700687793492
+      },
+      "parameter_difference": 393216,
+      "total_train_time_ratio": 1.0760321157740798
+    },
+    {
+      "family": "HC",
+      "on": "qkv_o",
+      "off": "qkv_lora",
+      "ce": {
+        "values": [
+          -0.014378372561187458,
+          -0.017281479719921666,
+          -0.025685434185819922
+        ],
+        "mean": -0.019115095488976348,
+        "sample_sd": 0.005872309659512476
+      },
+      "parameter_difference": 2752512,
+      "total_train_time_ratio": 0.9780378161182792
+    },
+    {
+      "family": "HC",
+      "on": "qkv_o_full_ffn_lora",
+      "off": "qkv_o",
+      "ce": {
+        "values": [
+          -0.008391314850240139,
+          -0.0056982246347310195,
+          -0.010076261637153916
+        ],
+        "mean": -0.008055267040708358,
+        "sample_sd": 0.0022082794425444317
+      },
+      "parameter_difference": 983040,
+      "total_train_time_ratio": 1.0980167970890666
+    },
+    {
+      "family": "HC",
+      "on": "base_main",
+      "off": "base",
+      "ce": {
+        "values": [
+          0.004614159340105672,
+          -0.00703971205273124,
+          0.0026789838025855772
+        ],
+        "mean": 8.447702998667002e-05,
+        "sample_sd": 0.006245140403144819
+      },
+      "parameter_difference": -783,
+      "total_train_time_ratio": 0.9961965510361059
+    },
+    {
+      "family": "HC",
+      "on": "qkv_o_full_ffn_lora_main",
+      "off": "qkv_o_full_ffn_lora",
+      "ce": {
+        "values": [
+          0.004622168713759756,
+          0.006900771479576573,
+          0.013291501555906748
+        ],
+        "mean": 0.008271480583081026,
+        "sample_sd": 0.0044942703041544576
+      },
+      "parameter_difference": -62223,
+      "total_train_time_ratio": 0.9889896564437877
+    },
+    {
+      "family": "MHC",
+      "on": "qkv",
+      "off": "merged",
+      "ce": {
+        "values": [
+          -0.005911605732260572,
+          -0.027525736074867968,
+          -0.012583253906666592
+        ],
+        "mean": -0.015340198571265043,
+        "sample_sd": 0.011067665315212095
+      },
+      "parameter_difference": 0,
+      "total_train_time_ratio": 0.9921657143114994
+    },
+    {
+      "family": "MHC",
+      "on": "qkv",
+      "off": "base",
+      "ce": {
+        "values": [
+          0.006079651845931178,
+          -0.014800725152574135,
+          -0.006388209056399141
+        ],
+        "mean": -0.005036427454347366,
+        "sample_sd": 0.01050561854555274
+      },
+      "parameter_difference": -65616,
+      "total_train_time_ratio": 1.0594106642691672
+    },
+    {
+      "family": "MHC",
+      "on": "qkv_o",
+      "off": "qkv",
+      "ce": {
+        "values": [
+          -0.023065282760670325,
+          -0.012060598819048085,
+          -0.018219648173678493
+        ],
+        "mean": -0.0177818432511323,
+        "sample_sd": 0.00551538956252447
+      },
+      "parameter_difference": 3145728,
+      "total_train_time_ratio": 1.0239052986769464
+    },
+    {
+      "family": "MHC",
+      "on": "qkv_lora",
+      "off": "qkv",
+      "ce": {
+        "values": [
+          -0.0032859028448837257,
+          -0.0015299122535497034,
+          -0.005552923326031856
+        ],
+        "mean": -0.0034562461414884282,
+        "sample_sd": 0.002016907819250081
+      },
+      "parameter_difference": 393216,
+      "total_train_time_ratio": 1.0370991789835473
+    },
+    {
+      "family": "MHC",
+      "on": "qkv_o",
+      "off": "qkv_lora",
+      "ce": {
+        "values": [
+          -0.0197793799157866,
+          -0.010530686565498382,
+          -0.012666724847646638
+        ],
+        "mean": -0.014325597109643873,
+        "sample_sd": 0.004842362549224732
+      },
+      "parameter_difference": 2752512,
+      "total_train_time_ratio": 0.9872780920340404
+    },
+    {
+      "family": "MHC",
+      "on": "qkv_o_full_ffn_lora",
+      "off": "qkv_o",
+      "ce": {
+        "values": [
+          -0.008473170836599486,
+          -0.0018104814298092187,
+          0.0010746856876520106
+        ],
+        "mean": -0.0030696555262522316,
+        "sample_sd": 0.004896889891123525
+      },
+      "parameter_difference": 983040,
+      "total_train_time_ratio": 1.0562042053679
+    },
+    {
+      "family": "MHC",
+      "on": "base_main",
+      "off": "base",
+      "ce": {
+        "values": [
+          0.004132518949801156,
+          0.0026650716667808716,
+          -0.005019522581023672
+        ],
+        "mean": 0.0005926893451861185,
+        "sample_sd": 0.004915388327551493
+      },
+      "parameter_difference": -3075,
+      "total_train_time_ratio": 1.00845966629144
+    },
+    {
+      "family": "MHC",
+      "on": "qkv_o_full_ffn_lora_main",
+      "off": "qkv_o_full_ffn_lora",
+      "ce": {
+        "values": [
+          -0.001715162929938785,
+          0.01060629142431102,
+          -0.006653902447626869
+        ],
+        "mean": 0.0007457420155817888,
+        "sample_sd": 0.008889353912821014
+      },
+      "parameter_difference": -64515,
+      "total_train_time_ratio": 1.0091445034351754
+    },
+    {
+      "family": "GR",
+      "on": "qkv",
+      "off": "merged",
+      "ce": {
+        "values": [
+          -0.012618700614560385,
+          -0.011833898546651067,
+          -0.018444933635531235
+        ],
+        "mean": -0.014299177598914229,
+        "sample_sd": 0.003611709900837614
+      },
+      "parameter_difference": 0,
+      "total_train_time_ratio": 0.9925702135038221
+    },
+    {
+      "family": "GR",
+      "on": "qkv",
+      "off": "base",
+      "ce": {
+        "values": [
+          -0.0251600310308846,
+          -0.021081983362187362,
+          -0.017826420595032477
+        ],
+        "mean": -0.021356144996034814,
+        "sample_sd": 0.003674484175678978
+      },
+      "parameter_difference": -1048576,
+      "total_train_time_ratio": 0.9582042616313263
+    },
+    {
+      "family": "GR",
+      "on": "qkv_o",
+      "off": "qkv",
+      "ce": {
+        "values": [
+          -0.010550131894076387,
+          -0.017021429249695075,
+          -0.008843030715329547
+        ],
+        "mean": -0.012138197286367003,
+        "sample_sd": 0.004314280289268583
+      },
+      "parameter_difference": 3145728,
+      "total_train_time_ratio": 1.0495421816604626
+    },
+    {
+      "family": "GR",
+      "on": "qkv_lora",
+      "off": "qkv",
+      "ce": {
+        "values": [
+          -0.0051006713360690625,
+          -0.005985734619613048,
+          0.0033043914976440547
+        ],
+        "mean": -0.0025940048193460186,
+        "sample_sd": 0.005127293983007115
+      },
+      "parameter_difference": 393216,
+      "total_train_time_ratio": 1.0745059985090142
+    },
+    {
+      "family": "GR",
+      "on": "qkv_o",
+      "off": "qkv_lora",
+      "ce": {
+        "values": [
+          -0.005449460558007324,
+          -0.011035694630082027,
+          -0.012147422212973602
+        ],
+        "mean": -0.009544192467020984,
+        "sample_sd": 0.0035894437744115
+      },
+      "parameter_difference": 2752512,
+      "total_train_time_ratio": 0.9767671684632832
+    },
+    {
+      "family": "GR",
+      "on": "qkv_o_full_ffn_lora",
+      "off": "qkv_o",
+      "ce": {
+        "values": [
+          -0.015217628342192757,
+          -0.01527659248263058,
+          -0.004243935017532063
+        ],
+        "mean": -0.011579385280785134,
+        "sample_sd": 0.006352754687217117
+      },
+      "parameter_difference": 983040,
+      "total_train_time_ratio": 1.0989522671878063
+    },
+    {
+      "family": "GR",
+      "on": "base_main",
+      "off": "base",
+      "ce": {
+        "values": [
+          -0.0035690780292241264,
+          -0.012777191510930042,
+          0.008910529760180808
+        ],
+        "mean": -0.002478579926657787,
+        "sample_sd": 0.010884907122576844
+      },
+      "parameter_difference": -3072,
+      "total_train_time_ratio": 1.0021702808783468
+    },
+    {
+      "family": "GR",
+      "on": "qkv_o_full_ffn_lora_main",
+      "off": "qkv_o_full_ffn_lora",
+      "ce": {
+        "values": [
+          0.007259056489520965,
+          -0.0051809329704992635,
+          -0.003678113889117096
+        ],
+        "mean": -0.0005333301233651314,
+        "sample_sd": 0.0067901092142436436
+      },
+      "parameter_difference": -64512,
+      "total_train_time_ratio": 0.9904372323669781
+    }
+  ],
+  "inputs": [
+    {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\report\\combined-statistics.json",
+      "sha256": "f03858e73423523171a0ea7dc00d6f66618351d073648cc15fcf9d3072bfcaf9"
+    },
+    {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\report\\delivery-data.json",
+      "sha256": "ce726bbc468bb6fdbaf7571392e52a6a84c3af055cc771bf987a23695f59787e"
+    },
+    {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-144-20261010\\report\\delivery-data.json",
+      "sha256": "e8589c13a25f697355d051dac5623c2f5cad67a1540d3d57643e73064ddaf5f5"
+    },
+    {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\ACCEPTANCE.json",
+      "sha256": "b8b508bf30755938a5418ac7f131a2b125a42ecd846d2ae4e98df1f371c30bb7"
+    },
+    {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-v2\\formal-f1\\closing-20261001\\evidence\\report\\statistics.json",
+      "sha256": "e38483a093b03ec3793713057cd6a1245d442df0ef0b7b7082d4fe808088fb10"
+    },
+    {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\expansion-126-20261004\\references\\manifest.json",
+      "sha256": "536784a0d6576049585747a07d4c615b79f40ca54b470fabd11519175fa4389b"
+    },
+    {
+      "path": "D:\\project\\codex\\i_love_encoder\\protocol\\qstreams-v2-32.json",
+      "sha256": "8644a3a5020e75b7f0efb5e811ce4b86219e355708ebeacdb6fa2ee06811ee97"
+    },
+    {
+      "path": "D:\\project\\codex\\i_love_encoder\\protocol\\qstreams-attn-transfer-r2.json",
+      "sha256": "3794212c0ccad058b98724827242599da921ef4f0e9a8d14fae2d4c491e5f67b"
+    }
+  ],
+  "seed_order": [
+    1001,
+    2002,
+    3003
+  ],
+  "unit": "nats/target",
+  "f1_original_primary": [
+    {
+      "all_positive": true,
+      "baseline": "L32_B_FULL",
+      "candidate": "L32_F_B_bal",
+      "ci95": [
+        0.027213947882109873,
+        0.04184309731244186
+      ],
+      "confirmed_practical_gain": true,
+      "differences": [
+        0.03120003033131047,
+        0.03679360872148596,
+        0.035591928739031164
+      ],
+      "holm_p": 0.0024153157851077747,
+      "mean": 0.03452852259727587,
+      "one_sided_p": 0.0012076578925538874,
+      "split": "holdout"
+    },
+    {
+      "all_positive": true,
+      "baseline": "L32_F_I_bal",
+      "candidate": "L32_F_B_bal",
+      "ci95": [
+        0.010376689246565792,
+        0.03700897147795635
+      ],
+      "confirmed_practical_gain": true,
+      "differences": [
+        0.022091426480745913,
+        0.019315574391840507,
+        0.029671490214196794
+      ],
+      "holm_p": 0.008319075253389537,
+      "mean": 0.02369283036226107,
+      "one_sided_p": 0.008319075253389537,
+      "split": "holdout"
+    }
+  ],
+  "interpretation": "Descriptive paired seed effects; no new p-values. All 162 labels preserved."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "pid": 63076,
+  "checks": 130,
+  "upload_zip_sha256": "08a2380f06b3f5dcb234a288efd5e1e7a41901d6111e498c5b18622f05741b69",
+  "clean_pdf_sha256": "53b694a3dd655806c8e0360598d2f4e9e4f65d89d85e53292763571fbaddc20e",
+  "delivered_pdf_sha256": "cf92d954cf38394b71ba2382cde4f0b9b9ba13b1752b20d4b5c11716024b4c46",
+  "pages": 28,
+  "source_members": 35,
+  "compiler": "Tectonic",
+  "scope": "Compile exact minimal ZIP in isolated directory and compare every page text and geometry. arXiv server compilation remains to be checked."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "pid": 49408,
+  "checks": 678243,
+  "saved_rows": 62208,
+  "geometry_rows": 27216,
+  "zero_vectors_across_saved_sites": 4,
+  "undefined_pairs_across_saved_sites": 12,
+  "analysis_sha256": "5bf85fda6d6333bf6ad887eb675dbb0dfcc3034ff768a15ce82b419594d7cfdf",
+  "geometry_sha256": "375c96f5877a1a377faeff21592d2edae46ae67db5d1c2ed98046d7b3ee4ae87",
+  "limits": "Only saved scalar/count/CE/logit-norm and geometry-summary aggregation. No original tensor, activation, gradient or intervention rerun."
+}

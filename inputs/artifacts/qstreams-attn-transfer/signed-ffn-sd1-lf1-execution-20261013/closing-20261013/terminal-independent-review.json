@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "pid": 55076,
+  "checks": 16026,
+  "archive_sha256": "8d3aa137648c8d831b6d3eed0b0a6807eff9e67a19df926ad5a28ff58f82d2fb",
+  "new_members": 73,
+  "reused_members": 30,
+  "models": 12,
+  "arms_including_baselines": 5628,
+  "forward_windows": 180096,
+  "backward_windows": 384,
+  "targets": 184418304,
+  "cloud_review_pid": 820449,
+  "cloud_review_checks": 1441728,
+  "cloud_review_sha256": "957ba80a131604df83ea47ddd314603e3206d3e212f2f3d64bbdaddf182500a7",
+  "scope": "Second ZIP/member SHA, reused qualification SHA, complete identities and three-seed summary arithmetic. Original saved-window/dot scalar review reused by SHA; no activation or gradient reconstruction."
+}

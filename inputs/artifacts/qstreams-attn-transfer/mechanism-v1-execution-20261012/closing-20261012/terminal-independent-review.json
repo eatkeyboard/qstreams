@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "pid": 44128,
+  "checks": 3906,
+  "new_members": 153,
+  "reused_members": 3,
+  "archive_sha256": "23ec3b47ce145dec63ba339ea2727c3d6e868f32d25fdc0f5bd4178292ff2941",
+  "cloud_results_review_sha256": "2a224803aeb2e75fa02ee8d63a47f86fa6bacd3ec4449e9cf8dea71fea6755aa",
+  "cloud_results_review_pid": 775973,
+  "cloud_results_review_checks": 36018432,
+  "qualification_review_pid": 764224,
+  "all_models": 27,
+  "arms": 243,
+  "limits": "Second archive/member SHA and full identity/state/admission/summary arithmetic. Original per-window CE/geometry validation reused from distinct cloud CPU receipt; no raw activation replay."
+}

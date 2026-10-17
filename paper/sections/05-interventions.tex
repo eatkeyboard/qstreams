@@ -1,0 +1,65 @@
+\section{Intervening on the learned read/write organization}
+\label{sec:interventions}
+\subsection{Intervention definitions and RMS control}
+For a trained \texttt{qkv} model, we replace its three normalized read vectors by their mean, as in Eq.~\eqref{eq:merged}. For a trained \texttt{merged} model, we make the reverse replacement using the three normalized source slots. In both directions the original projection matrices and all downstream computation are retained. The control condition rescales each replacement vector $v$ to the RMS of the original vector $x$ at that same forward boundary:
+\begin{equation}
+ \mathcal M(v;x)=v\frac{\rms(x)}{\rms(v)},\qquad
+ \rms(x)=\sqrt{\frac{1}{d}\sum_{j=1}^{d}x_j^2}. \label{eq:rms}
+\end{equation}
+Matching is performed separately for each token and read slot. A zero replacement norm is recorded as undefined; no complete condition encountered this case. The target norm comes from the current intervened forward pass immediately before replacement. Later states and host coefficients consequently respond to the altered inputs.
+
+For the write intervention, let $u_0,\ldots,u_3$ be the four full attention projection outputs of a trained \texttt{qkv\_o} model. We replace them by
+\begin{equation}
+ \bar u=\frac{1}{4}\sum_{i=0}^3u_i,\qquad
+ \tilde u_i=\bar u\ \ \text{or}\ \ \tilde u_i=\mathcal M(\bar u;u_i).
+ \label{eq:meanwrite}
+\end{equation}
+The original post coefficients then operate on $\tilde U$ in Eq.~\eqref{eq:write}. The raw condition gives identical pre-post vectors; the RMS condition gives a shared direction with the original per-stream magnitudes. The residual bypass, FFN, and terminal sum readout remain part of the original model.
+
+Each scope is evaluated separately against its model's baseline. Local interventions preserve earlier computation; all-layer replacement changes the entire trajectory.
+
+\subsection{Trained split reads remain sensitive after RMS matching}
+All 216 non-baseline model--condition evaluations have positive mean CE differences across their 256 windows. Figure~\ref{fig:read_interventions} presents the read substitutions by host, direction, and scope. The whole-network split-to-merged penalties are $+1.002333$, $+0.502310$, and $+0.947325$ for HC, mHC, and GR. With local RMS matching, they are $+0.916883$, $+0.431807$, and $+0.703538$.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{generated/read_interventions.pdf}
+\caption{Bidirectional read replacement on frozen models. Top: trained split reads changed to merged reads. Bottom: trained merged reads changed to split reads. Orange and blue show raw and locally RMS-matched substitutions; each marker is a seed-wise mean over the same 256 development windows. Bars show the mean and sample SD across three seeds. The horizontal axis denotes separate intervention scopes.}
+\label{fig:read_interventions}
+\end{figure}
+
+Restoring local RMS moderates the average all-layer penalty in these split-read models. Substantial loss increases remain in every host, showing sensitivity to other changes introduced by the substitution. The trained attention projections and subsequent computation have adapted to the distinct inputs available at their read boundary.
+
+The layer pattern differs across hosts. For HC, raw split-to-merged replacement changes CE by approximately $0.004$ in early layers, $0.171$ in middle layers, and $0.620$ in late layers. GR also has its largest single-scope mean in late layers ($0.506$). In mHC, the middle scope has the larger mean ($0.265$, compared with $0.150$ late). RMS matching preserves this ordering of the scope means. These patterns identify different locations of sensitivity within the tested trained solutions and help prioritize where a more detailed analysis would be informative.
+
+\subsection{Reverse substitutions expose adaptation to both organizations}
+Changing trained merged reads to split reads also raises loss. The all-layer raw penalties are $+0.380068$, $+0.229544$, and $+1.100855$ for HC, mHC, and GR; RMS-matched penalties are $+0.345655$, $+0.236197$, and $+1.030072$. Thus a reading operation that performs better when trained as part of an architecture can still be disruptive when inserted into a model trained with another operation.
+
+AT1 lets each architecture adapt its parameters to its read interface; the frozen intervention changes that interface afterward. Separate reading can therefore be a useful training design while either organization develops a solution that depends on its own inputs. Substituting many layers at once perturbs that coordination, explaining why the intervention penalties are much larger than differences between independently trained architectures.
+
+\subsection{Projection differences contribute beyond shared direction}
+\label{sec:writing}
+Averaging the four learned attention output vectors produces large all-layer CE increases: $+2.302136$ for HC, $+0.711183$ for mHC, and $+1.550236$ for GR. Restoring each original output's RMS increases these penalties to $+3.026604$, $+1.110902$, and $+2.497173$. Figure~\ref{fig:write_interventions} shows every seed and layer scope; Table~\ref{tab:all} summarizes the all-layer results alongside both read directions.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{generated/write_interventions.pdf}
+\caption{Replacing four full projection outputs by their mean, before the host's original post coefficients. RMS matching restores each output's original local magnitude along the mean direction. All-layer penalties are larger under RMS matching in each host on average. Each point represents one trained seed; bars show paired-effect mean and sample SD.}
+\label{fig:write_interventions}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llrr}
+\toprule Host & All-layer replacement & Raw $\Delta\CE$ & RMS-matched $\Delta\CE$\\\midrule
+\input{generated/mechanism_all_table.tex}
+\\\bottomrule
+\end{tabular}
+\caption{Frozen-model intervention effects in nats per target, mean $\pm$ sample SD across three seeds. Each effect uses the same model's unmodified score on windows 16--271.}
+\label{tab:all}
+\end{table}
+
+The RMS result is informative because vector averaging changes direction and magnitude together. Restoring the original magnitude along the common mean direction strengthens a different update, rather than recovering the original vectors. The worsened all-layer outcome indicates that magnitude restoration is insufficient to preserve the learned computation. Taken together with the full-versus-shared training comparison, the interventions support treating output differentiation as an active component of the trained solution.
+
+The measurement boundary matters here. Identical vectors before post can still lead to different updates after multiplication by stream-specific coefficients. Appendix~\ref{app:geometry} therefore separates projection-output energy from post-weighted attention-update energy. It also shows that the RMS-matched mean can retain stream-difference energy through magnitude differences even though the output directions coincide. This separation makes the functional result easier to relate to the operation that was actually changed.
+
+The strongest single-scope write response is in the middle layers for HC and mHC, and in early layers for GR. Full-depth replacement is substantially more disruptive than any individual scope: repeated changes alter the inputs seen by later controllers and FFNs. The separate scope responses locate this sensitivity, while their joint behavior reflects interactions along depth. Section~\ref{sec:discussion} considers co-adaptation and the scope of these fixed-weight measurements.
+

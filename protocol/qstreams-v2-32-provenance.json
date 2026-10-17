@@ -1,0 +1,260 @@
+{
+  "copies": [
+    {
+      "source": "src/qstreams_v2/artifacts.py",
+      "sha256": "c2f01632f28fa26bb15faab08319ac4be7b74688045f1a54f08d8da6264a85d0",
+      "copy": "src/qstreams_v2_32/artifacts.py"
+    },
+    {
+      "source": "src/qstreams_v2/audits.py",
+      "sha256": "a511aedc11c1232eb7659eb91b35fbc3d0685a0229c654d1e108fb997571d7d9",
+      "copy": "src/qstreams_v2_32/audits.py"
+    },
+    {
+      "source": "src/qstreams_v2/backend.py",
+      "sha256": "dacd9567bcec3be0698fbfa5545b95c480b07abb9fba3fdb7a60a5bf0ae0ed28",
+      "copy": "src/qstreams_v2_32/backend.py"
+    },
+    {
+      "source": "src/qstreams_v2/boundaries.py",
+      "sha256": "e6acad0c9d5f6418f9c0f15ab8dc5074039b7d1068710f92a460509f41a538d0",
+      "copy": "src/qstreams_v2_32/boundaries.py"
+    },
+    {
+      "source": "src/qstreams_v2/budget.py",
+      "sha256": "ac5a66a197c5b1e0527a475be4e18ebe5b6592479df8385ab8c3a22d87a4d93b",
+      "copy": "src/qstreams_v2_32/budget.py"
+    },
+    {
+      "source": "src/qstreams_v2/cli.py",
+      "sha256": "9d0582d484046cea617e0cd83cc09f695b082b4c28d449ed0336ed01853f0afd",
+      "copy": "src/qstreams_v2_32/cli.py"
+    },
+    {
+      "source": "src/qstreams_v2/compile_guard.py",
+      "sha256": "3065e1ae9845ab29e936ce915dae6880848ee6f0ca7793eeaf725a03d66fe996",
+      "copy": "src/qstreams_v2_32/compile_guard.py"
+    },
+    {
+      "source": "src/qstreams_v2/config.py",
+      "sha256": "dedf7d12ac620f5c9a6268d3ecb9d8ecc20f63a7f7bd519191fd29275f4693a1",
+      "copy": "src/qstreams_v2_32/config.py"
+    },
+    {
+      "source": "src/qstreams_v2/controllers.py",
+      "sha256": "1dcee922c7549c17a2f60eb4c8b42341f6457339f126d4a0f3c6d9fc1c9f42c1",
+      "copy": "src/qstreams_v2_32/controllers.py"
+    },
+    {
+      "source": "src/qstreams_v2/data.py",
+      "sha256": "8088e0f35d0866bc34b1d542cd1342c8464477f1301775868e3914479b47bf6a",
+      "copy": "src/qstreams_v2_32/data.py"
+    },
+    {
+      "source": "src/qstreams_v2/delivery.py",
+      "sha256": "b36a608fa1ae95d279820d67473765909b3b50fec1b4ec2904540fd8c4352c5c",
+      "copy": "src/qstreams_v2_32/delivery.py"
+    },
+    {
+      "source": "src/qstreams_v2/diagnostics.py",
+      "sha256": "47bba3de9e10391a1c95c670dba7d47f9df2195f13894371425f832369c86d4f",
+      "copy": "src/qstreams_v2_32/diagnostics.py"
+    },
+    {
+      "source": "src/qstreams_v2/full_numerical.py",
+      "sha256": "948d81a255a61410e97e27137cfe311a83e0749439ae1fd43d18c8dc4032d2b5",
+      "copy": "src/qstreams_v2_32/full_numerical.py"
+    },
+    {
+      "source": "src/qstreams_v2/geometry.py",
+      "sha256": "87f0087d3ff56a5f9e58eb485ed7f60b16576f7a239d2ef9c86d68db0f1ebad2",
+      "copy": "src/qstreams_v2_32/geometry.py"
+    },
+    {
+      "source": "src/qstreams_v2/holdout.py",
+      "sha256": "f7c27bb0ec37c21a961864ade095ad3191feed331a25a7bd277b79c8555b3cfb",
+      "copy": "src/qstreams_v2_32/holdout.py"
+    },
+    {
+      "source": "src/qstreams_v2/jobs.py",
+      "sha256": "8e7e3a45ff05e64e04daed7e7d84886c0cf49d9c9f19a7b0bdae7a514cf69868",
+      "copy": "src/qstreams_v2_32/jobs.py"
+    },
+    {
+      "source": "src/qstreams_v2/model.py",
+      "sha256": "41535c14969c628178e22c8bc0ef7377ceaf478be0da2624cc19d9a0107cf567",
+      "copy": "src/qstreams_v2_32/model.py"
+    },
+    {
+      "source": "src/qstreams_v2/numerical_helpers.py",
+      "sha256": "68171cb0637d3426faa77ee6ee25cbab764e5a5620ccaaaa93b06b51240feced",
+      "copy": "src/qstreams_v2_32/numerical_helpers.py"
+    },
+    {
+      "source": "src/qstreams_v2/operations.py",
+      "sha256": "0f7a7f47325a144723336de1b6161e2fde90e364423a1856a331247149eba927",
+      "copy": "src/qstreams_v2_32/operations.py"
+    },
+    {
+      "source": "src/qstreams_v2/profiling.py",
+      "sha256": "e6341a7c77410ca83600f1bd04a51fd604a595b7fc38b49f06d607b506dfefd3",
+      "copy": "src/qstreams_v2_32/profiling.py"
+    },
+    {
+      "source": "src/qstreams_v2/report.py",
+      "sha256": "45f32845b1632447d15f81dc710516d2bbc0540446a53a4d29a940828d5ba277",
+      "copy": "src/qstreams_v2_32/report.py"
+    },
+    {
+      "source": "src/qstreams_v2/runtime.py",
+      "sha256": "59031e53e67d8726f50d21d9a544d2b1790cb2415423f020417f2b2048b4c934",
+      "copy": "src/qstreams_v2_32/runtime.py"
+    },
+    {
+      "source": "src/qstreams_v2/stages.py",
+      "sha256": "20a4511a6b2192404a69744f77783b005ae4062448da9d5efee50009e8878b6e",
+      "copy": "src/qstreams_v2_32/stages.py"
+    },
+    {
+      "source": "src/qstreams_v2/training.py",
+      "sha256": "f2652a126718d3094abe2cf3c08ee0bc3eef56ddac45efa40a74ee9ac901d5f4",
+      "copy": "src/qstreams_v2_32/training.py"
+    },
+    {
+      "source": "src/qstreams_v2/types.py",
+      "sha256": "dc919058c475ad4f18ce1834eeee349929a60859d7e9b6d4fa299f79d1eb21c4",
+      "copy": "src/qstreams_v2_32/types.py"
+    },
+    {
+      "source": "src/qstreams_v2/validation.py",
+      "sha256": "715fb1cbea56b424136108b5ac43d00837675a801c291ad4cb30fca8c8cc0118",
+      "copy": "src/qstreams_v2_32/validation.py"
+    },
+    {
+      "source": "src/qstreams_v2/workflow.py",
+      "sha256": "fb6cf5f5c5b3ae4190a0e8ab23fd72c9d4b1d9f8dce03ade44583b78de02c65a",
+      "copy": "src/qstreams_v2_32/workflow.py"
+    },
+    {
+      "source": "src/qstreams_v2/__init__.py",
+      "sha256": "1cb25cf367d9ea1eb9a9d1307c25b1d14d7fe75545407547bf791d76df6dd989",
+      "copy": "src/qstreams_v2_32/__init__.py"
+    },
+    {
+      "source": "src/qstreams_v2/__main__.py",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "copy": "src/qstreams_v2_32/__main__.py"
+    },
+    {
+      "source": "tests/qstreams_v2/conftest.py",
+      "sha256": "c766597a17569388ae72043a789c93c8b28e5e2ac2e95a9b6c6e44ce56150aee",
+      "copy": "tests/qstreams_v2_32/conftest.py"
+    },
+    {
+      "source": "tests/qstreams_v2/test_admission.py",
+      "sha256": "b8fa955eeed864a906366eaf61421875e2eefdcf923a86a0f2a8f5f60572b748",
+      "copy": "tests/qstreams_v2_32/test_admission.py"
+    },
+    {
+      "source": "tests/qstreams_v2/test_controllers.py",
+      "sha256": "2144b59630d1e4df7bdd94575941cf1225df7c71532c56277d77f797cbe8bc8f",
+      "copy": "tests/qstreams_v2_32/test_controllers.py"
+    },
+    {
+      "source": "tests/qstreams_v2/test_data_training.py",
+      "sha256": "b0ffdd44f5e67872809e386dbe1e2fb2ba1c586e658b3202730669b2baef0e76",
+      "copy": "tests/qstreams_v2_32/test_data_training.py"
+    },
+    {
+      "source": "tests/qstreams_v2/test_diagnostics.py",
+      "sha256": "a39bbda33d6ff5ec8b872e0e80ccd5cbb4b455480407c26401852c5f1106c09c",
+      "copy": "tests/qstreams_v2_32/test_diagnostics.py"
+    },
+    {
+      "source": "tests/qstreams_v2/test_model.py",
+      "sha256": "18bf35e9e88e4d1996d9a3de93c6a2ad4b61579253d589221e0239effda25fc3",
+      "copy": "tests/qstreams_v2_32/test_model.py"
+    },
+    {
+      "source": "tests/qstreams_v2/test_report.py",
+      "sha256": "b8dd36e186e3aa44065427b7673685244128f2fd105bbebe91c68fbb7984e8f6",
+      "copy": "tests/qstreams_v2_32/test_report.py"
+    },
+    {
+      "source": "tests/qstreams_v2/test_workflow.py",
+      "sha256": "257a2f9ff59ee0df56bca56fe910a129241fb3c2a2666706e0849110415650e5",
+      "copy": "tests/qstreams_v2_32/test_workflow.py"
+    },
+    {
+      "source": "qstreams_v2/pyproject.toml",
+      "sha256": "5cc195d080184f11e1506c3adef1fb3c8da791016f0330e18a0e72abec6c887b",
+      "copy": "qstreams_v2_32/pyproject.toml"
+    },
+    {
+      "source": "scripts/qstreams_v2_queue.py",
+      "sha256": "b8804b12e7a2e9aeaccb3db1b612acc127c89d627d79c3e7fa801d4a0cac2fb2",
+      "copy": "scripts/qstreams_v2_32_queue.py"
+    },
+    {
+      "source": "scripts/setup_qstreams_v2_cpu.ps1",
+      "sha256": "630c28dafc51c706f3f84956724dbd5b9a5c45c35c985519382fc9055e940c8c",
+      "copy": "scripts/setup_qstreams_v2_32_cpu.ps1"
+    },
+    {
+      "source": "scripts/setup_qstreams_v2_cloud.sh",
+      "sha256": "4c7f081d475bda0fe0ef72048d84ecc83031b5bc58a1079dea0d46efa4794f5f",
+      "copy": "scripts/setup_qstreams_v2_32_cloud.sh"
+    },
+    {
+      "source": "requirements/qstreams-v2-cloud-lock.txt",
+      "sha256": "c11af5c20c72811ee9c1387ad6d7385dce56b924334ca59fdb46a33142529b0c",
+      "copy": "requirements/qstreams-v2-32-cloud-lock.txt"
+    },
+    {
+      "source": "requirements/qstreams-v2-cloud.txt",
+      "sha256": "3f1b2215464dbf2ce299b374c89257a921ae8150e2c8a0f0e702fd8174cceccf",
+      "copy": "requirements/qstreams-v2-32-cloud.txt"
+    },
+    {
+      "source": "requirements/qstreams-v2-common.txt",
+      "sha256": "6b1845755a3406465a8c8100987135c7f197785bf1868e09946a2b96007674f0",
+      "copy": "requirements/qstreams-v2-32-common.txt"
+    },
+    {
+      "source": "requirements/qstreams-v2-cpu-lock.txt",
+      "sha256": "ff167946d972f7c72a717ed15b3dc3c46980cc8b8ab158acb239c20f9c71dd54",
+      "copy": "requirements/qstreams-v2-32-cpu-lock.txt"
+    },
+    {
+      "source": "requirements/qstreams-v2-cpu.txt",
+      "sha256": "c323eb3d54dc0c61b6d663d8e799827d489ab2aa34947f5d29b5932ab6ad94e8",
+      "copy": "requirements/qstreams-v2-32-cpu.txt"
+    },
+    {
+      "source": "docs/PROTOCOL_QSTREAMS_V2.md",
+      "sha256": "9a3cf3cc570049030fdc6ffc8cb8328eb0052361ca1a3534fc1827bdd780dd53",
+      "copy": "docs/PROTOCOL_QSTREAMS_V2_32.md"
+    },
+    {
+      "source": "docs/RUNBOOK_QSTREAMS_V2.md",
+      "sha256": "99cc5a18044bb4cd103eb285c5c4d7be402ece45338456a6cf7a2e8e02a3ee79",
+      "copy": "docs/RUNBOOK_QSTREAMS_V2_32.md"
+    },
+    {
+      "source": "docs/RESEARCH_QSTREAMS_V2.md",
+      "sha256": "760d5c502a01878577d2b38df5ff7c1039a3db10501b9ea8954070b45d29cb0b",
+      "copy": "docs/RESEARCH_QSTREAMS_V2_32.md"
+    },
+    {
+      "source": "src/qstreams_v2_d2/costs.py",
+      "sha256": "3dcdda04725f4a4f6d562443b27ba7b7696a1eec4f16dc3d6436cf05d830b8fc",
+      "copy": "src/qstreams_v2_32/costs.py"
+    },
+    {
+      "source": "src/qstreams_v2_d2/development.py",
+      "sha256": "c70aed85b0cb166bf4d7c52a812e2d470641db4c9b44ec319ad7d908f79f2026",
+      "copy": "src/qstreams_v2_32/development.py"
+    }
+  ],
+  "no_original_files_modified": true
+}

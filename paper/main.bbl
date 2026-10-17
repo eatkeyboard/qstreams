@@ -1,0 +1,117 @@
+\begin{thebibliography}{14}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Gunasekaran et~al.(2026)Gunasekaran, Wright, Zhu, and Eshraghian]{sat}
+Skye Gunasekaran, T{\'e}a Wright, Rui-Jie Zhu, and Jason Eshraghian.
+\newblock Transformers with selective access to early representations.
+\newblock \emph{arXiv preprint arXiv:2605.03953}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.03953v1}.
+\newblock Version 1 consulted.
+
+\bibitem[Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock \emph{arXiv preprint arXiv:2106.09685}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2106.09685}.
+
+\bibitem[Jiang et~al.(2023)]{mistral7b}
+Albert~Q. Jiang et~al.
+\newblock Mistral 7b.
+\newblock \emph{arXiv preprint arXiv:2310.06825}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.06825}.
+
+\bibitem[{Kimi Team} et~al.(2026)]{attnres}
+{Kimi Team} et~al.
+\newblock Attention residuals.
+\newblock \emph{arXiv preprint arXiv:2603.15031}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.15031v1}.
+\newblock Full variant; version 1 consulted.
+
+\bibitem[Lozhkov et~al.(2024)Lozhkov, Ben~Allal, von Werra, and
+  Wolf]{finewebedu}
+Anton Lozhkov, Loubna Ben~Allal, Leandro von Werra, and Thomas Wolf.
+\newblock {FineWeb-Edu}: the finest collection of educational content, 2024.
+\newblock URL \url{https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu}.
+
+\bibitem[Qin et~al.(2026)Qin, Zhang, Dai, Zou, Wu, Yang, Xia, Yao, Liu, and
+  Yan]{msar}
+Xiaohan Qin, Xiangdong Zhang, Tuo Dai, Sunan Zou, Huaijin Wu, Yebin Yang, Zhuo
+  Xia, Lin Yao, Yuliang Liu, and Junchi Yan.
+\newblock Multi-stream attention residuals.
+\newblock \emph{arXiv preprint arXiv:2610.13630}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.13630v1}.
+\newblock Version 1 consulted.
+
+\bibitem[Qiu et~al.(2026)]{gr}
+Zihan Qiu et~al.
+\newblock On the design of {Qwen3.8-Next} architecture: Evaluation, efficiency,
+  and training stability.
+\newblock \emph{arXiv preprint arXiv:2608.30320}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.30320v1}.
+\newblock Version 1 consulted.
+
+\bibitem[Wang(2026)]{rdattnres}
+Kehan Wang.
+\newblock Role-decoupled attention residuals: Separating matching and content
+  retrieval across depth.
+\newblock \emph{arXiv preprint arXiv:2608.01075}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.01075v1}.
+\newblock Version 1 consulted.
+
+\bibitem[Xiao et~al.(2025)Xiao, Meng, Li, and Yuan]{mudd}
+Da~Xiao, Qingye Meng, Shengping Li, and Xingyuan Yuan.
+\newblock {MUDDFormer}: Breaking residual bottlenecks in transformers via
+  multiway dynamic dense connections.
+\newblock \emph{arXiv preprint arXiv:2502.12170}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.12170v2}.
+\newblock Version 2 consulted.
+
+\bibitem[Xie et~al.(2025)Xie, Wei, Cao, Zhao, Deng, Li, Dai, Gao, Chang, Yu,
+  et~al.]{mhc}
+Zhenda Xie, Yixuan Wei, Huanqi Cao, Chenggang Zhao, Chengqi Deng, Jiashi Li,
+  Damai Dai, Huazuo Gao, Jiang Chang, Kuai Yu, et~al.
+\newblock {mHC}: Manifold-constrained hyper-connections.
+\newblock \emph{arXiv preprint arXiv:2512.24880}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2512.24880v2}.
+\newblock Version 2 consulted.
+
+\bibitem[Yang(2026)]{yang2026more}
+Zhibo Yang.
+\newblock More than memory: Task-conditioned signed {FFN} writes in
+  long-context retrieval.
+\newblock \emph{arXiv preprint arXiv:2607.16254}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.16254v1}.
+\newblock Version 1 consulted.
+
+\bibitem[Zeng et~al.(2026)Zeng, Hao, Wang, Song, Li, Song, Liu, He, Wang, and
+  Lin]{depth}
+Boyi Zeng, Yiqin Hao, Zitong Wang, Shixiang Song, He~Li, Feichen Song, Yifan
+  Liu, Ziwei He, Xinbing Wang, and Zhouhan Lin.
+\newblock Depth-attention: Cross-layer value mixing for language models.
+\newblock \emph{arXiv preprint arXiv:2606.05014}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.05014v2}.
+\newblock Version 2 and pinned author implementation consulted.
+
+\bibitem[Zhao et~al.(2026)Zhao, Li, Yu, Guo, and Dong]{mhcstudy}
+Pengxiang Zhao, Xing Li, Xianzhi Yu, Wei Guo, and Zhenhua Dong.
+\newblock How does {mHC} use its residual streams? selective routing and
+  near-identity mixing.
+\newblock \emph{arXiv preprint arXiv:2609.05309}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.05309v1}.
+\newblock Version 1 consulted; different model and measurement setting.
+
+\bibitem[Zhu et~al.(2024)Zhu, Huang, Huang, Zeng, Mao, Wu, Min, and Zhou]{hc}
+Defa Zhu, Hongzhi Huang, Zihao Huang, Yutao Zeng, Yunyao Mao, Banggu Wu, Qiyang
+  Min, and Xun Zhou.
+\newblock Hyper-connections.
+\newblock \emph{arXiv preprint arXiv:2409.19606}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2409.19606v3}.
+\newblock Version 3 consulted.
+
+\end{thebibliography}

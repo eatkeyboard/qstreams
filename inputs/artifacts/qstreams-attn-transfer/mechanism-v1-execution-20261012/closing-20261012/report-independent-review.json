@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "pid": 53776,
+  "checks": 4243,
+  "report_sha256": "b92f76b8847d53af45bfd4e638185036decb208d8e037572385bc287d15b7bc1",
+  "markdown_sha256": "dfa5414b305a3fb899e02ba8910a723099f825d4b574ffaa1615d07a7bddf827",
+  "figure_data_sha256": "99abad7d4eea8b9e181bef1150909e99aeb16cc4b396fee3788bd404a5d9e93f",
+  "limits": "Independent plotting arrays/table/formatted-claim checks; visual layout requires separate review."
+}

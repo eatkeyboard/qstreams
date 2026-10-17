@@ -1,0 +1,496 @@
+{
+  "status": "passed",
+  "pid": 62888,
+  "conditions": 54,
+  "checks": "exact production builder, parameter count, finite repeated forward and RNG",
+  "models": [
+    {
+      "run": "1001-ATTNRES_FULL-baseline",
+      "parameters": 20799744,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-DEPTH_ATTN-baseline",
+      "parameters": 20783360,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-base",
+      "parameters": 23036160,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-base_main",
+      "parameters": 23033088,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-ffn_lora",
+      "parameters": 24019200,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-merged",
+      "parameters": 21987584,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-o",
+      "parameters": 26181888,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-o_ffn_lora",
+      "parameters": 24412416,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-o_full_ffn_lora",
+      "parameters": 27164928,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-o_lora",
+      "parameters": 23429376,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-qkv",
+      "parameters": 21987584,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-qkv_ffn_lora",
+      "parameters": 23363840,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-qkv_ffn_only_lora",
+      "parameters": 22970624,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-qkv_lora",
+      "parameters": 22380800,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-qkv_o",
+      "parameters": 25133312,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-qkv_o_full_ffn_lora",
+      "parameters": 26116352,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-GR-qkv_o_full_ffn_lora_main",
+      "parameters": 26051840,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-base",
+      "parameters": 20849728,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-base_main",
+      "parameters": 20848945,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-ffn_lora",
+      "parameters": 21832768,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-merged",
+      "parameters": 20845568,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-o",
+      "parameters": 23995456,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-o_ffn_lora",
+      "parameters": 22225984,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-o_full_ffn_lora",
+      "parameters": 24978496,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-o_lora",
+      "parameters": 21242944,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-qkv",
+      "parameters": 20845568,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-qkv_ffn_lora",
+      "parameters": 22221824,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-qkv_ffn_only_lora",
+      "parameters": 21828608,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-qkv_lora",
+      "parameters": 21238784,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-qkv_o",
+      "parameters": 23991296,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-qkv_o_full_ffn_lora",
+      "parameters": 24974336,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-HC-qkv_o_full_ffn_lora_main",
+      "parameters": 24912113,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-INDEPENDENT_FFN-qkv_o_independent",
+      "parameters": 23929088,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-INDEPENDENT_FFN-qkv_o_independent_main",
+      "parameters": 23339264,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-JOINT_FFN-qkv_o_bottleneck",
+      "parameters": 23929088,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-JOINT_FFN-qkv_o_bottleneck_main",
+      "parameters": 23732480,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-base",
+      "parameters": 21570656,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-base_main",
+      "parameters": 21567581,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-ffn_lora",
+      "parameters": 22553696,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-merged",
+      "parameters": 21505040,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-o",
+      "parameters": 24716384,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-o_ffn_lora",
+      "parameters": 22946912,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-o_full_ffn_lora",
+      "parameters": 25699424,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-o_lora",
+      "parameters": 21963872,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-qkv",
+      "parameters": 21505040,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-qkv_ffn_lora",
+      "parameters": 22881296,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-qkv_ffn_only_lora",
+      "parameters": 22488080,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-qkv_lora",
+      "parameters": 21898256,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-qkv_o",
+      "parameters": 24650768,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-qkv_o_full_ffn_lora",
+      "parameters": 25633808,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MHC-qkv_o_full_ffn_lora_main",
+      "parameters": 25569293,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-MUDD-baseline",
+      "parameters": 20985377,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-SINGLE_MATCHED-ffn_5p5d",
+      "parameters": 23929088,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    },
+    {
+      "run": "1001-SINGLE_STANDARD-ffn_4d",
+      "parameters": 20783360,
+      "shape": [
+        1,
+        4,
+        256
+      ]
+    }
+  ],
+  "weights": "new CPU initialization only",
+  "GPU_executed": false
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this software archive and the accompanying Qstreams manuscript."
+type: software
+title: "Qstreams: Role-Biased Residual Streams for Transformers - Reproducibility Package"
+version: "1.0.0"
+date-released: "2026-10-18"
+doi: "10.5281/zenodo.23441838"
+url: "https://doi.org/10.5281/zenodo.23441838"
+repository-code: "https://github.com/eatkeyboard/qstreams"
+authors:
+  - family-names: Chen
+    given-names: Jianfeng
+    affiliation: Independent Researcher
+    email: gg.eat.keyboard@gmail.com
+license: Apache-2.0
+abstract: "Implementations, fixed protocols, saved measurements, and reproduction tools for role-biased residual streams. Code is Apache-2.0; manuscript, original figures and derived results are CC BY 4.0; third-party terms remain separate."

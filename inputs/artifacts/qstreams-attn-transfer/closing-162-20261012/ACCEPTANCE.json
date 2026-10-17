@@ -1,0 +1,189 @@
+{
+  "schema": "at1-combined162-SA1-SA2-SA3-delivery-acceptance-v1",
+  "at": "2026-10-12T09:10:04.398105+00:00",
+  "status": "passed",
+  "delivery_complete": true,
+  "pid": 55180,
+  "checks": 698,
+  "scope": {
+    "original_accepted_runs": 144,
+    "new_R7_runs": 18,
+    "total_runs": 162,
+    "conditions": 54,
+    "seeds": [
+      1001,
+      2002,
+      3003
+    ],
+    "training_targets_per_run": 299991040,
+    "training_targets_total": 48598548480,
+    "complete_8M_dev_scores": 162,
+    "dev_targets_per_run": 8388608,
+    "saved_dev_windows_total": 1327104,
+    "diagnostics_total": 648,
+    "total162_originally_preregistered": false,
+    "remaining_authorized_matrix_runs": 0
+  },
+  "numerical_status": {
+    "original99": {
+      "passed": 51,
+      "numerical_failure": 48
+    },
+    "supplement45": {
+      "passed": 31,
+      "numerical_failure": 14
+    },
+    "new18": {
+      "passed": 9,
+      "numerical_failure": 9
+    },
+    "combined162": {
+      "passed": 91,
+      "numerical_failure": 71
+    },
+    "SA1_SA2_SA3_separately_authorized_posthoc_scoring_admissions": true,
+    "original_thresholds_and_failures_preserved": true,
+    "unamended_numerical_admission_passed": false,
+    "long_term_equivalence_claim": false
+  },
+  "new_final_backup": {
+    "count": 18,
+    "bytes": 6174500316,
+    "first_pid": 56596,
+    "second_pid": 4488,
+    "first_model_second_SHA_pid": 55332,
+    "metadata_completion_pid": 14284,
+    "complete_model_AdamW_RNG_cursor_scheduler": true,
+    "GPU_restore_executed": false,
+    "body_read_by_final_acceptance": false,
+    "additional_failed_local_CPU_read_of_first_new_model": 1,
+    "unique_network_transfer": true
+  },
+  "new_production_package_second_SHA": {
+    "at": "2026-10-12T09:09:48.698633+00:00",
+    "run": "SA3-production-package",
+    "passed": true,
+    "kind": "package",
+    "sha256": "ab8cfc1d487416165cbaf5ce90e2344bf63acbdbd43dd3ddd306fe3ab5649c26",
+    "bytes": 1820634,
+    "members": 148,
+    "first_SHA_process": 56596,
+    "second_SHA_process": 4488
+  },
+  "accepted144_delivery": {
+    "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-144-20261010\\ACCEPTANCE.json",
+    "sha256": "c2a3edb6353fd2de8d522eede0ea0e2785c41663b1fd4b00d3cc1edad2dd6140",
+    "model_body_reread": false,
+    "GPU_or_evaluation_repeated": false
+  },
+  "scientific_bindings": {
+    "source113": "1e84cf80199551feb600ada882c79dca400ea1d130f4a6f928300545bfa8b69d",
+    "production5": "9bfecde65ddfb647a1d0c5fc6ce27e128894fe424eae194edbdf6cd7a8b70728",
+    "training_freeze": "62b73cead7169ef814f5f5376a90385fdb783d4188b21b44c672eebff74f09d0",
+    "training_authorization": "1c376b1b388cc3b7b6bb871b1852bc4fa34a3f31f4f572b1737a416954087cf9",
+    "SA3_authorization": "b11a4f58055a5a76923321095dbb6656668be6684b3473d2e67faaa9d7043b65",
+    "training_review": "cb54f98d39571d1329541ce24679b8d7e53db25a8624c3d81ad362d6851a0ca7",
+    "score_review": "38ccc5132b3dcf50efd8dd5b34ba1c66c88a492871e86e0e91b6d277786b122a"
+  },
+  "bindings": {
+    "backup-manifest.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\backup-manifest.json",
+      "sha256": "96d3e8e4d559a74ea2ae73f99b32a753a01e3eb161c574e20c5d98909a67006e"
+    },
+    "backup-first-verification.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\backup-first-verification.json",
+      "sha256": "4a3cc0b85b67bc6483dd6a036e54aec188856416006e9bc3021ca1c8410caf50"
+    },
+    "backup-independent-verification.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\backup-independent-verification.json",
+      "sha256": "b7aedfc13ccb019dd5c9545faee6938bc741075f7004f453bf6e73e34032d041"
+    },
+    "first-backup-receipt-completion-v2.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\first-backup-receipt-completion-v2.json",
+      "sha256": "2312a3d42ca927bf1ee3581d3b3c978407596c77ff965bb0a8294e7fdea5d4f9"
+    },
+    "delivery-data-independent-review.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\delivery-data-independent-review.json",
+      "sha256": "1b3c295596f7876986c8d9cddba3288dc0b28837e49dafddef8b50d8d057ce55"
+    },
+    "independent-presentation-final-review.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\independent-presentation-final-review.json",
+      "sha256": "03789253e239db5656362ced6726a3c6a4125433bc8ed9972457d76594e6ba03"
+    },
+    "visual-review.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\visual-review.json",
+      "sha256": "74d0601c0595147814583b719026c0708a24a51dc1c366b10643892a74148cc2"
+    },
+    "acceptance-preflight.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\acceptance-preflight.json",
+      "sha256": "222c0d21f093e06912e39a7edba36bb9963e8bfa8d1dcf95a1022fd90fadb2a7"
+    },
+    "supplement-created.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\supplement-created.json",
+      "sha256": "fc5f820438ebc4e20cc1d0ab760b9027661f1da537db5d9ebb7bdd6527d7e670"
+    },
+    "supplement-independent-review.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\supplement-independent-review.json",
+      "sha256": "18af3cbf2d978a664eeb92919aa7679b3b5ad862f835e231e3518ce32c51c571"
+    },
+    "delivery-data.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\delivery-data.json",
+      "sha256": "ce726bbc468bb6fdbaf7571392e52a6a84c3af055cc771bf987a23695f59787e"
+    },
+    "evidence-reference-index.json": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\evidence-reference-index.json",
+      "sha256": "c3e3ecdc2c172836ca491edc006aa8e65d1785ba6fda95f2ae7ac8050371dc2a"
+    },
+    "report/index.html": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\report\\index.html",
+      "sha256": "fb967abf79945c1ec72889a4077204985bfb1e232e439e8b93a1cc81a5de7d88"
+    },
+    "RESULTS.md": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\closing-162-20261012\\RESULTS.md",
+      "sha256": "17b89e7252a33e6ea798f9d20fb4b012f33ecdbbc710517ed149a131491bcdd8"
+    }
+  },
+  "supplement": {
+    "at": "2026-10-12T09:10:04.343308+00:00",
+    "status": "passed",
+    "pid": 55180,
+    "first_pid": 56088,
+    "sha256": "33503b6d201c58ebcfd3ea4f797ca9fbf164da4603d6840b0edf1648dfd5d27d",
+    "members": 139,
+    "bytes": 2504720,
+    "member_SHA_verified": 138,
+    "script_sha256": "714b35970ccf35eeea5539acef78158742de8ba48943f8bd1d748a2b3b4b51c2"
+  },
+  "live_snapshot_at": "2026-10-12T09:09:58.368327+00:00",
+  "budget_snapshot": {
+    "at": "2026-10-12T09:09:58.463999+00:00",
+    "start": "2026-10-01T05:24:11.139456Z",
+    "cap_hours": 290,
+    "used_hours": 267.76314571,
+    "remaining_hours": 22.236854288055554,
+    "old_clock_sha256": "ad13bb12b8445490e91957aaa9036675192060ac0dd3df34eb8e24748bb3e60b",
+    "authorization_sha256": "1c376b1b388cc3b7b6bb871b1852bc4fa34a3f31f4f572b1737a416954087cf9",
+    "idle_exclusions": false,
+    "F1_hours_transferred": 0
+  },
+  "acceptance_budget": {
+    "at": "2026-10-12T09:10:04.408322+00:00",
+    "start": "2026-10-01T05:24:11.139456Z",
+    "cap_hours": 290,
+    "used_hours": 267.7647969072222,
+    "remaining_hours": 22.235203092777795,
+    "idle_exclusions": false,
+    "clock_reset": false,
+    "F1_hours_transferred": 0
+  },
+  "cloud_free_bytes": 117281677312,
+  "local_free_bytes": 71859658752,
+  "cloud_queue_unchanged": true,
+  "historical_cloud_pending_delivery_flag_superseded_by_local_acceptance": true,
+  "clock_remains_open_idle_counts": true,
+  "old_model_or_token_body_reads": false,
+  "new_GPU_jobs": 0,
+  "instance_shutdown": false,
+  "F1_not_repeated": true,
+  "script_sha256": "714b35970ccf35eeea5539acef78158742de8ba48943f8bd1d748a2b3b4b51c2"
+}

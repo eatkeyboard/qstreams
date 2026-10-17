@@ -1,0 +1,21 @@
+"""Only the development resource ceiling changes; no scientific change."""
+POLICY = {
+    'version': 'qstreams-v2-d8-budget-continuation',
+    'previous_development_cap_hours': 36,
+    'development_cap_hours': 42,
+    'additional_excluded_hours': 0,
+    'clock_reset': False,
+    'formal_authorized': False,
+    'tail_reserve_seconds': 7200,
+    'safety_factor': 1.25,
+    'new_pilot_runs': 0,
+    'repeat_impact_diagnostic': False,
+    'inherited_qualifications': ['L32_B', 'L32_B_FULL', 'L32_F_B_bal',
+        'L32_F_I_bal', 'L32_F_G_bal', 'L32_HC', 'L32_MHC'],
+    'remaining_qualifications': ['L32_GR', 'L32_MUDD', 'L16_B_FULL',
+        'L16_F_B_bal', 'L16_F_I_bal', 'L16_F_B_merge'],
+    'execution_tolerance': 'unchanged_D6_two_times_per_tensor_only',
+    'fp64_full7_change': False,
+    'original_failures_retained': True,
+    'new_hard_failure_action': 'stop_and_preserve_no_automatic_fallback_or_retry',
+}

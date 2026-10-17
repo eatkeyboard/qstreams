@@ -1,0 +1,141 @@
+\section{Complete AT1 development and independent test results}\label{app:matrix}
+The test seed columns are ordered 1001, 2002, and 3003. The test SD is the sample SD of condition scores; effect plots instead use the SD of paired differences. P is the number of original numerical audit passes out of three. All conditions have full-sequence scores under their batch-specific decision and a new T1 forward reproduction check. The machine-readable model table also includes each development score, measured training wall time, test scoring time, and original numerical label.
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.7cm}r>{\raggedright\arraybackslash}p{3.5cm}rrr@{}}
+\toprule Condition & Params M & Test CE: three seeds & Test mean $\pm$ SD & Dev mean & P\\\midrule\endfirsthead
+\toprule Condition & Params M & Test CE: three seeds & Test mean $\pm$ SD & Dev mean & P\\\midrule\endhead
+\input{generated/all_conditions.tex}
+\\\bottomrule\end{longtable}\endgroup
+
+Mode names retain their original meanings. \texttt{qkv} uses separate reads; \texttt{merged} uses the matched mean. \texttt{o} and \texttt{qkv\_o} have four full output matrices with native and split reads. \texttt{o\_lora}/\texttt{qkv\_lora} vary attention output only. \texttt{o\_ffn\_lora}/\texttt{qkv\_ffn\_lora} contain both attention and FFN down LoRA. \texttt{ffn\_lora}/\texttt{qkv\_ffn\_only\_lora} contain FFN down LoRA only. The later \texttt{o\_full\_ffn\_lora}/\texttt{qkv\_o\_full\_ffn\_lora} combine full attention outputs with FFN down LoRA. A \texttt{\_main} suffix specifies main readout and its actual live terminal inventory. The joint and independent FFNs are separate architectures outside the three host controllers.
+
+\section{Paired effects and the preserved comparison inventory}\label{app:contrasts}
+The following tables summarize the primary architectural contrasts discussed in the text. Every entry is a three-seed paired mean and sample SD, in nats per target. The full \texttt{all-279-contrasts.json} and CSV preserve every original name, condition weight, seed value, and development/test difference. Repeated algebraic names remain explicit; this inventory is not a count of independent hypotheses.
+
+\begin{center}\small
+\begin{tabular}{llrr}
+\toprule Host & First minus second & Dev $\Delta\CE\pm$ SD & Test $\Delta\CE\pm$ SD\\\midrule
+\input{generated/key_contrasts.tex}
+\\\bottomrule\end{tabular}
+\end{center}
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule Main minus sum background & Dev $\Delta\CE\pm$ SD & Test $\Delta\CE\pm$ SD\\\midrule
+\input{generated/readout_contrasts.tex}
+\\\bottomrule\end{tabular}
+\end{center}
+
+The two sign-changing entries are the mHC conditional read--FFN interaction with attention LoRA enabled, under the original factorial and explicitly named interaction aliases. Both use the same contrast weights. Their development and test means are $-2.1002\times10^{-5}$ and $+3.0979\times10^{-5}$, respectively. All comparison names and weights were carried forward from the pre-test inventory.
+
+\section{Complete read/write intervention effects}\label{app:mechanism}
+The 72 groups below cover all 216 non-baseline model--conditions. Seed values are mean intervention-minus-baseline CE on 256 matched development windows. Early, middle, and late denote layers 1--5, 6--10, and 11--16. Nine baseline groups have zero difference by construction. All baseline scores and 243 model--condition rows are retained in \texttt{paper-data.json}; the 8M development or test score is never substituted for a restricted-window baseline.
+\begingroup\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{ll ll p{4.4cm}r}
+\toprule Host & Replacement & Scope & Control & Seed $\Delta\CE$ & Mean $\pm$ SD\\\midrule\endfirsthead
+\toprule Host & Replacement & Scope & Control & Seed $\Delta\CE$ & Mean $\pm$ SD\\\midrule\endhead
+\input{generated/mechanism_table.tex}
+\\\bottomrule\end{longtable}\endgroup
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{generated/rms_contrasts.pdf}
+\caption{All-layer RMS-matched minus raw intervention effects, paired within seed and window. Positive values mean that local magnitude restoration increased the penalty. Points and bars retain the three seed differences and their sample SD.}
+\end{figure}
+
+\section{Read/write measurement locations and geometry}\label{app:geometry}
+Incoming residuals are measured before the attention sublayer; read vectors are measured after the implemented normalization and before Q/K/V projection. Projection outputs are distinguished from post-weighted attention updates. Defined token--pair cosines are averaged within model, layer, and measurement site, with all seed curves retained. A zero norm gives an undefined cosine rather than a value of zero.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{generated/baseline_geometry.pdf}
+\caption{Unmodified split-read models: incoming residual and normalized-read geometry at the actual intervention boundaries. Every curve is a seed. The full cosine range is shown.}
+\end{figure}
+For vectors $v_1,\ldots,v_S$ at a token, difference energy is $S^{-1}\sum_i\|v_i-\bar v\|_2^2$, averaged over saved token/window summaries. Raw averaging makes the pre-post projection vectors identical. Original post coefficients can reintroduce update differences; RMS matching can already retain magnitude differences before post. These values are shown in measured units, with no cross-layer or cross-host normalization implied.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{generated/write_geometry.pdf}
+\caption{Output difference energy before post and attention-update difference energy after post. Each color retains three seed curves. The site distinction explains why equal projection vectors need not produce equal residual updates.}
+\end{figure}
+\FloatBarrier
+
+\section{SD1: full signs, depth profiles, and gain responses}\label{app:sd1}
+SD1 operates on the actual write inventory. Sum-read models have four live FFN destinations at all 16 layers, giving 64 layer--slot groups per background. Main-read models retain four destinations at layers 1--15 and only slot 0 at layer 16, giving 61 groups. The final ``all'' target aliases that single live destination and is evaluated once. The displayed absence of a branch is not a zero-valued measurement.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule Background & Live groups & $S>0$ all & $S<0$ all & Mixed/zero & Mean gain $\Delta<0$ & All seeds $\Delta<0$\\\midrule
+\input{generated/sd1_sign_table.tex}
+\\\bottomrule\end{tabular}
+\end{center}
+The last two columns count layer--target--gain groups, across the six non-unit gains. Negative mean effects occur only at 0.9 and 1.1. A positive $S$ is a local benefit of amplification under the negative-CE sign convention. The first-order approximation concerns the native trajectory; finite responses include all downstream changes. Native signs and finite gain effects are consequently different measurements.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{generated/sd1-native-directions.pdf}
+\caption{Mean native signed-write measurements by actual layer and destination in SD1. The accepted plotting convention retains the true missing terminal branches. These are negative-CE directional measurements on development windows 16--47.}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{generated/sd1-native-directions-seeds.pdf}
+\caption{Native SD1 directions with all training seeds retained. Seed disagreement is visible alongside the mean summaries, rather than being inferred from a mean sign alone.}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{generated/sd1-dose-response.pdf}
+\caption{Complete SD1 gain-response summary. Layer averages describe separate single-layer interventions, first averaged within seed; the detailed scan retains each layer, target, gain, and baseline. The symmetric-log vertical axis retains small signed changes alongside large penalties.}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{generated/sd1-layer-ablation.pdf}
+\caption{Layerwise destination removal in every SD1 FFN/readout background. The large first-layer response and late main-write effects can be assessed separately from the layer averages. Every plotted seed uses the same restricted-window baseline.}
+\end{figure}
+For a given layer and gain, the joint non-additivity statistic subtracts the sum of the separate destination loss changes from the simultaneous all-destination loss change. It combines nonlinear downstream state changes with nonlinear loss response. It is not an additive attribution of the original model's loss to slots. Layers are likewise separate perturbation experiments and are not summed into an all-depth effect.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{generated/sd1-joint-nonlinearity.pdf}
+\caption{SD1 all-destination finite response minus the sum of individual-destination responses at the same layer and gain. The true terminal inventory is retained. Both positive and negative non-additivity occur.}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{generated/sd1-native-geometry.pdf}
+\caption{Native SD1 geometry: saved write and gradient summaries at their measured boundary, with seed variation. Zero/undefined cases follow the accepted data conventions. These summaries do not reconstruct unsaved token-level activations.}
+\end{figure}
+\FloatBarrier
+\texttt{sd1-complete-scan.json} includes 12 models, 750 native seed--layer--slot records, all 5,628 response rows, 1,116 joint-response differences, their seed summaries, layer averages, and readout pairs. It preserves gain, slot, layer, sign, baseline, and window scope. A separate verification process recomputes saved directional predictions, paired differences, seed SDs, destination means, and the sign census. Original activation gradients remain the accepted SD1 measurements.
+
+\section{Reference versions and local adaptations}\label{app:implementation}
+Versioned original papers and pinned official snapshots define the literature comparison. The common recipe is an adaptation setting rather than a reproduction of every original large-model training system. The version inventory and implementation URLs are in \texttt{literature-provenance.json}; new literature-only entries do not enlarge the 54-condition matrix.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{12.7cm}@{}}
+\toprule Component & Version and consequential choice\\\midrule
+HC/mHC/GR & HC v3, mHC v2, GR v1. The local HC controller uses LayerNorm; mHC uses 20 log-space column-then-row Sinkhorn iterations; GR retains branch RMS normalization, elementwise read gates, and identity bypass. Sum/main readouts are explicit experimental choices.\\
+MUDD & Paper v2; author revision \texttt{43400701dc77f9f666ea4223b7cfd3c64ad2f485}. Local Q/K/V/R history aggregation with PrePost normalization, common decoder, and no FFN width reallocation.\\
+AttnRes & Paper v1; official revision \texttt{85e22310fe5ee860b4a023de312d791de8a5a5e6}. The Full variant is tested under the common recipe.\\
+Depth Attention & Paper v2; author revision \texttt{9d7496963c780ab8c15cf03f7b8424d4d54bcca3}. Fixed completed anchors at zero-based multiples of eight, plus current layer once. Historical values are the already-mixed values. This replaced an unexecuted relative-stride draft before training.\\
+SATFormer & Paper v1; official revision \texttt{b001648a5c2190012094aeb260daff9c6efcd651}. The inspected \texttt{ValueResidualMixing} adds a context-gated $V_1$ to current V; the default gate is ReLU per token/KV head. Literature only.\\
+RD-AttnRes / MSAR & Papers v1 (2608.01075 / 2610.13630). No official implementation identity was established from the consulted sources; the comparison uses their stated mathematical organization. Neither is executed here.\\
+Signed writes & Yang (2607.16254v1): the task-conditioned direction idea is adapted to negative next-token CE and four-stream FFN destinations; the original task is long-context retrieval.\\
+Low-rank branches & Rank 16, scale one, private FP32 $A$ initialization and zero $B$. Shared matrices and factors train from scratch; FFN changes affect only the down projection.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Numerical audits and scoring decisions}\label{app:numeric}
+The original AT1 audit labels are retained, and scoring decisions were made separately for each batch after bounded diagnostics. Full-sequence forward evaluation and gradient/cache qualification remain distinct records.
+\begin{center}\small
+\begin{tabular}{lrrp{8.5cm}}
+\toprule Batch / study & Passed & Finite failure & Measurement basis\\\midrule
+Initial 99 & 51 & 48 & SA1: batch-specific full-sequence scoring decision.\\
+Supplement 45 & 31 & 14 & SA2: original per-tensor-gradient and token/chunk cached-CE failures retained; full-sequence scoring allowed after diagnosis.\\
+Final 18 & 9 & 9 & SA3: original per-tensor-gradient failures retained; full-sequence scoring allowed after diagnosis.\\\midrule
+Original AT1 total & 91 & 71 & Original labels in the complete condition table.\\
+Read/write study & 27 & 0 & New forward and adapter qualification.\\
+SD1 & 12 & 0 & New forward, adapter, gain-gradient, and finite-difference qualification.\\
+T1 & 162 & 0 & New saved-prefix reproduction and forward qualification before test.\\\bottomrule
+\end{tabular}
+\end{center}
+The AT1 D6 same-precision per-tensor gradient bound is $0.12\|g\|_2+2\cdot10^{-6}\sqrt n$, with whole-network relative L2 bound 0.025. Forward comparisons use relative-logits bound 0.01 and both $|\operatorname{mean}(\Delta\CE)|$ and $\operatorname{mean}(|\Delta\CE|)$ bounded by 0.0005. Token/chunk cache checks use a full 1,024-token window and eight 128-token chunks. New studies apply their own no-op, repeated/causal forward, state/RNG, backend, and resource checks. T1's saved-prefix reproduction limit is $10^{-7}$; its observed maximum is $1.64346\times10^{-8}$.
+
+SA3 illustrates the local nature of a diagnostic decision. FP32 microbatch-reference whole-network gradient discrepancies were approximately $3.13\times10^{-6}$--$4.90\times10^{-6}$, and the largest saved one-step controller-update counterfactual difference was 0.00654 times the learning rate. This evidence supported the specified forward evaluation without changing the original per-tensor bound or asserting equivalence of a long optimization trajectory.
+
+F1 has a separate amendment history. CE1 changed the two final compiled/eager execution CE aggregate thresholds from 0.0005 to 0.001. EA1 then separated finite execution-CE disagreement from eager batch-1 scoring admission, without another threshold increase. Its original stratified audit is 132 passed / 37 finite failures / 104 out-of-scope components; the corrected cache summary is 131 / 38 / 104. One model retains execution disagreement $0.00103081>0.001$. The original full7/basic3 numerical thresholds remain unchanged.
+
+\section{Reproduction and data identity}\label{app:reproduction}
+Code, protocols, CPU tests, measurements, and reproduction scripts are available at \url{https://github.com/eatkeyboard/qstreams}; the complete archive is at \url{https://doi.org/10.5281/zenodo.23441838}. Original code uses Apache-2.0; the manuscript, figures, and derived results use CC BY 4.0. Upstream terms apply separately. Saved-result checks and all 54 architecture constructions need no pretrained weights or GPU. New training or frozen-weight evaluation requires the identified data and checkpoints and a compatible, separately configured GPU environment. Model weights and corpus text are not bundled.
+
+AT1 used one NVIDIA GeForce RTX 5090 (32 GB class), Python 3.12.3, PyTorch 2.12.1 with CUDA 13.0, and driver 595.71.05. The accepted environment records and dependency locks accompany the release. Full-sequence attention used Flash SDPA; cached-path checks recorded their actual efficient-attention backend separately. TF32 was disabled and deterministic algorithms were enabled. AT1's common training microbatch was 32 with effective batch 32; the complete recipe and production-specific memory adaptations are retained in code. These measurements describe the reported environment rather than a portable performance guarantee.
+
+FineWeb-Edu sample-10BT revision \texttt{87f09149ef4734204d70ed1d046ddc9ca3f2b8f9} and Mistral-7B-v0.1 tokenizer revision \texttt{27d67f1b5f57dc0953326b2601d68371d40ea8da} fix the source inputs. The test manifest records the new document order, normalized-document identities, and target/window inventory. Exact exclusion covers the recorded historical document indexes. Both exclusion indexes are included as document hashes and source-row coordinates. Reconstructing the exact test selection also requires the pinned upstream shards; corpus text and token shards are not redistributed.
+
+Machine-readable material contains all 162 model rows, all 279 original contrast names and weights, 243 read/write conditions, the complete SD1 scalar scan, and the separate F1 results. Statistics identify scoring population, window scope, seed, comparison direction, and measurement site. Original source hashes and export hashes distinguish accepted records from publication-oriented metadata. New scalar verification checks the included measurements without reconstructing unsaved activations or gradients.
+

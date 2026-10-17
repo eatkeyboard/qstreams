@@ -1,0 +1,1587 @@
+{
+  "version": "qstreams-attn-transfer-r2-supplement27-cpu-v2-dc1",
+  "status": "user_confirmed_dc1_fixed_anchors_before_cpu_verification_not_gpu_qualified",
+  "request_date": "2026-10-04",
+  "authorization": {
+    "scope": "Complete 12 factorial cells plus three standalone methods, all three seeds",
+    "user_reply": "\u5404\u8dd1\u539f\u7248\u4e09\u79cd\u5b50\u4f5c\u5bf9\u7167\uff08\u63a8\u8350\uff0c\u5408\u8ba1126\u6b21\uff09",
+    "resource_intent": "GPU\u7528\u65f6\u4e0a\u9650\u89c6\u60c5\u51b5\u62d3\u5c55\uff1b\u6d4b\u5f97\u5b8c\u6574\u6210\u672c\u540e\u786e\u5b9a\u5177\u4f53\u6709\u754c\u589e\u989d",
+    "new_numeric_gpu_cap_hours": null,
+    "existing_190h_anchor_or_cap_changed": false,
+    "depth_source_revision": {
+      "id": "DC1",
+      "date": "2026-10-04",
+      "user_reply": "\u884c\uff0c\u6539\u6210\u4ee3\u7801\u7248\u7684\u5427"
+    }
+  },
+  "lineage": {
+    "r1_protocol_sha256": "c1268749bd4b238e1e5893d59d984d996e148fb5d92edac59c38a87b812ab588",
+    "r1_source_manifest_sha256": "b1bca9435339b5661861d486534ad70236c2133d8ed4148c4544cd29a329561a",
+    "reuse_original_99_exact_identities": true,
+    "r1_frozen_queue_mutation": false,
+    "designed_after_viewing_interim_results": true,
+    "claim_status": "prospective_exploratory_extension_not_original_preregistration",
+    "previous_r2_protocol_sha256": "bad7966039c9c7969dada3a8f194822ff0c401ed77bf35b4e3221d06916914ac",
+    "previous_r2_independent_review_sha256": "9ed58c78707c2fd1ee31eb348ff6c9d92b643fdceb4115346bb44cf5b7acd313",
+    "revision_scope": "Depth Attention source indices only: use pinned official code fixed anchors; previous CPU-only relative draft retained"
+  },
+  "scope": {
+    "total_runs": 126,
+    "reused_runs": 99,
+    "new_runs": 27,
+    "factorial_runs": 108,
+    "merged_control_runs": 9,
+    "standalone_baseline_runs": 9,
+    "total_conditions": 42,
+    "new_conditions": 9,
+    "total_targets": 37798871040,
+    "new_targets": 8099758080
+  },
+  "model": {
+    "layers": 16,
+    "width": 256,
+    "heads": 4,
+    "head_width": 64,
+    "context": 1024,
+    "vocab": 32000,
+    "streams": 4,
+    "ffn_width": 1024,
+    "rope_theta": 10000,
+    "norm_eps": 1e-06
+  },
+  "seeds": [
+    1001,
+    2002,
+    3003
+  ],
+  "factorial": {
+    "axes": {
+      "mqkv_read": [
+        0,
+        1
+      ],
+      "attention_output": [
+        "shared",
+        "lora",
+        "full"
+      ],
+      "ffn_down_lora": [
+        0,
+        1
+      ]
+    },
+    "cells": [
+      {
+        "mqkv_read": 0,
+        "attention_output": "shared",
+        "ffn_down_lora": 0,
+        "mode": "base"
+      },
+      {
+        "mqkv_read": 1,
+        "attention_output": "shared",
+        "ffn_down_lora": 0,
+        "mode": "qkv"
+      },
+      {
+        "mqkv_read": 0,
+        "attention_output": "shared",
+        "ffn_down_lora": 1,
+        "mode": "ffn_lora"
+      },
+      {
+        "mqkv_read": 1,
+        "attention_output": "shared",
+        "ffn_down_lora": 1,
+        "mode": "qkv_ffn_only_lora"
+      },
+      {
+        "mqkv_read": 0,
+        "attention_output": "lora",
+        "ffn_down_lora": 0,
+        "mode": "o_lora"
+      },
+      {
+        "mqkv_read": 1,
+        "attention_output": "lora",
+        "ffn_down_lora": 0,
+        "mode": "qkv_lora"
+      },
+      {
+        "mqkv_read": 0,
+        "attention_output": "lora",
+        "ffn_down_lora": 1,
+        "mode": "o_ffn_lora"
+      },
+      {
+        "mqkv_read": 1,
+        "attention_output": "lora",
+        "ffn_down_lora": 1,
+        "mode": "qkv_ffn_lora"
+      },
+      {
+        "mqkv_read": 0,
+        "attention_output": "full",
+        "ffn_down_lora": 0,
+        "mode": "o"
+      },
+      {
+        "mqkv_read": 1,
+        "attention_output": "full",
+        "ffn_down_lora": 0,
+        "mode": "qkv_o"
+      },
+      {
+        "mqkv_read": 0,
+        "attention_output": "full",
+        "ffn_down_lora": 1,
+        "mode": "o_full_ffn_lora"
+      },
+      {
+        "mqkv_read": 1,
+        "attention_output": "full",
+        "ffn_down_lora": 1,
+        "mode": "qkv_o_full_ffn_lora"
+      }
+    ],
+    "families": [
+      "HC",
+      "MHC",
+      "GR"
+    ],
+    "extra_control": "merged",
+    "new_modes": [
+      "o_full_ffn_lora",
+      "qkv_o_full_ffn_lora"
+    ],
+    "old_mode_meanings_unchanged": true,
+    "categorical_marginal_contrasts": {
+      "F": {
+        "base": -0.16666666666666666,
+        "qkv": -0.16666666666666666,
+        "ffn_lora": 0.16666666666666666,
+        "qkv_ffn_only_lora": 0.16666666666666666,
+        "o_lora": -0.16666666666666666,
+        "qkv_lora": -0.16666666666666666,
+        "o_ffn_lora": 0.16666666666666666,
+        "qkv_ffn_lora": 0.16666666666666666,
+        "o": -0.16666666666666666,
+        "qkv_o": -0.16666666666666666,
+        "o_full_ffn_lora": 0.16666666666666666,
+        "qkv_o_full_ffn_lora": 0.16666666666666666
+      },
+      "O_lora_shared": {
+        "base": -0.25,
+        "qkv": -0.25,
+        "ffn_lora": -0.25,
+        "qkv_ffn_only_lora": -0.25,
+        "o_lora": 0.25,
+        "qkv_lora": 0.25,
+        "o_ffn_lora": 0.25,
+        "qkv_ffn_lora": 0.25,
+        "o": 0.0,
+        "qkv_o": 0.0,
+        "o_full_ffn_lora": 0.0,
+        "qkv_o_full_ffn_lora": 0.0
+      },
+      "O_lora_shared*F": {
+        "base": 0.5,
+        "qkv": 0.5,
+        "ffn_lora": -0.5,
+        "qkv_ffn_only_lora": -0.5,
+        "o_lora": -0.5,
+        "qkv_lora": -0.5,
+        "o_ffn_lora": 0.5,
+        "qkv_ffn_lora": 0.5,
+        "o": -0.0,
+        "qkv_o": -0.0,
+        "o_full_ffn_lora": 0.0,
+        "qkv_o_full_ffn_lora": 0.0
+      },
+      "O_full_shared": {
+        "base": -0.25,
+        "qkv": -0.25,
+        "ffn_lora": -0.25,
+        "qkv_ffn_only_lora": -0.25,
+        "o_lora": 0.0,
+        "qkv_lora": 0.0,
+        "o_ffn_lora": 0.0,
+        "qkv_ffn_lora": 0.0,
+        "o": 0.25,
+        "qkv_o": 0.25,
+        "o_full_ffn_lora": 0.25,
+        "qkv_o_full_ffn_lora": 0.25
+      },
+      "O_full_shared*F": {
+        "base": 0.5,
+        "qkv": 0.5,
+        "ffn_lora": -0.5,
+        "qkv_ffn_only_lora": -0.5,
+        "o_lora": -0.0,
+        "qkv_lora": -0.0,
+        "o_ffn_lora": 0.0,
+        "qkv_ffn_lora": 0.0,
+        "o": -0.5,
+        "qkv_o": -0.5,
+        "o_full_ffn_lora": 0.5,
+        "qkv_o_full_ffn_lora": 0.5
+      },
+      "Q": {
+        "base": -0.16666666666666666,
+        "qkv": 0.16666666666666666,
+        "ffn_lora": -0.16666666666666666,
+        "qkv_ffn_only_lora": 0.16666666666666666,
+        "o_lora": -0.16666666666666666,
+        "qkv_lora": 0.16666666666666666,
+        "o_ffn_lora": -0.16666666666666666,
+        "qkv_ffn_lora": 0.16666666666666666,
+        "o": -0.16666666666666666,
+        "qkv_o": 0.16666666666666666,
+        "o_full_ffn_lora": -0.16666666666666666,
+        "qkv_o_full_ffn_lora": 0.16666666666666666
+      },
+      "Q*F": {
+        "base": 0.3333333333333333,
+        "qkv": -0.3333333333333333,
+        "ffn_lora": -0.3333333333333333,
+        "qkv_ffn_only_lora": 0.3333333333333333,
+        "o_lora": 0.3333333333333333,
+        "qkv_lora": -0.3333333333333333,
+        "o_ffn_lora": -0.3333333333333333,
+        "qkv_ffn_lora": 0.3333333333333333,
+        "o": 0.3333333333333333,
+        "qkv_o": -0.3333333333333333,
+        "o_full_ffn_lora": -0.3333333333333333,
+        "qkv_o_full_ffn_lora": 0.3333333333333333
+      },
+      "Q*O_lora_shared": {
+        "base": 0.5,
+        "qkv": -0.5,
+        "ffn_lora": 0.5,
+        "qkv_ffn_only_lora": -0.5,
+        "o_lora": -0.5,
+        "qkv_lora": 0.5,
+        "o_ffn_lora": -0.5,
+        "qkv_ffn_lora": 0.5,
+        "o": -0.0,
+        "qkv_o": 0.0,
+        "o_full_ffn_lora": -0.0,
+        "qkv_o_full_ffn_lora": 0.0
+      },
+      "Q*O_lora_shared*F": {
+        "base": -1.0,
+        "qkv": 1.0,
+        "ffn_lora": 1.0,
+        "qkv_ffn_only_lora": -1.0,
+        "o_lora": 1.0,
+        "qkv_lora": -1.0,
+        "o_ffn_lora": -1.0,
+        "qkv_ffn_lora": 1.0,
+        "o": 0.0,
+        "qkv_o": -0.0,
+        "o_full_ffn_lora": -0.0,
+        "qkv_o_full_ffn_lora": 0.0
+      },
+      "Q*O_full_shared": {
+        "base": 0.5,
+        "qkv": -0.5,
+        "ffn_lora": 0.5,
+        "qkv_ffn_only_lora": -0.5,
+        "o_lora": -0.0,
+        "qkv_lora": 0.0,
+        "o_ffn_lora": -0.0,
+        "qkv_ffn_lora": 0.0,
+        "o": -0.5,
+        "qkv_o": 0.5,
+        "o_full_ffn_lora": -0.5,
+        "qkv_o_full_ffn_lora": 0.5
+      },
+      "Q*O_full_shared*F": {
+        "base": -1.0,
+        "qkv": 1.0,
+        "ffn_lora": 1.0,
+        "qkv_ffn_only_lora": -1.0,
+        "o_lora": 0.0,
+        "qkv_lora": -0.0,
+        "o_ffn_lora": -0.0,
+        "qkv_ffn_lora": 0.0,
+        "o": 1.0,
+        "qkv_o": -1.0,
+        "o_full_ffn_lora": -1.0,
+        "qkv_o_full_ffn_lora": 1.0
+      }
+    },
+    "conditional_simple_contrasts": {
+      "Q|O=shared,F=0": {
+        "base": -1.0,
+        "qkv": 1.0
+      },
+      "Q|O=shared,F=1": {
+        "ffn_lora": -1.0,
+        "qkv_ffn_only_lora": 1.0
+      },
+      "Q|O=lora,F=0": {
+        "o_lora": -1.0,
+        "qkv_lora": 1.0
+      },
+      "Q|O=lora,F=1": {
+        "o_ffn_lora": -1.0,
+        "qkv_ffn_lora": 1.0
+      },
+      "Q|O=full,F=0": {
+        "o": -1.0,
+        "qkv_o": 1.0
+      },
+      "Q|O=full,F=1": {
+        "o_full_ffn_lora": -1.0,
+        "qkv_o_full_ffn_lora": 1.0
+      },
+      "F|Q=0,O=shared": {
+        "base": -1.0,
+        "ffn_lora": 1.0
+      },
+      "F|Q=0,O=lora": {
+        "o_lora": -1.0,
+        "o_ffn_lora": 1.0
+      },
+      "F|Q=0,O=full": {
+        "o": -1.0,
+        "o_full_ffn_lora": 1.0
+      },
+      "F|Q=1,O=shared": {
+        "qkv": -1.0,
+        "qkv_ffn_only_lora": 1.0
+      },
+      "F|Q=1,O=lora": {
+        "qkv_lora": -1.0,
+        "qkv_ffn_lora": 1.0
+      },
+      "F|Q=1,O=full": {
+        "qkv_o": -1.0,
+        "qkv_o_full_ffn_lora": 1.0
+      },
+      "O_lora_shared|Q=0,F=0": {
+        "base": -1.0,
+        "o_lora": 1.0
+      },
+      "O_full_shared|Q=0,F=0": {
+        "base": -1.0,
+        "o": 1.0
+      },
+      "O_full_lora|Q=0,F=0": {
+        "o_lora": -1.0,
+        "o": 1.0
+      },
+      "O_lora_shared|Q=0,F=1": {
+        "ffn_lora": -1.0,
+        "o_ffn_lora": 1.0
+      },
+      "O_full_shared|Q=0,F=1": {
+        "ffn_lora": -1.0,
+        "o_full_ffn_lora": 1.0
+      },
+      "O_full_lora|Q=0,F=1": {
+        "o_ffn_lora": -1.0,
+        "o_full_ffn_lora": 1.0
+      },
+      "O_lora_shared|Q=1,F=0": {
+        "qkv": -1.0,
+        "qkv_lora": 1.0
+      },
+      "O_full_shared|Q=1,F=0": {
+        "qkv": -1.0,
+        "qkv_o": 1.0
+      },
+      "O_full_lora|Q=1,F=0": {
+        "qkv_lora": -1.0,
+        "qkv_o": 1.0
+      },
+      "O_lora_shared|Q=1,F=1": {
+        "qkv_ffn_only_lora": -1.0,
+        "qkv_ffn_lora": 1.0
+      },
+      "O_full_shared|Q=1,F=1": {
+        "qkv_ffn_only_lora": -1.0,
+        "qkv_o_full_ffn_lora": 1.0
+      },
+      "O_full_lora|Q=1,F=1": {
+        "qkv_ffn_lora": -1.0,
+        "qkv_o_full_ffn_lora": 1.0
+      }
+    },
+    "legacy_8_cell_25_contrasts": "unchanged original r1 factorial.contrasts; separate analysis family"
+  },
+  "intervention": {
+    "new_modes": "existing o/qkv_o plus exactly the existing shared FFN down-only LoRA",
+    "attention_full": "4 independent D x D matrices, copied initial values, all layers including final",
+    "attention_lora_in_new_modes": false,
+    "ffn": "one host read and Norm; shared up/GELU/down once; main plus 3 down-only LoRA deltas",
+    "lora": {
+      "rank": 16,
+      "alpha": 16,
+      "A": "private FP32 uniform +/-1/sqrt(1024)",
+      "B": "zero",
+      "namespace": "same layers.i.ffn_lora.j.down.A as r1; no extra global RNG"
+    },
+    "controllers": "host C/post unchanged; qkv mode removes unused attention pre only",
+    "new_parameters_vs_base_or_qkv": 4128768
+  },
+  "standalone_methods": {
+    "MUDD": {
+      "variant": "existing PrePostDANorm deep-narrow mechanism at 16 layers",
+      "original_revision": "43400701dc77f9f666ea4223b7cfd3c64ad2f485",
+      "paper": "https://arxiv.org/html/2502.12170v2",
+      "ffn_width_reallocation": false,
+      "old_weights_or_results_reused": false
+    },
+    "ATTNRES_FULL": {
+      "variant": "Full AttnRes, 32 attention/FFN sublayers plus final read",
+      "paper": "https://arxiv.org/pdf/2603.15031v1",
+      "official_repo_revision": "85e22310fe5ee860b4a023de312d791de8a5a5e6",
+      "raw_sources": "embedding and all prior raw sublayer outputs",
+      "query_init": "zero",
+      "key_norm_gain_init": 1,
+      "score_scaling": 1,
+      "first_singleton_query_omitted": true,
+      "final_aggregation": true,
+      "extra_parameters": 16384,
+      "block_variant_or_recency_bias": false
+    },
+    "DEPTH_ATTN": {
+      "variant": "official code fixed anchors, stride = 8, recent_window = 0",
+      "paper": "https://arxiv.org/html/2606.05014v1",
+      "official_repo_revision": "9d7496963c780ab8c15cf03f7b8424d4d54bcca3",
+      "sources": "current layer plus completed prior zero-indexed j with j % 8 == 0; fixed anchors 0,8,...; same token and head",
+      "keys": "RoPE current/prior QK; no additional QK norm",
+      "score_scaling": "1/sqrt(head_width)",
+      "values": "current raw V and earlier already-mixed V",
+      "persistent_cache": "original K and mixed V at original dimensions",
+      "extra_parameters": 0,
+      "paper_code_discrepancy": "DC1 explicitly adopts pinned official code fixed anchors; paper-relative l-s/l-2s draft was CPU-only and is superseded, with all old evidence retained",
+      "source_rule": "prior_j_mod_stride_eq_zero",
+      "anchor_origin": 0,
+      "reference_code_lines": {
+        "list_selection": [
+          2387,
+          2399
+        ],
+        "incremental_anchor_update": [
+          2460,
+          2483
+        ]
+      },
+      "adaptation_boundary": "official source-index rule within the existing shared AT1 MHA/GELU/Norm/eager recipe; no new Qwen-specific architecture or extra QK norm"
+    }
+  },
+  "shared_recipe": {
+    "kind": "method adaptations to AT1, not reproduction of original large-model training",
+    "layers": 16,
+    "width": 256,
+    "heads": 4,
+    "head_width": 64,
+    "ffn": "shared 4D GELU(tanh)",
+    "context": 1024,
+    "vocab": 32000,
+    "tied_embedding": true,
+    "steps": 9155,
+    "targets": 299991040,
+    "warmup": 458,
+    "lr": 0.001,
+    "end_lr": 0.0001,
+    "adamw": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "matrix_weight_decay": 0.1,
+      "clip": 1
+    },
+    "effective_batch": 32,
+    "execution_candidate": "eager micro32, matching original99",
+    "precision": "BF16 trunk; FP32 parameters/residual/norm/controllers/gradients/head",
+    "output_chunk": 2048,
+    "checkpoint_head": true,
+    "prefetch": 0,
+    "data": "same verified train/dev identities and seed-paired prefix/order as r1; no holdout/test",
+    "checkpoints": "full model/AdamW/RNG/cursor/scheduler, last two rolling plus final",
+    "periodic_dev": {
+      "targets": 1048576,
+      "count": 11
+    },
+    "diagnostic_steps": [
+      0,
+      916,
+      4578,
+      9155
+    ],
+    "final_dev": {
+      "targets": 8388608,
+      "execution": "eager batch1"
+    }
+  },
+  "run_order": [
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 1001,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 1001,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    }
+  ],
+  "supplement_order": [
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 1001,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 1001,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    }
+  ],
+  "statistics": {
+    "endpoint": "final same 8M dev CE; negative on-minus-off is improvement",
+    "unit": "paired seed, separately for each host; three seeds, windows are not replicates",
+    "reports": "all seed values, mean/sample-SD, paired effects, uncertainty and numerical status",
+    "multiplicity": "if reporting p-values, Holm separately over 11 categorical marginals, 24 simple contrasts, and 9 planned baseline-vs-host-base comparisons; explicitly exploratory n=3",
+    "baseline_pairs": [
+      {
+        "method": "MUDD",
+        "reference": "HC_base"
+      },
+      {
+        "method": "MUDD",
+        "reference": "MHC_base"
+      },
+      {
+        "method": "MUDD",
+        "reference": "GR_base"
+      },
+      {
+        "method": "ATTNRES_FULL",
+        "reference": "HC_base"
+      },
+      {
+        "method": "ATTNRES_FULL",
+        "reference": "MHC_base"
+      },
+      {
+        "method": "ATTNRES_FULL",
+        "reference": "GR_base"
+      },
+      {
+        "method": "DEPTH_ATTN",
+        "reference": "HC_base"
+      },
+      {
+        "method": "DEPTH_ATTN",
+        "reference": "MHC_base"
+      },
+      {
+        "method": "DEPTH_ATTN",
+        "reference": "GR_base"
+      }
+    ],
+    "legacy": "preserve original99 report; append supplemental combined126 report only after completed audit/dev",
+    "limitations": [
+      "unequal parameter/cost footprint: no pure routing-isolated conclusion",
+      "no new vanilla single-stream group: cannot claim gains over matched vanilla",
+      "supplement runs later in time: retain time/hardware records and paired initialization/data",
+      "three seed results are exploratory; no universal or large-scale claim"
+    ]
+  },
+  "qualification_and_stops": {
+    "gpu_start_preconditions": [
+      "original99 delivered, queue exited, writer/transfer locks released, GPU idle",
+      "independent production/identity/recovery/diagnostic adapter CPU tests",
+      "bounded qualification resource cap recorded, same anchor counted without exclusions"
+    ],
+    "new_candidates": [
+      {
+        "family": "HC",
+        "mode": "o_full_ffn_lora"
+      },
+      {
+        "family": "HC",
+        "mode": "qkv_o_full_ffn_lora"
+      },
+      {
+        "family": "MHC",
+        "mode": "o_full_ffn_lora"
+      },
+      {
+        "family": "MHC",
+        "mode": "qkv_o_full_ffn_lora"
+      },
+      {
+        "family": "GR",
+        "mode": "o_full_ffn_lora"
+      },
+      {
+        "family": "GR",
+        "mode": "qkv_o_full_ffn_lora"
+      },
+      {
+        "family": "MUDD",
+        "mode": "baseline"
+      },
+      {
+        "family": "ATTNRES_FULL",
+        "mode": "baseline"
+      },
+      {
+        "family": "DEPTH_ATTN",
+        "mode": "baseline"
+      }
+    ],
+    "micro_batch": 32,
+    "allocated_gib": 28,
+    "reserved_gib": 30,
+    "candidate_watchdog_s": 600,
+    "full_dev_watchdog_s": 2400,
+    "scope": "new9 only; reuse original66 qualification and original99 identities by SHA",
+    "checks": [
+      "real forward/backward/cache backend",
+      "full next-update recovery",
+      "side-matrix/FFN LoRA and AttnRes query/norm opening",
+      "causality/repetition/cache-history",
+      "D6 gradient per tensor and whole network",
+      "FP32 reference CE/logits",
+      "prefix1M/full8M dev, saves, descriptions, audit, bytes, transfer cost"
+    ],
+    "numeric": {
+      "gradient_tensor_rtol": 0.12,
+      "gradient_tensor_atol_sqrt_n": 2e-06,
+      "gradient_global_relative_l2": 0.025,
+      "logits_relative_l2": 0.01,
+      "ce_abs_mean": 0.0005,
+      "ce_mean_abs": 0.0005,
+      "cache_windows": "full1024 and 8x128, both CE aggregates"
+    },
+    "no_inherited_F1_CE1_EA1": true,
+    "no_auto_fallback_retry_threshold_change_or_group_removal": true,
+    "failure_policy": "finite numerical failure retained and blocks scoring; hard identity/data/nonfinite/causal/cache/backend/budget errors stop and preserve"
+  },
+  "budget": {
+    "current_190h_unchanged": true,
+    "anchor": "2026-10-01T05:24:11.139456Z",
+    "new_quote": null,
+    "runtime_estimate_status": "new methods unmeasured, no complete estimate yet",
+    "quote_formula": "real used + 1.25 * all uncompleted measured work + explicit closing reserve",
+    "no_double_count_99": true,
+    "include": [
+      "qualification/waiting/IO",
+      "27 training runs",
+      "periodic dev/saves/diagnostics",
+      "27 final audits and complete dev",
+      "27 complete final backup and second SHA",
+      "combined report/statistics/visual verification/acceptance"
+    ],
+    "no_auto_budget_reset_or_exclusion": true
+  },
+  "delivery": "independent supplement freeze/unique27 queue; all audits before new dev; original99 results reused by identity; combined126 evidence and 27 unique finals plus second SHA",
+  "references_manifest_sha256": "536784a0d6576049585747a07d4c615b79f40ca54b470fabd11519175fa4389b"
+}

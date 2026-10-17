@@ -1,0 +1,1376 @@
+{
+  "version": "qstreams-attn-transfer-r6-standard-baseline-cpu-v1",
+  "status": "prospective_cpu_prototype_not_gpu_qualified",
+  "request_date": "2026-10-07",
+  "authorization": {
+    "user_reply": "\u884c\uff0c\u8865\u4e00\u4e0b",
+    "scope": "only fresh standard16x256 B x3 seeds, as recommended; no joint-FFN common-QKV-read group",
+    "new_numeric_gpu_cap_hours": null,
+    "existing_190h_anchor_or_cap_changed": false
+  },
+  "lineage": {
+    "previous_tc1_protocol_sha256": "a8b92ab7dfb5f86fc3b64f505b0ac8d40f23b4770c58e286fc82036dce908961",
+    "r1_protocol_sha256": "c1268749bd4b238e1e5893d59d984d996e148fb5d92edac59c38a87b812ab588",
+    "previous_pointer_snapshot": {
+      "path": "D:\\project\\codex\\i_love_encoder_artifacts\\qstreams-attn-transfer\\expansion-144-standard-baseline-20261007\\previous-141-pointer.json",
+      "sha256": "ca154a759321d27bd0955450334737f8bacc21be4c6cf69b96699b0be97ca974"
+    },
+    "all_previous_141_identities_and_order_unchanged": true,
+    "TC1_pruned_main_implementations_retained": true,
+    "r1_running_queue_mutation": false,
+    "claim_status": "exploratory addition after interim results; not retrospective preregistration"
+  },
+  "scope": {
+    "total_runs": 144,
+    "existing_running_runs": 99,
+    "previous_supplement_runs": 42,
+    "added_runs": 3,
+    "pending_supplement_runs": 45,
+    "total_conditions": 48,
+    "pending_conditions": 15,
+    "factorial_runs": 108,
+    "merged_control_runs": 9,
+    "standalone_method_runs": 27,
+    "total_targets": 43198709760,
+    "added_targets": 899973120,
+    "pending_targets": 13499596800
+  },
+  "seeds": [
+    1001,
+    2002,
+    3003
+  ],
+  "architectures": {
+    "SINGLE_STANDARD_ffn_4d": {
+      "version": "qstreams-attn-transfer-r6-standard-baseline-cpu-v1",
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "core_variant": "B",
+      "streams": 1,
+      "qkv_read": "same_normalized_single_stream",
+      "attention": "standard_multi_head_causal_rope",
+      "qk_norm": false,
+      "attention_output_projections": 1,
+      "controllers": [],
+      "lora": false,
+      "residual": "identity_plus_own_update",
+      "ffn": {
+        "input": 256,
+        "hidden": 1024,
+        "output": 256,
+        "all_layers_including_last": true,
+        "activation": "gelu_tanh",
+        "normalization": "single_stream_rms_D_gain",
+        "bias": false,
+        "read_init_std": 0.02,
+        "write_init_std": 0.0035355339059327372,
+        "initialization_namespace": "qstreams-v2.0/seed/layers.i.ffn.up_or_down",
+        "no_zero_padded_expansion": true
+      },
+      "final_read": "single_stream_then_final_norm",
+      "head": "tied_embedding",
+      "dropout": false,
+      "production_training_ready": false,
+      "gradient_contract": {
+        "expected_zero_task_gradient_slices": [],
+        "expected_zero_task_gradient_parameters": 0,
+        "all_parameter_blocks_require_task_gradient": true,
+        "per_layer_matrix_blocks": [
+          "q",
+          "k",
+          "v",
+          "o",
+          "ffn_up",
+          "ffn_down"
+        ],
+        "required_matrix_blocks": 96,
+        "include_last_layer_and_all_ffn_hidden_units": true,
+        "optimizer_decay_is_not_task_gradient_or_opening": true,
+        "stored_parameters": 20783360
+      }
+    }
+  },
+  "parameter_counts": {
+    "SINGLE_STANDARD_ffn_4d": 20783360,
+    "SINGLE_MATCHED_ffn_5p5d": 23929088,
+    "interpretation": "standard B anchors ordinary architecture; matched single anchors full/sum storage budget; TC1 main models have fewer parameters"
+  },
+  "initialization": {
+    "core_variant": "B",
+    "namespace": "qstreams-v2.0",
+    "shared_embedding_qkv_output_norm_and_same_shape_ffn": "seed-paired exactly with R1 hosts where present",
+    "global_CPU_rng": "preserved across construction",
+    "matched_single_ffn": "different width and existing private namespace; do not claim identical FFN initial function",
+    "no_old_weights_or_S7_checkpoints": true
+  },
+  "shared_recipe": {
+    "kind": "standard single-stream B reference",
+    "layers": 16,
+    "width": 256,
+    "heads": 4,
+    "head_width": 64,
+    "ffn": "all 16 layers D -> 4D -> D, including the final layer",
+    "context": 1024,
+    "vocab": 32000,
+    "tied_embedding": true,
+    "steps": 9155,
+    "targets": 299991040,
+    "warmup": 458,
+    "lr": 0.001,
+    "end_lr": 0.0001,
+    "adamw": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "matrix_weight_decay": 0.1,
+      "clip": 1
+    },
+    "effective_batch": 32,
+    "execution_candidate": "eager micro32, matching original99",
+    "precision": "BF16 trunk; FP32 parameters/residual/norm/gradients/head",
+    "output_chunk": 2048,
+    "checkpoint_head": true,
+    "prefetch": 0,
+    "data": "same verified train/dev identities and seed-paired prefix/order as r1; no holdout/test",
+    "checkpoints": "full model/AdamW/RNG/cursor/scheduler, last two rolling plus final",
+    "periodic_dev": {
+      "targets": 1048576,
+      "count": 11
+    },
+    "diagnostic_steps": [
+      0,
+      916,
+      4578,
+      9155
+    ],
+    "final_dev": {
+      "targets": 8388608,
+      "execution": "eager batch1"
+    }
+  },
+  "run_order": [
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 1001,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 1001,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck",
+      "condition": "JOINT_FFN_qkv_o_bottleneck"
+    },
+    {
+      "seed": 2002,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck",
+      "condition": "JOINT_FFN_qkv_o_bottleneck"
+    },
+    {
+      "seed": 3003,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck",
+      "condition": "JOINT_FFN_qkv_o_bottleneck"
+    },
+    {
+      "seed": 1001,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck_main",
+      "condition": "JOINT_FFN_qkv_o_bottleneck_main"
+    },
+    {
+      "seed": 2002,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck_main",
+      "condition": "JOINT_FFN_qkv_o_bottleneck_main"
+    },
+    {
+      "seed": 3003,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck_main",
+      "condition": "JOINT_FFN_qkv_o_bottleneck_main"
+    },
+    {
+      "seed": 1001,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent"
+    },
+    {
+      "seed": 1001,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent_main",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent_main"
+    },
+    {
+      "seed": 1001,
+      "family": "SINGLE_MATCHED",
+      "mode": "ffn_5p5d",
+      "condition": "SINGLE_MATCHED_ffn_5p5d"
+    },
+    {
+      "seed": 2002,
+      "family": "SINGLE_MATCHED",
+      "mode": "ffn_5p5d",
+      "condition": "SINGLE_MATCHED_ffn_5p5d"
+    },
+    {
+      "seed": 2002,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent_main",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent_main"
+    },
+    {
+      "seed": 2002,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent"
+    },
+    {
+      "seed": 3003,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent_main",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent_main"
+    },
+    {
+      "seed": 3003,
+      "family": "SINGLE_MATCHED",
+      "mode": "ffn_5p5d",
+      "condition": "SINGLE_MATCHED_ffn_5p5d"
+    },
+    {
+      "seed": 3003,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent"
+    },
+    {
+      "seed": 1001,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "condition": "SINGLE_STANDARD_ffn_4d"
+    },
+    {
+      "seed": 2002,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "condition": "SINGLE_STANDARD_ffn_4d"
+    },
+    {
+      "seed": 3003,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "condition": "SINGLE_STANDARD_ffn_4d"
+    }
+  ],
+  "additional_order": [
+    {
+      "seed": 1001,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "condition": "SINGLE_STANDARD_ffn_4d"
+    },
+    {
+      "seed": 2002,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "condition": "SINGLE_STANDARD_ffn_4d"
+    },
+    {
+      "seed": 3003,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "condition": "SINGLE_STANDARD_ffn_4d"
+    }
+  ],
+  "execution_order": {
+    "original141_exact_prefix": true,
+    "append_seeds": [
+      1001,
+      2002,
+      3003
+    ],
+    "no_result_dependent_group_selection": true,
+    "only_after_original99_complete_delivery": true
+  },
+  "statistics": {
+    "endpoint": "same final8M dev CE",
+    "unit": "paired seed; n=3",
+    "new_reference_contrasts": {
+      "HC_base_minus_standard_B": {
+        "HC_base": 1.0,
+        "SINGLE_STANDARD_ffn_4d": -1.0
+      },
+      "MHC_base_minus_standard_B": {
+        "MHC_base": 1.0,
+        "SINGLE_STANDARD_ffn_4d": -1.0
+      },
+      "GR_base_minus_standard_B": {
+        "GR_base": 1.0,
+        "SINGLE_STANDARD_ffn_4d": -1.0
+      },
+      "MUDD_baseline_minus_standard_B": {
+        "MUDD_baseline": 1.0,
+        "SINGLE_STANDARD_ffn_4d": -1.0
+      },
+      "ATTNRES_FULL_baseline_minus_standard_B": {
+        "ATTNRES_FULL_baseline": 1.0,
+        "SINGLE_STANDARD_ffn_4d": -1.0
+      },
+      "DEPTH_ATTN_baseline_minus_standard_B": {
+        "DEPTH_ATTN_baseline": 1.0,
+        "SINGLE_STANDARD_ffn_4d": -1.0
+      },
+      "SINGLE_MATCHED_ffn_5p5d_minus_standard_B": {
+        "SINGLE_MATCHED_ffn_5p5d": 1.0,
+        "SINGLE_STANDARD_ffn_4d": -1.0
+      },
+      "JOINT_FFN_qkv_o_bottleneck_minus_standard_B": {
+        "JOINT_FFN_qkv_o_bottleneck": 1.0,
+        "SINGLE_STANDARD_ffn_4d": -1.0
+      },
+      "JOINT_FFN_qkv_o_bottleneck_main_minus_standard_B": {
+        "JOINT_FFN_qkv_o_bottleneck_main": 1.0,
+        "SINGLE_STANDARD_ffn_4d": -1.0
+      },
+      "INDEPENDENT_FFN_qkv_o_independent_minus_standard_B": {
+        "INDEPENDENT_FFN_qkv_o_independent": 1.0,
+        "SINGLE_STANDARD_ffn_4d": -1.0
+      },
+      "INDEPENDENT_FFN_qkv_o_independent_main_minus_standard_B": {
+        "INDEPENDENT_FFN_qkv_o_independent_main": 1.0,
+        "SINGLE_STANDARD_ffn_4d": -1.0
+      }
+    },
+    "sign": "treatment minus standard B; lower CE is better",
+    "analysis": "report all three paired effects, mean and sample SD; exploratory reference comparisons",
+    "multiplicity": "Holm within these 11 new reference contrasts if p-values are reported; do not redefine older families",
+    "previous_statistics_preserved": {
+      "endpoint": "final same8M dev CE",
+      "unit": "paired seed; n=3",
+      "new_contrasts": {
+        "joint_minus_independent_sum": {
+          "JOINT_FFN_qkv_o_bottleneck": 1.0,
+          "INDEPENDENT_FFN_qkv_o_independent": -1.0
+        },
+        "joint_minus_independent_main": {
+          "JOINT_FFN_qkv_o_bottleneck_main": 1.0,
+          "INDEPENDENT_FFN_qkv_o_independent_main": -1.0
+        },
+        "joint_sum_minus_single": {
+          "JOINT_FFN_qkv_o_bottleneck": 1.0,
+          "SINGLE_MATCHED_ffn_5p5d": -1.0
+        },
+        "joint_main_minus_single": {
+          "JOINT_FFN_qkv_o_bottleneck_main": 1.0,
+          "SINGLE_MATCHED_ffn_5p5d": -1.0
+        },
+        "independent_main_minus_sum": {
+          "INDEPENDENT_FFN_qkv_o_independent_main": 1.0,
+          "INDEPENDENT_FFN_qkv_o_independent": -1.0
+        },
+        "ffn_by_readout_interaction": {
+          "JOINT_FFN_qkv_o_bottleneck_main": 1.0,
+          "JOINT_FFN_qkv_o_bottleneck": -1.0,
+          "INDEPENDENT_FFN_qkv_o_independent_main": -1.0,
+          "INDEPENDENT_FFN_qkv_o_independent": 1.0
+        }
+      },
+      "multiplicity": "Holm within six new contrasts if p-values reported",
+      "previous_statistics_preserved": {
+        "endpoint": "final same 8M dev CE",
+        "unit": "paired seed; n=3",
+        "new_comparisons": [
+          {
+            "treatment": "JOINT_FFN_qkv_o_bottleneck_main",
+            "reference": "JOINT_FFN_qkv_o_bottleneck"
+          }
+        ],
+        "sign": "main_readout minus sum_readout; lower CE is better",
+        "multiplicity": "one newly planned exploratory contrast; preserve all earlier comparison families",
+        "preserve_previous_factorial_and_baseline_contrasts": true,
+        "preserve_r3_six_comparisons": [
+          {
+            "treatment": "JOINT_FFN_qkv_o_bottleneck",
+            "reference": "HC_qkv_o"
+          },
+          {
+            "treatment": "JOINT_FFN_qkv_o_bottleneck",
+            "reference": "MHC_qkv_o"
+          },
+          {
+            "treatment": "JOINT_FFN_qkv_o_bottleneck",
+            "reference": "GR_qkv_o"
+          },
+          {
+            "treatment": "JOINT_FFN_qkv_o_bottleneck",
+            "reference": "HC_qkv_o_full_ffn_lora"
+          },
+          {
+            "treatment": "JOINT_FFN_qkv_o_bottleneck",
+            "reference": "MHC_qkv_o_full_ffn_lora"
+          },
+          {
+            "treatment": "JOINT_FFN_qkv_o_bottleneck",
+            "reference": "GR_qkv_o_full_ffn_lora"
+          }
+        ],
+        "required": [
+          "all seed values",
+          "mean and sample SD",
+          "paired effects and uncertainty",
+          "parameter_count",
+          "throughput",
+          "peak_memory",
+          "numerical_status",
+          "structurally zero task-gradient parameter count"
+        ],
+        "limitations": [
+          "only the final readout is changed; joint-FFN internal four-stream exchange remains",
+          "final side FFN outputs lose task-gradient paths; retain parameters and disclose this consequence",
+          "no proof of fixed stream semantics or equivalence from a small observed difference",
+          "outside the original 12-cell factorial; no new HC/MHC/GR readout groups",
+          "later execution, exploratory three paired seeds; from-scratch training, not inference-only substitution"
+        ]
+      },
+      "required": [
+        "all three seed values",
+        "paired differences and uncertainty",
+        "mean/sample SD",
+        "stored and structural-zero-task-gradient parameters",
+        "throughput/peak_memory/numerical_status"
+      ],
+      "limitations": [
+        "FFN organization also changes total hidden units and fixed fan-in initialization",
+        "readout changes structural task-gradient paths; retain and disclose inactive parameters",
+        "single comparison changes whole architecture, not one isolated mechanism",
+        "no pooled windows as seeds, no universal benefit/equivalence claim",
+        "later supplemental execution;141 not retrospectively preregistered",
+        "TC1 main versions have fewer stored parameters; single reference remains matched to full/sum storage budget",
+        "mathematical pruning equivalence is not a claim of bitwise GPU kernels or identical long-run trajectories"
+      ]
+    },
+    "required": [
+      "all three seed values",
+      "paired differences and uncertainty",
+      "parameter counts",
+      "throughput and peak memory",
+      "numerical qualification status"
+    ],
+    "limitations": [
+      "later supplemental execution can differ in calendar time and hardware state",
+      "not a single-factor causal isolation for whole-architecture comparisons",
+      "windows are not independent seeds; no equivalence or universal-benefit claim",
+      "standard B differs in parameter count from matched single and expanded models"
+    ]
+  },
+  "qualification_and_stops": {
+    "gpu_start_preconditions": [
+      "original99 delivered, queue exited, writer/transfer locks released, GPU idle",
+      "independent production/identity/recovery/diagnostic adapter CPU tests",
+      "bounded qualification resource cap recorded, same anchor counted without exclusions"
+    ],
+    "new_candidates": [
+      {
+        "family": "HC",
+        "mode": "o_full_ffn_lora"
+      },
+      {
+        "family": "HC",
+        "mode": "qkv_o_full_ffn_lora"
+      },
+      {
+        "family": "MHC",
+        "mode": "o_full_ffn_lora"
+      },
+      {
+        "family": "MHC",
+        "mode": "qkv_o_full_ffn_lora"
+      },
+      {
+        "family": "GR",
+        "mode": "o_full_ffn_lora"
+      },
+      {
+        "family": "GR",
+        "mode": "qkv_o_full_ffn_lora"
+      },
+      {
+        "family": "MUDD",
+        "mode": "baseline"
+      },
+      {
+        "family": "ATTNRES_FULL",
+        "mode": "baseline"
+      },
+      {
+        "family": "DEPTH_ATTN",
+        "mode": "baseline"
+      },
+      {
+        "family": "JOINT_FFN",
+        "mode": "qkv_o_bottleneck"
+      },
+      {
+        "family": "JOINT_FFN",
+        "mode": "qkv_o_bottleneck_main"
+      },
+      {
+        "family": "INDEPENDENT_FFN",
+        "mode": "qkv_o_independent"
+      },
+      {
+        "family": "INDEPENDENT_FFN",
+        "mode": "qkv_o_independent_main"
+      },
+      {
+        "family": "SINGLE_MATCHED",
+        "mode": "ffn_5p5d"
+      },
+      {
+        "family": "SINGLE_STANDARD",
+        "mode": "ffn_4d"
+      }
+    ],
+    "micro_batch": 32,
+    "allocated_gib": 28,
+    "reserved_gib": 30,
+    "candidate_watchdog_s": 600,
+    "full_dev_watchdog_s": 2400,
+    "scope": "pending15 conditions; original99 immutable; R6 adds only standard B",
+    "checks": [
+      "real forward/backward/cache backend",
+      "full next-update recovery",
+      "side-matrix/FFN LoRA and AttnRes query/norm opening",
+      "causality/repetition/cache-history",
+      "D6 gradient per tensor and whole network",
+      "FP32 reference CE/logits",
+      "prefix1M/full8M dev, saves, descriptions, audit, bytes, transfer cost",
+      "all16 single-stream FFNs hidden1408 including final; all units open, no zero-padded down expansion",
+      "readout/family identity, decay versus task-gradient, exact source and complete production restore binding",
+      "TC1 physical final shapes and exact retained initialization; no dummy parameters",
+      "TC1 final trace slot masks: joint attention4/FFN1; independent attention1/FFN1; preceding streams4",
+      "TC1 all retained blocks live; old zero-gradient exemptions apply only to retained historical references",
+      "TC1 exact-identity recovery rejects old unpruned checkpoints; real GPU cost/numerics must use pruned models",
+      "joint-sum192 unchanged; TC1 joint-main189 live attention/FFN blocks and48 QKV, removed3 absent",
+      "independent-sum192 unchanged; TC1 independent-main183 live attention/FFN blocks and48 QKV, removed9 absent",
+      "readout identity and physically removed slices; every retained block needs task gradient; decay is not opening",
+      "R6 standard B single stream, one output matrix, no host controllers or LoRA",
+      "R6 all16 FFNs hidden1024 including final; 96 matrix blocks and every hidden unit require task gradient",
+      "R6 explicit architecture/version, all optimizer/RNG/cursor/scheduler/source/data/runtime bindings"
+    ],
+    "numeric": {
+      "gradient_tensor_rtol": 0.12,
+      "gradient_tensor_atol_sqrt_n": 2e-06,
+      "gradient_global_relative_l2": 0.025,
+      "logits_relative_l2": 0.01,
+      "ce_abs_mean": 0.0005,
+      "ce_mean_abs": 0.0005,
+      "cache_windows": "full1024 and 8x128, both CE aggregates"
+    },
+    "no_inherited_F1_CE1_EA1": true,
+    "no_auto_fallback_retry_threshold_change_or_group_removal": true,
+    "failure_policy": "finite numerical failure retained and blocks scoring; hard identity/data/nonfinite/causal/cache/backend/budget errors stop and preserve",
+    "terminal_pruning_override": {
+      "supersedes_legacy_main_zero_task_gradient_checks_for_effective_TC1_models": true,
+      "GPU_requalification_required": true,
+      "numerical_limits_unchanged": true
+    },
+    "historical_unpruned_checks": [
+      "joint-sum: all192 blocks open; joint-main: all189 live blocks open and last3 FFN write blocks zero task-gradient",
+      "readout identity and exact inactive slices; AdamW decay must not count as task-gradient opening",
+      "independent FFN sum192 live blocks; main183 live/9 exact zero-task-gradient blocks; lastQKV live"
+    ]
+  },
+  "budget": {
+    "current_190h_unchanged": true,
+    "anchor": "2026-10-01T05:24:11.139456Z",
+    "new_quote": null,
+    "quote_formula": "real used + 1.25 * all uncompleted measured work + explicit closing reserve",
+    "no_double_count_original99": true,
+    "pending_supplement_runs": 45,
+    "new_numeric_gpu_cap_hours": null,
+    "include": [
+      "bounded qualification",
+      "all waiting/IO",
+      "45 training and periodic dev/checkpoints/diagnostics",
+      "45 final audits and unified8Mdev",
+      "45 unique full-final backups and second SHA",
+      "combined144 report, independent CPU, visuals and acceptance"
+    ],
+    "no_auto_budget_reset_exclusion_fallback_or_retries": true
+  },
+  "implementation_overrides": {
+    "JOINT_FFN_qkv_o_bottleneck_main": {
+      "module": "qstreams_attn_transfer_tc1.model",
+      "factory": "build_model",
+      "version": "qstreams-attn-transfer-tc1-terminal-pruning-cpu-v1",
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck_main",
+      "historical_reference_module": "qstreams_attn_transfer_r4.model"
+    },
+    "INDEPENDENT_FFN_qkv_o_independent_main": {
+      "module": "qstreams_attn_transfer_tc1.model",
+      "factory": "build_model",
+      "version": "qstreams-attn-transfer-tc1-terminal-pruning-cpu-v1",
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent_main",
+      "historical_reference_module": "qstreams_attn_transfer_r5.model"
+    }
+  },
+  "delivery": "after original99 full delivery: independent qualified source/freeze/unique45 queue; all final audits before new dev; combined144 report,45 complete unique final backups with second SHA and final acceptance",
+  "preparation_boundary": "CPU implementation only. Fifteen-condition production identity/restore/slot diagnostics, bounded GPU qualification and complete measured quote pending. No new numeric cap."
+}

@@ -1,0 +1,35 @@
+\section{Introduction: history, roles, and working states}
+A Transformer layer receives a representation of the computation that came before it. The residual path determines how that information survives, while the next attention and feed-forward sublayers determine how it is used. A single residual vector makes these decisions easy to conflate: the same evolving state supplies the query, key, and value projections and receives every new update. Once information can travel through several paths, its organization becomes an architectural choice in its own right.
+
+Qstreams explores one such organization. It maintains four residual streams through depth and assigns three of them explicit attention-reading duties: one supplies queries, one keys, and one values. The streams are repeatedly updated, and the surrounding residual mechanism can mix their contents. The role assignment is therefore an inductive bias in access to state. It gives later computation a stable interface while allowing the representations behind that interface to evolve. We study this interface together with the writes that maintain it and the readout that converts it into a prediction.
+
+Three complementary questions help locate this design among related approaches. \emph{What past information remains accessible?} \emph{Which computational roles read it?} \emph{How is the state carried forward?} Table~\ref{tab:lineage} organizes prior methods along these axes. It makes room for both selective access to a small historical source set and persistent maintenance of several working states, without requiring either to subsume the other.
+
+Historical access can be selective in both source and role. SATFormer gates the first layer's value representation into later value computation \citep{sat}. Depth Attention uses current queries to score historical keys and mix historical values at the same token position \citep{depth}. MUDDFormer is a direct conceptual antecedent for role-specific information access: it constructs Q/K/V/R inputs from layer history \citep{mudd}. Attention Residuals instead learns depth mixtures for sublayer inputs \citep{attnres}. These methods give later layers access to earlier views of the computation, with different choices about which views to retain and where to introduce them.
+
+Recent work further separates the source of information from the roles of the retrieved vectors. RD-AttnRes assigns one depth route to Q/K and another to V over the same Block AttnRes sources \citep{rdattnres}. MSAR retrieves multiple context-dependent views of single-stream history and combines them into the next layer input \citep{msar}. Their role-separated or multiple retrieved views are useful neighbors to our design. Qstreams focuses on a different information carrier: several states that remain present and are rewritten as computation advances.
+
+Hyper-Connections (HC), manifold-constrained Hyper-Connections (mHC), and Gated Residual (GR) supply the multi-stream state-maintenance mechanisms in our host experiments \citep{hc,mhc,gr}. We install explicit Q/K/V reading connections within each host and vary the output projections independently. This permits a controlled question: does role-specific access help when the underlying residual organization is held fixed? A matched control merges the same normalized source slots before the three projections, preserving parameter count. Further comparisons vary stream-specific output capacity, FFN organization, and sum versus main-stream prediction.
+
+Our evidence has three layers. Architectural training comparisons test whether a design learns a better model under a common recipe. Independent text evaluation assesses all frozen models after the exploratory suite is complete. Frozen-model interventions then measure how a trained solution uses its reads and writes. A signed FFN analysis adds a local view of the destinations and directions through which an update affects subsequent loss. Together these measurements connect a design choice, its generalization to new text, and its functional use by the learned computation.
+
+The main findings are consistent but structurally conditional. Separate reads outperform matched merged reads across all three hosts on the independent test. Full output projections add further gains. Removing learned read or output distinctions damages trained models, including after local amplitude matching. Yet main-only prediction has opposite effects for joint and independent FFNs, and signed FFN responses vary with layer and destination. These counterexamples make the organization of the entire read--transform--write cycle central to the account.
+
+The contribution is a role-biased persistent-stream design and its controlled decomposition across residual hosts, supported by complete paired results and trained-model dependency measurements. AT1 contains 54 conditions with three training seeds each; its architecture extensions were exploratory. F1 contributes separate prescribed comparisons at a larger token budget. We use all seed outcomes and explicit measurement scopes to distinguish what the design achieves in this setting from the broader questions it opens about state organization and scale.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.70cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule Method & Accessible information & Reading roles / location & State carried forward\\\midrule
+SATFormer & First-layer $V$ and current representation & Gated early-value reuse & Residual state and retained $V_1$\\
+Depth Attention & Current and fixed historical K/V anchors & Current Q scores historical K; mixes V & Residual plus historical K/V\\
+MUDD & Layer-output history & Separate Q/K/V/R inputs & Output appended to history\\
+AttnRes & Sublayer or block outputs & Depth-weighted sublayer input & History/block sources\\
+RD-AttnRes & Block AttnRes sources & Separate QK and V routes & Parent history organization\\
+MSAR & Single-stream history & Multiple retrieved views; adaptive combination & Single-stream history; views on demand\\
+HC/mHC/GR & Current expanded residual state & Host-controlled sublayer read & Evolving residual streams\\
+Qstreams & Current expanded residual state & Explicit Q/K/V slots; varied writes & Role-biased streams; host mixing or specified FFNs\\\bottomrule
+\end{tabular}
+\caption{Three design axes: retained information, access roles, and state maintenance. The Depth Attention row describes the fixed-anchor implementation used here. SATFormer, RD-AttnRes, and MSAR supply conceptual comparisons only; they are not additional experimental conditions.}
+\label{tab:lineage}
+\end{table}

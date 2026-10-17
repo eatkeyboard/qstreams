@@ -1,0 +1,57 @@
+\section{Architectural comparisons on independent test text}
+\label{sec:training}
+\subsection{Explicit roles help relative to matched merged reading}
+The matched comparison asks whether attention benefits from receiving the three normalized source slots separately. On T1, split-minus-merged CE is negative in all three seeds of every host. Mean paired effects are $-0.012873$ for HC, $-0.014889$ for mHC, and $-0.014178$ for GR. Figure~\ref{fig:paired} shows the individual seeds and sample SDs, with development effects alongside. The similar mean improvement across hosts indicates that distinct reads remain useful under different state-update mechanisms.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{generated/paired_effects.pdf}
+\caption{Architectural effects on independent test text (colored circles) and development data (gray crosses). Each point is a paired training seed; bars give the mean and sample SD of the three differences. Negative values favor the first configuration. Split versus merged uses the same slots, normalization, projection matrices, and parameter count. The output comparisons change capacity as indicated.}
+\label{fig:paired}
+\end{figure}
+
+The native-host comparison answers a related but broader question. Split reading changes mean test CE relative to \texttt{base} by $-0.014673$, $-0.005153$, and $-0.020947$ for HC, mHC, and GR. One mHC seed becomes worse. Native-to-fixed reading also removes the original attention pre-read parameters, whereas split versus merged holds the fixed interface and parameter count matched. The latter is the cleaner evidence for retaining distinctions among the three attention inputs.
+
+The role assignment operates through access, not through a requirement that the streams remain numerically far apart. Their contents may share large components and still supply useful differences to learned projections. Conversely, averaging normalized slots changes both their directions and their magnitudes. The training comparison leaves these mechanisms intertwined, which motivates the frozen-model substitutions and local RMS controls in Section~\ref{sec:interventions}.
+
+\subsection{Differentiated output projections add a second benefit}
+Full output projections improve over a shared output in all nine split-read host--seed pairs. The mean test differences are $-0.025941$ for HC, $-0.017668$ for mHC, and $-0.011896$ for GR. This treatment adds 3,145,728 parameters: each destination can receive its own linear transformation of the attention result. A post coefficient controls how much of an update reaches a destination, while a distinct matrix also changes the vector being written. The observed benefit belongs to that expanded output family, including its capacity increase.
+
+Low-rank branches offer a smaller increment of 393,216 parameters. Relative to shared output, their mean test effects are $-0.006590$, $-0.003503$, and $-0.002504$ for HC, mHC, and GR. The first two hosts improve in all seeds; GR includes a reversal. Compared directly with full outputs, the low-rank versions have higher mean CE by $0.019351$, $0.014165$, and $0.009392$. The data therefore distinguish the benefit of adding a small family of output differences from that of allowing independent full matrices.
+
+Quality and storage point to different choices in this comparison. Full outputs obtain the larger quality improvement here, while low-rank outputs retain fewer parameters. Their measured runtime relationship is also informative: the small-factor implementation is not automatically faster than full projections (Section~\ref{sec:cost}). We retain all three forms so that the architectural conclusion does not collapse capacity, factorization, and execution cost into a single notion of efficiency.
+
+\subsection{FFN organization changes the preferred prediction interface}
+Adding FFN down LoRA to split reads and full attention outputs changes mean test CE by $-0.007721$, $-0.003022$, and $-0.011265$ for HC, mHC, and GR. HC and GR improve in every seed; mHC includes one reversal. The added 983,040 parameters are shared-input, destination-specific down-projection increments. Thus even within the same read/write interface, the value of further differentiation depends on the host and existing computation.
+
+The joint and independent FFNs provide a more pronounced interaction. With a joint $4d\to d\to4d$ FFN, main-only prediction improves test CE by $0.020358$ on average (sample SD $0.007886$). With four independent FFNs at the matched dominant matrix budget, it worsens CE by $0.015330$ (SD $0.002957$). All seeds agree with the respective effect direction. These two settings use the same Q/K/V connections and full attention outputs, but collect information differently before prediction.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{generated/readout_interaction.pdf}
+\caption{Main-stream minus sum readout on test (blue) and development (gray), with all paired seed differences and sample SDs. Each readout includes its specified live terminal parameter inventory. Joint and independent FFNs exhibit opposite directions. The three host backgrounds show how strongly the choice depends on the rest of the computation.}
+\label{fig:readout}
+\end{figure}
+
+Main readout is less consistent in the host models. For HC/mHC/GR base, mean test differences are $+0.000364$, $+0.000610$, and $-0.002297$, with mixed seed directions. Their full variants yield $+0.007857$, $+0.000885$, and $-0.000164$. HC full worsens in all seeds; mHC and GR remain mixed. The explicitly assigned attention roles therefore do not by themselves determine the best prediction readout. The main destination acquires its predictive role through the transformations that collect information into it and the task gradient that reaches those transformations.
+
+This result also motivates SD1. Comparing final scores establishes that FFN/readout backgrounds matter, but leaves open where their writes affect prediction. The signed-write study follows the actual destination slots through depth, including the terminal pruning of main-read architectures. It asks how a trained model uses those writes, complementing the architecture comparison's assessment of which configuration learns a better solution.
+
+\subsection{Consistency with development and the full reference set}
+Independent test evaluation closely preserves the broad development pattern. The Spearman correlation of the 54 condition means is $0.999771$, and 277 of the 279 named contrast means keep their signs (Table~\ref{tab:consistency}). The two changed names represent the same near-zero mHC interaction: the read-by-FFN effect conditional on attention LoRA. Its mean moves from $-0.0000210$ on development to $+0.0000310$ on test. Preserving both names maintains the original comparison inventory; they are one algebraic change rather than two independent reversals.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule Check across all frozen architectures & Result\\\midrule
+Condition-mean rank correlation, dev versus test & $0.999771$\\
+Named comparison means with the same sign & $277/279$\\
+Distinct flipped interaction represented by two names & $1$\\
+Split versus matched merged: test improvements & $9/9$ seed pairs\\
+Full versus shared output with split reads: test improvements & $9/9$ seed pairs\\\bottomrule
+\end{tabular}
+\caption{Development/test consistency for the fixed analysis inventory. The unit for architectural effects remains the training seed. The inventory includes repeated algebraic contrasts, so 279 is a count of preserved names.}
+\label{tab:consistency}
+\end{table}
+
+The lowest descriptive test mean is HC with split reads, full attention outputs, and FFN down LoRA: $3.449249$ (SD $0.014746$). MUDD has $3.455224$ (SD $0.006967$). The same full configuration in mHC and GR has means $3.476716$ and $3.507563$. The host remains consequential after installing the same components. These estimates provide useful reference points while retaining their three-seed variation; the paper's central architectural evidence comes from the matched comparisons rather than a selected winner.
+
+Reference allocations help ground those comparisons. The single-stream $4d$ FFN baseline has mean test CE $3.561325$; widening its FFN to $5.5d$ gives $3.534886$. Full AttnRes and the fixed-anchor Depth Attention adaptation yield $3.504980$ and $3.489686$. All use the common recipe and budget, with their adaptations recorded in Appendix~\ref{app:implementation}. The complete table and all 279 weighted comparisons preserve outcomes across the entire matrix, including small changes, reversals, and numerical labels.

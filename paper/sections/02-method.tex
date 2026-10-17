@@ -1,0 +1,62 @@
+\section{Role-biased residual streams}
+\label{sec:method}
+\subsection{A persistent state with role-specific access}
+Qstreams assigns attention roles to continuously maintained state slots. Each layer revises the same four destinations, so the next layer can read representations that reflect the intervening computation. MUDD's role-specific historical access motivates the interface; here we examine the interface on recurrently updated streams and vary its writes independently. Figure~\ref{fig:architecture} separates these choices.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{generated/architecture.pdf}
+\caption{Historical access and persistent state maintenance provide different carriers for role-sensitive computation. Top: source sets and role-specific retrieval differ among historical-access methods. Bottom: Qstreams reads Q/K/V from explicit slots in an evolving four-stream state; host residual mixing and post coefficients act alongside the attention path. The FFN then reads and updates the resulting state. Sum versus main prediction is a separate variable.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{A shared description of the residual hosts}
+At one token position, let $H=[h_0,h_1,h_2,h_3]^\top\in\mathbb{R}^{4\times d}$. Suppressing the layer and token indices, an attention sublayer is described by
+\begin{align}
+ (x_Q,x_K,x_V) &= \mathcal R_A(H), \\
+ a &= \attn(W_Qx_Q,W_Kx_K,W_Vx_V), \\
+ U &= [u_0,u_1,u_2,u_3]^\top,\qquad u_i=\mathcal O_i(a), \\
+ H^A &= C_A(H)H+p_A(H)\odot U. \label{eq:write}
+\end{align}
+Here $C_A$ denotes the implemented bypass operation on the stream axis; $p_A$ is broadcast over features where the host uses a scalar coefficient. The attention expression includes the usual head reshaping, rotary position embeddings, and causal masking. A second host controller reads $H^A$ for the FFN and supplies its own bypass and post coefficients. Both controllers derive their coefficients from the state entering their respective sublayer.
+
+This notation exposes common intervention locations while preserving the hosts' different operations. HC uses dynamic read, residual, and write coefficients, with LayerNorm inside its controller. mHC uses normalized residual mixing with 20 column-then-row Sinkhorn iterations in log space. The GR adaptation has an identity bypass, branch RMS normalization, and elementwise read gates. Normalization remains at the implemented host boundary throughout the comparisons; fixed reading replaces the attention read operation rather than silently moving these transforms.
+
+The four slots are indexed consistently throughout the network. We use ``main'' for slot 0 and assign slots 1, 2, and 3 to the fixed Q, K, and V reads. These names specify connectivity. Sum readout treats the four final destinations symmetrically, while main readout gives slot 0 a direct prediction role. The native and merged controls retain their common reads; the explicit role assignment applies to the split-read variants. The content of a slot continues to evolve under attention, FFN updates, and the host's residual operations, allowing the network to coordinate representations across the four states.
+
+\subsection{Native, separate, and matched merged reads}
+The native condition, \texttt{base}, uses the host's common attention input. For the separate-read condition, \texttt{qkv}, let $n_j=N_A(h_j)$ denote the relevant normalized slot at the attention boundary. We set
+\begin{equation}
+ x_Q=n_1,\qquad x_K=n_2,\qquad x_V=n_3. \label{eq:split}
+\end{equation}
+The matched condition, \texttt{merged}, instead uses
+\begin{equation}
+ \bar n=\frac{n_1+n_2+n_3}{3},\qquad x_Q=x_K=x_V=\bar n. \label{eq:merged}
+\end{equation}
+The mean is taken after the same per-slot normalization, with no second normalization or additional scale. Thus these two conditions have the same source slots, projection matrices, and parameter count. Their input directions and amplitudes can differ, motivating the RMS-controlled interventions in Section~\ref{sec:interventions}.
+
+Both fixed-read conditions remove the unused attention pre-read parameters while retaining the bypass and post operations. Relative to the native condition, this removes 4,160 parameters in HC, 65,616 in mHC, and 1,048,576 in GR. We report native-to-fixed comparisons alongside the equal-parameter comparison so that the effect of changing the host read can be distinguished from the comparison between split and merged vectors.
+
+\subsection{Shared, low-rank, and full attention outputs}
+The shared-output condition writes one projected vector to the four destinations, modulated by the original post coefficients. Two alternatives introduce stream-specific output differences:
+\begin{align}
+ \text{shared:}\quad &u_i=W_Oa,\qquad i=0,1,2,3, \\
+ \text{low-rank:}\quad &u_0=W_Oa,\quad u_i=W_Oa+B_iA_i a,\quad i=1,2,3,\label{eq:lora}\\
+ \text{full:}\quad &u_i=W_{O,i}a,\qquad i=0,1,2,3.
+\end{align}
+In the low-rank form, the trainable shared projection is computed once. Each side branch has rank $r=16$, scaling $\alpha/r=1$, a privately seeded random $A_i$, and zero-initialized $B_i$. The factorization follows LoRA \citep{lora}, used here as part of a network trained entirely from scratch. The four full matrices begin as copies and subsequently train independently. In all three forms, the post operation follows the output projection.
+
+These output choices expose different capacity and computation budgets. At 16 layers and width 256, three low-rank attention branches add 393,216 parameters, whereas three additional full matrices add 3,145,728. The comparison therefore concerns how extra output capacity is allocated as well as how streams receive differentiated updates. Section~\ref{sec:cost} reports both parameter counts and observed elapsed time.
+
+\subsection{FFN organization and prediction readout}
+The host FFN reads one vector using its original controller and normalization. Its hidden width is $4d$. With FFN output LoRA, all streams share the hidden activation
+\begin{equation}
+ z=\gelu(W_{\mathrm{up}}x),\qquad
+ f_0=W_{\mathrm{down}}z,\qquad
+ f_i=W_{\mathrm{down}}z+B_{F,i}A_{F,i}z.
+\end{equation}
+The up projection, activation, and shared down projection are each computed once. Three rank-16 down branches add 983,040 parameters per model; combining attention and FFN low-rank branches adds 1,376,256. The mode \texttt{qkv\_o\_full\_ffn\_lora} combines separate reading, four full attention output matrices, and these FFN down branches.
+
+We also examine a joint FFN outside the three hosts. It normalizes each stream, concatenates the four width-$d$ vectors, and applies a $4d\to d\to4d$ bottleneck. Its output is split back into the four residual destinations. A counterpart applies four independent FFNs with width-$d$ hidden states. Together, they compare joint versus independent nonlinear computation at a matched dominant FFN matrix budget. Single-stream decoders with hidden widths $4d$ and $5.5d$ provide familiar reference allocations; the latter matches the dominant matrix budget of the joint construction including its additional attention outputs.
+
+Most configurations predict from the sum of the final streams followed by the final normalization. The main-read variants predict from $h_0$ instead and physically remove branches with no path to the task loss. In host main-read models, all four outputs of the final attention sublayer remain active because the subsequent FFN can read them; only the final FFN/result output is reduced to slot 0. The independent-FFN variant also has task-dead terminal attention branches, which are removed. We treat each readout with its corresponding live parameter inventory as a specified architecture, and report the resulting parameter counts.
+

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "pid": 18896,
+  "checks": 13544,
+  "models": 162,
+  "conditions": 54,
+  "contrasts": 279,
+  "test_windows": 1327104,
+  "mechanism_conditions": 243,
+  "sd1_conditions": 5628,
+  "original_numerical_labels": {
+    "passed": 91,
+    "numerical_failure": 71
+  },
+  "unit": "training seed; paired within condition and seed",
+  "recomputation": "saved scalar/window arithmetic, not original activations, gradients or GPU inference"
+}

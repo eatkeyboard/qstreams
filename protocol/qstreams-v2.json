@@ -1,0 +1,676 @@
+{
+  "version": "qstreams-v2.0",
+  "status": "preregistered",
+  "model": {
+    "layers": 64,
+    "width": 256,
+    "heads": 4,
+    "context": 1024,
+    "vocab": 32000,
+    "rope_theta": 10000.0,
+    "norm_eps": 1e-06,
+    "init_std": 0.02,
+    "streams": 4,
+    "sinkhorn_iterations": 20
+  },
+  "conditions": [
+    {
+      "key": "L64_B",
+      "layers": 64,
+      "variant": "B",
+      "label": "64层·标准单流",
+      "lr_family": "L64_shared",
+      "parameters": 58556672
+    },
+    {
+      "key": "L64_B_FULL",
+      "layers": 64,
+      "variant": "B_FULL",
+      "label": "64层·等资源加宽单流",
+      "lr_family": "L64_shared",
+      "parameters": 70942976
+    },
+    {
+      "key": "L64_F_B_bal",
+      "layers": 64,
+      "variant": "F_B_bal",
+      "label": "64层·四流均分·广播",
+      "lr_family": "L64_shared",
+      "parameters": 70942976
+    },
+    {
+      "key": "L64_F_I_bal",
+      "layers": 64,
+      "variant": "F_I_bal",
+      "label": "64层·四流均分·独立",
+      "lr_family": "L64_shared",
+      "parameters": 70942976
+    },
+    {
+      "key": "L64_F_G_bal",
+      "layers": 64,
+      "variant": "F_G_bal",
+      "label": "64层·四流均分·门控广播",
+      "lr_family": "L64_shared",
+      "parameters": 70991549
+    },
+    {
+      "key": "L64_HC",
+      "layers": 64,
+      "variant": "HC",
+      "label": "64层·动态 HC 适配",
+      "lr_family": "L64_HC",
+      "parameters": 58822144
+    },
+    {
+      "key": "L64_MHC",
+      "layers": 64,
+      "variant": "MHC",
+      "label": "64层·mHC 适配",
+      "lr_family": "L64_MHC",
+      "parameters": 61705856
+    },
+    {
+      "key": "L64_GR",
+      "layers": 64,
+      "variant": "GR",
+      "label": "64层·GR 适配",
+      "lr_family": "L64_GR",
+      "parameters": 67567872
+    },
+    {
+      "key": "L64_MUDD",
+      "layers": 64,
+      "variant": "MUDD",
+      "label": "64层·MUDDFormer 深窄适配",
+      "lr_family": "L64_MUDD",
+      "parameters": 62290609
+    },
+    {
+      "key": "L16_B_FULL",
+      "layers": 16,
+      "variant": "B_FULL",
+      "label": "16层·等资源加宽单流",
+      "lr_family": "L16_shared",
+      "parameters": 23732480
+    },
+    {
+      "key": "L16_F_B_bal",
+      "layers": 16,
+      "variant": "F_B_bal",
+      "label": "16层·四流均分·广播",
+      "lr_family": "L16_shared",
+      "parameters": 23732480
+    },
+    {
+      "key": "L16_F_I_bal",
+      "layers": 16,
+      "variant": "F_I_bal",
+      "label": "16层·四流均分·独立",
+      "lr_family": "L16_shared",
+      "parameters": 23732480
+    },
+    {
+      "key": "L16_F_B_merge",
+      "layers": 16,
+      "variant": "F_B_merge",
+      "label": "16层·四流均分·广播·合并读取",
+      "lr_family": "L16_shared",
+      "parameters": 23732480
+    }
+  ],
+  "variants": [
+    {
+      "name": "B",
+      "family": "single",
+      "route": "broadcast",
+      "read": "separate",
+      "label": "标准单流",
+      "write": "full"
+    },
+    {
+      "name": "B_FULL",
+      "family": "single",
+      "route": "broadcast",
+      "read": "separate",
+      "label": "等资源加宽单流",
+      "write": "full"
+    },
+    {
+      "name": "F_B_bal",
+      "family": "role",
+      "route": "broadcast",
+      "read": "separate",
+      "label": "四流均分·广播",
+      "write": "full"
+    },
+    {
+      "name": "F_I_bal",
+      "family": "role",
+      "route": "independent",
+      "read": "separate",
+      "label": "四流均分·独立",
+      "write": "full"
+    },
+    {
+      "name": "F_G_bal",
+      "family": "role",
+      "route": "gated",
+      "read": "separate",
+      "label": "四流均分·门控广播",
+      "write": "full"
+    },
+    {
+      "name": "HC",
+      "family": "hc",
+      "route": "broadcast",
+      "read": "separate",
+      "label": "动态 HC 适配",
+      "write": "full"
+    },
+    {
+      "name": "MHC",
+      "family": "mhc",
+      "route": "broadcast",
+      "read": "separate",
+      "label": "mHC 适配",
+      "write": "full"
+    },
+    {
+      "name": "GR",
+      "family": "gr",
+      "route": "broadcast",
+      "read": "separate",
+      "label": "GR 适配",
+      "write": "full"
+    },
+    {
+      "name": "MUDD",
+      "family": "mudd",
+      "route": "broadcast",
+      "read": "separate",
+      "label": "MUDDFormer 深窄适配",
+      "write": "full"
+    },
+    {
+      "name": "F_B_merge",
+      "family": "role",
+      "route": "broadcast",
+      "read": "merged",
+      "label": "四流均分·广播·合并读取",
+      "write": "full"
+    }
+  ],
+  "formal_order": [
+    {
+      "condition": "L64_B",
+      "variant": "B",
+      "layers": 64,
+      "seed": 1001
+    },
+    {
+      "condition": "L64_B_FULL",
+      "variant": "B_FULL",
+      "layers": 64,
+      "seed": 1001
+    },
+    {
+      "condition": "L64_F_B_bal",
+      "variant": "F_B_bal",
+      "layers": 64,
+      "seed": 1001
+    },
+    {
+      "condition": "L64_F_I_bal",
+      "variant": "F_I_bal",
+      "layers": 64,
+      "seed": 1001
+    },
+    {
+      "condition": "L64_F_G_bal",
+      "variant": "F_G_bal",
+      "layers": 64,
+      "seed": 1001
+    },
+    {
+      "condition": "L64_HC",
+      "variant": "HC",
+      "layers": 64,
+      "seed": 1001
+    },
+    {
+      "condition": "L64_MHC",
+      "variant": "MHC",
+      "layers": 64,
+      "seed": 1001
+    },
+    {
+      "condition": "L64_GR",
+      "variant": "GR",
+      "layers": 64,
+      "seed": 1001
+    },
+    {
+      "condition": "L64_MUDD",
+      "variant": "MUDD",
+      "layers": 64,
+      "seed": 1001
+    },
+    {
+      "condition": "L16_B_FULL",
+      "variant": "B_FULL",
+      "layers": 16,
+      "seed": 1001
+    },
+    {
+      "condition": "L16_F_B_bal",
+      "variant": "F_B_bal",
+      "layers": 16,
+      "seed": 1001
+    },
+    {
+      "condition": "L16_F_I_bal",
+      "variant": "F_I_bal",
+      "layers": 16,
+      "seed": 1001
+    },
+    {
+      "condition": "L16_F_B_merge",
+      "variant": "F_B_merge",
+      "layers": 16,
+      "seed": 1001
+    },
+    {
+      "condition": "L64_MUDD",
+      "variant": "MUDD",
+      "layers": 64,
+      "seed": 2002
+    },
+    {
+      "condition": "L64_GR",
+      "variant": "GR",
+      "layers": 64,
+      "seed": 2002
+    },
+    {
+      "condition": "L64_MHC",
+      "variant": "MHC",
+      "layers": 64,
+      "seed": 2002
+    },
+    {
+      "condition": "L64_HC",
+      "variant": "HC",
+      "layers": 64,
+      "seed": 2002
+    },
+    {
+      "condition": "L64_F_G_bal",
+      "variant": "F_G_bal",
+      "layers": 64,
+      "seed": 2002
+    },
+    {
+      "condition": "L64_F_I_bal",
+      "variant": "F_I_bal",
+      "layers": 64,
+      "seed": 2002
+    },
+    {
+      "condition": "L64_F_B_bal",
+      "variant": "F_B_bal",
+      "layers": 64,
+      "seed": 2002
+    },
+    {
+      "condition": "L64_B_FULL",
+      "variant": "B_FULL",
+      "layers": 64,
+      "seed": 2002
+    },
+    {
+      "condition": "L64_B",
+      "variant": "B",
+      "layers": 64,
+      "seed": 2002
+    },
+    {
+      "condition": "L16_F_B_merge",
+      "variant": "F_B_merge",
+      "layers": 16,
+      "seed": 2002
+    },
+    {
+      "condition": "L16_F_I_bal",
+      "variant": "F_I_bal",
+      "layers": 16,
+      "seed": 2002
+    },
+    {
+      "condition": "L16_F_B_bal",
+      "variant": "F_B_bal",
+      "layers": 16,
+      "seed": 2002
+    },
+    {
+      "condition": "L16_B_FULL",
+      "variant": "B_FULL",
+      "layers": 16,
+      "seed": 2002
+    },
+    {
+      "condition": "L64_F_G_bal",
+      "variant": "F_G_bal",
+      "layers": 64,
+      "seed": 3003
+    },
+    {
+      "condition": "L64_HC",
+      "variant": "HC",
+      "layers": 64,
+      "seed": 3003
+    },
+    {
+      "condition": "L64_MHC",
+      "variant": "MHC",
+      "layers": 64,
+      "seed": 3003
+    },
+    {
+      "condition": "L64_GR",
+      "variant": "GR",
+      "layers": 64,
+      "seed": 3003
+    },
+    {
+      "condition": "L64_MUDD",
+      "variant": "MUDD",
+      "layers": 64,
+      "seed": 3003
+    },
+    {
+      "condition": "L64_B",
+      "variant": "B",
+      "layers": 64,
+      "seed": 3003
+    },
+    {
+      "condition": "L64_B_FULL",
+      "variant": "B_FULL",
+      "layers": 64,
+      "seed": 3003
+    },
+    {
+      "condition": "L64_F_B_bal",
+      "variant": "F_B_bal",
+      "layers": 64,
+      "seed": 3003
+    },
+    {
+      "condition": "L64_F_I_bal",
+      "variant": "F_I_bal",
+      "layers": 64,
+      "seed": 3003
+    },
+    {
+      "condition": "L16_F_I_bal",
+      "variant": "F_I_bal",
+      "layers": 16,
+      "seed": 3003
+    },
+    {
+      "condition": "L16_F_B_merge",
+      "variant": "F_B_merge",
+      "layers": 16,
+      "seed": 3003
+    },
+    {
+      "condition": "L16_B_FULL",
+      "variant": "B_FULL",
+      "layers": 16,
+      "seed": 3003
+    },
+    {
+      "condition": "L16_F_B_bal",
+      "variant": "F_B_bal",
+      "layers": 16,
+      "seed": 3003
+    }
+  ],
+  "seeds": [
+    1001,
+    2002,
+    3003
+  ],
+  "dev_seed": 19,
+  "formal": {
+    "steps": 30517,
+    "targets": 999981056,
+    "warmup_steps": 1526,
+    "effective_batch": 32,
+    "requires_separate_budget_approval": true
+  },
+  "development": {
+    "hours": 24,
+    "smoke_steps": 128,
+    "smoke_lr": 0.0003,
+    "pilot_steps": 1525,
+    "pilot_targets": 49971200,
+    "pilot_warmup_steps": 77,
+    "learning_rates": [
+      0.0003,
+      0.0006,
+      0.001
+    ],
+    "lr_tie": 0.0001,
+    "minimum_CE_drop": 0.5,
+    "compile_timeout_seconds": 600,
+    "screen": [
+      10,
+      30
+    ],
+    "refine": [
+      20,
+      80,
+      3
+    ]
+  },
+  "data": {
+    "dataset": "HuggingFaceFW/fineweb-edu",
+    "subset": "sample-10BT",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "tokenizer": "mistralai/Mistral-7B-v0.1",
+    "tokenizer_revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "seed": 20260913,
+    "split_buckets": [
+      9800,
+      100,
+      100
+    ],
+    "dedup": "NFC_CRLF_whitespace_normalized_SHA256",
+    "encode": "original_text",
+    "auto_special_tokens": false,
+    "eos": 2,
+    "train_targets_max": 2000000000,
+    "dev_targets": 8388608,
+    "test_targets": 8388608,
+    "dev_selection_targets": 1048576,
+    "cross_document_context": true,
+    "cross_split_context": false,
+    "cross_window_cache": false,
+    "positions": "reset_0_to_1023",
+    "prefix_before_shuffle": true,
+    "access": [
+      "train",
+      "dev"
+    ],
+    "new_test_access": false,
+    "test_access": false,
+    "holdout_targets": 8388608,
+    "holdout_seed": 20260921,
+    "holdout_exclusion": "all documents in all historical indices",
+    "holdout_admission": "all39 finals and hard audits, frozen identity"
+  },
+  "audits": {
+    "cpu_fp64": {
+      "atol": 1e-09,
+      "rtol": 1e-07
+    },
+    "cpu_fp32": {
+      "atol": 1e-05,
+      "rtol": 0.0001
+    },
+    "gpu_bf16": {
+      "logits_relative_l2": 0.01,
+      "mean_CE_abs": 0.0005,
+      "gradient_relative": 0.06,
+      "gradient_absolute_sqrt_n": 1e-06,
+      "legacy_gradient_relative": 0.02,
+      "gradient_global_relative_l2": 0.025,
+      "mean_window_CE_abs": 0.0005
+    },
+    "gpu_fp32_forward": {
+      "logits_relative_l2": 1e-05,
+      "per_token_relative_l2": 0.0001,
+      "zero_reference_absolute_sqrt_n": 1e-08,
+      "mean_CE_abs": 1e-05,
+      "mean_window_CE_abs": 1e-05
+    },
+    "a1_scope": {
+      "CE_prefix_targets": 1048576,
+      "CE_batch": "selected_micro_batch",
+      "CE_checks": [
+        "absolute_mean_difference",
+        "mean_absolute_window_difference"
+      ],
+      "stress_windows": [
+        1,
+        8
+      ],
+      "effective_batch": 32,
+      "effective_batch_starts": [
+        0,
+        32,
+        64
+      ],
+      "gradient_reference_micro_batch": 1,
+      "gradient_execution_micro_batch": "selected_micro_batch_for_effective_batches_1_for_stress",
+      "gradient_point": "unclipped_after_full_accumulation",
+      "cache_windows": 8,
+      "cache_chunks": [
+        1,
+        341,
+        682
+      ],
+      "cache_references": [
+        "fp32_eager",
+        "bf16_eager",
+        "bf16_selected_execution"
+      ],
+      "causality": "change_future_half_require_exact_prefix",
+      "metric_dtype": "float64",
+      "strict_gpu_reference": "FP32_native_vs_explicit_uses_cpu_fp32_elementwise_bounds",
+      "require_all_scopes": true,
+      "legacy_failures": "retain_and_report"
+    },
+    "a2_scope": {
+      "strict_forward_precision": "fp64",
+      "strict_forward_tolerance": "cpu_fp64",
+      "fp32_forward_comparisons": [
+        "native32_vs_explicit32",
+        "native32_vs_explicit64",
+        "explicit32_vs_explicit64"
+      ],
+      "fp32_gradient_tolerance": "cpu_fp32",
+      "zero_reference_rule": "absolute_l2 <= 1e-8 * sqrt(number_of_elements)",
+      "fp64_cache_references": [
+        "fp64_native_full",
+        "fp64_explicit_full"
+      ],
+      "fp32_cache_reference": "fp32_native_full",
+      "a1_bf16_and_inputs_unchanged": true,
+      "supersedes_a1_strict_gpu_forward_reference": true,
+      "original_fp32_elementwise_errors": "report_maximum_and_all_exceedance_counts_without_veto",
+      "CE_dtype": "float64_for_fp64_logits_else_float32_then_float64_metric_reduction"
+    },
+    "revision": "V2",
+    "admission": {
+      "finite_gpu_exceedances": "numerical_failure_continue",
+      "hard_failures": "stop_preserve",
+      "smoke_models": 13,
+      "final_models": 39,
+      "test_access": false
+    },
+    "tier": {
+      "development": "full7",
+      "final_full_seeds": [
+        1001
+      ],
+      "final_other": "basic3",
+      "basic_components": [
+        "effective_batch_0",
+        "prefix_CE",
+        "caches"
+      ]
+    }
+  },
+  "diagnostics": {
+    "fractions": [
+      0,
+      0.1,
+      0.5,
+      1.0
+    ],
+    "windows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "gate_fit_windows": [
+      0,
+      8
+    ],
+    "gate_CE_windows": [
+      16,
+      272
+    ],
+    "gate_near_boundary": 0.05
+  },
+  "budget": {
+    "development_hours": 24,
+    "formal_hours": null,
+    "safety_factor": 1.25,
+    "closing_minimum_hours": 4,
+    "manual_shutdown": true
+  },
+  "statistics": {
+    "primary": [
+      {
+        "baseline": "B_FULL",
+        "candidate": "F_B_bal"
+      },
+      {
+        "baseline": "F_I_bal",
+        "candidate": "F_B_bal"
+      }
+    ],
+    "layers": 64,
+    "endpoint": "holdout",
+    "minimum_mean_gain": 0.005,
+    "all_seeds_positive": true,
+    "test": "one_sided_paired_t",
+    "correction": "Holm",
+    "alpha": 0.05
+  },
+  "implementation_review": {
+    "cpu_existing_checks_passed": 46,
+    "no_core_HC_MHC_GR_formula_bug_found": true,
+    "fresh_gpu_required": true,
+    "mudd_upstream_commit": "43400701dc77f9f666ea4223b7cfd3c64ad2f485"
+  }
+}

@@ -1,0 +1,1193 @@
+{
+  "version": "qstreams-attn-transfer-r1-99-factorial-lora16-cpu-draft",
+  "status": "user_requested_after_F1_CPU_prepared_not_frozen",
+  "request_date": "2026-09-26",
+  "scope": {
+    "requested_variants": 90,
+    "paired_baselines": 9,
+    "total_runs": 99,
+    "baseline_reason": "Fresh same-recipe three-seed controls; old S7 has two seeds and another execution identity.",
+    "initial_requested_variant_runs": 18,
+    "added_control_runs": 18,
+    "total_conditions": 33,
+    "total_targets": 29699112960,
+    "expansion_request": "\u6765\u4e0a45\u6b21",
+    "added_lora_runs": 18,
+    "lora_scope_confirmation": "Both native and MQKV reads; 63 total runs explicitly selected by user.",
+    "lora_rank_decision": "User delegated rank choice after r=16 proposal; use r=16, alpha/r=1.",
+    "added_ffn_lora_runs": 18,
+    "ffn_lora_scope": "Both FFN-only and dual-LoRA modes under native and MQKV reads; HC/MHC/GR, three seeds each.",
+    "ffn_lora_decision": "User requests both attention-output and FFN LoRA, and prefers down-only if up/down compute is large. Analytic cost assessment selected down-only, r=alpha=16.",
+    "added_ffn_only_runs": 18,
+    "factorial_completion_request": "User explicitly asks to fill the two FFN-only cells, native and MQKV, each with HC/MHC/GR and three seeds."
+  },
+  "model": {
+    "layers": 16,
+    "width": 256,
+    "heads": 4,
+    "head_width": 64,
+    "context": 1024,
+    "vocab": 32000,
+    "streams": 4,
+    "ffn_width": 1024,
+    "rope_theta": 10000,
+    "norm_eps": 1e-06
+  },
+  "families": [
+    "HC",
+    "MHC",
+    "GR"
+  ],
+  "modes": [
+    "base",
+    "merged",
+    "qkv",
+    "o",
+    "qkv_o",
+    "o_lora",
+    "qkv_lora",
+    "o_ffn_lora",
+    "qkv_ffn_lora",
+    "ffn_lora",
+    "qkv_ffn_only_lora"
+  ],
+  "seeds": [
+    1001,
+    2002,
+    3003
+  ],
+  "run_order": [
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    }
+  ],
+  "attention": {
+    "qkv_slots": [
+      1,
+      2,
+      3
+    ],
+    "read_state": "sublayer input H before host residual mixing",
+    "HC_MHC_norm": "independent RMS statistics per Q/K/V slot, existing shared attention norm gain",
+    "GR_norm": "existing per-branch RMS and gain, no extra pre-Norm; remove attention read gate bottleneck",
+    "read_only_parameters": "merged/qkv/qkv_o/qkv_lora/qkv_ffn_lora/qkv_ffn_only_lora remove unused attention pre heads; base/o/o_lora/o_ffn_lora/ffn_lora retain original pre. All retain C/post controller paths.",
+    "output_projection": {
+      "base": 1,
+      "merged": 1,
+      "qkv": 1,
+      "o": 4,
+      "qkv_o": 4,
+      "o_lora": 1,
+      "qkv_lora": 1,
+      "o_ffn_lora": 1,
+      "qkv_ffn_lora": 1,
+      "ffn_lora": 1,
+      "qkv_ffn_only_lora": 1
+    },
+    "post_write": "retain original host per-stream write coefficients in all modes",
+    "last_layer": "all full or low-rank side outputs remain live; final host sum of four streams retained",
+    "ffn": "Host single read/controller/normalization, 4D width and C/post retained. The four modes listed in ffn_lora.modes add three independent down-only deltas; all other modes retain the original FFN.",
+    "merged": "Normalize selected slots 1/2/3 exactly as qkv, then fixed arithmetic mean with scale 1/3; shared for Q/K/V. No post-merge normalization, gain or learned merge.",
+    "output_only": "o retains original attention pre controller and normalization; replaces broadcast output by four independent projections, keeping C/post and FFN unchanged.",
+    "output_copy_initialization": "o and qkv_o each copy original W_O into three additional matrices; independent parameters thereafter. Initially o==base and qkv_o==qkv.",
+    "role_read_semantics": "Fixed input slots before residual mixing; no assumption of stable stream roles under HC/MHC mixing.",
+    "output_projection_count_semantics": "Number of independent full D-by-D matrices; LoRA modes have one full matrix plus three low-rank deltas and four effective per-stream maps.",
+    "lora": {
+      "modes": [
+        "o_lora",
+        "qkv_lora",
+        "o_ffn_lora",
+        "qkv_ffn_lora"
+      ],
+      "rank": 16,
+      "alpha": 16,
+      "scale": 1.0,
+      "shared_base_trainable": true,
+      "main_stream": 0,
+      "side_streams": [
+        1,
+        2,
+        3
+      ],
+      "formula": "u0=W_O a; ui=W_O a + B_i A_i a for i=1,2,3; H_next=C H + post_i*u_i",
+      "A_shape": [
+        16,
+        256
+      ],
+      "B_shape": [
+        256,
+        16
+      ],
+      "A_initialization": "FP32 uniform U(-1/sqrt(D),1/sqrt(D)); own namespace-seeded CPU Generator; cast to parameter dtype. Separate per-layer/per-side factors, paired across read modes and families.",
+      "B_initialization": "zero",
+      "initial_function": "o_lora and o_ffn_lora equal base; qkv_lora and qkv_ffn_lora equal qkv; zero initial deltas preserve corresponding host function.",
+      "global_rng_consumed_by_added_factors": false,
+      "bias": false,
+      "dropout": 0.0,
+      "last_layer_deltas_active": true,
+      "base_applied_once": true,
+      "runtime_weight_merge": false,
+      "all_parameters_trained_from_scratch": true,
+      "weight_decay": "same existing matrix policy, 0.1 on W_O and both factors; parameterization changes regularization and optimization",
+      "opening": "A gradient is expected zero on first backward when B=0; verify nonzero A gradient after B has updated, plus B/shared-W gradients",
+      "reference": "https://arxiv.org/abs/2106.09685v2",
+      "reference_boundary": "Adopts additive low-rank form; unlike frozen-pretrained LoRA, shared base and whole network are trained here."
+    },
+    "ffn_only_attention": "ffn_lora preserves base attention and qkv_ffn_only_lora preserves qkv attention, including a single shared W_O; neither allocates attention-output low-rank factors."
+  },
+  "parameters": [
+    {
+      "family": "HC",
+      "base": 20849728,
+      "merged": 20845568,
+      "qkv": 20845568,
+      "o": 23995456,
+      "qkv_o": 23991296,
+      "o_lora": 21242944,
+      "qkv_lora": 21238784,
+      "removed_attention_pre": 4160,
+      "added_full_outputs": 3145728,
+      "added_lora_outputs": 393216,
+      "o_ffn_lora": 22225984,
+      "qkv_ffn_lora": 22221824,
+      "added_ffn_down_lora": 983040,
+      "added_combined_lora": 1376256,
+      "ffn_lora": 21832768,
+      "qkv_ffn_only_lora": 21828608
+    },
+    {
+      "family": "MHC",
+      "base": 21570656,
+      "merged": 21505040,
+      "qkv": 21505040,
+      "o": 24716384,
+      "qkv_o": 24650768,
+      "o_lora": 21963872,
+      "qkv_lora": 21898256,
+      "removed_attention_pre": 65616,
+      "added_full_outputs": 3145728,
+      "added_lora_outputs": 393216,
+      "o_ffn_lora": 22946912,
+      "qkv_ffn_lora": 22881296,
+      "added_ffn_down_lora": 983040,
+      "added_combined_lora": 1376256,
+      "ffn_lora": 22553696,
+      "qkv_ffn_only_lora": 22488080
+    },
+    {
+      "family": "GR",
+      "base": 23036160,
+      "merged": 21987584,
+      "qkv": 21987584,
+      "o": 26181888,
+      "qkv_o": 25133312,
+      "o_lora": 23429376,
+      "qkv_lora": 22380800,
+      "removed_attention_pre": 1048576,
+      "added_full_outputs": 3145728,
+      "added_lora_outputs": 393216,
+      "o_ffn_lora": 24412416,
+      "qkv_ffn_lora": 23363840,
+      "added_ffn_down_lora": 983040,
+      "added_combined_lora": 1376256,
+      "ffn_lora": 24019200,
+      "qkv_ffn_only_lora": 22970624
+    }
+  ],
+  "training": {
+    "nominal_targets": 300000000,
+    "actual_targets": 299991040,
+    "steps": 9155,
+    "warmup_steps": 458,
+    "effective_batch": 32,
+    "context": 1024,
+    "lr": 0.001,
+    "final_lr": 0.0001,
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.1,
+    "clip": 1.0,
+    "body": "bf16",
+    "head_residual_norm_controller_parameters_gradient": "fp32",
+    "head_chunk": 2048,
+    "head_recompute": true,
+    "body_recompute": false,
+    "prefetch": 0,
+    "initialization_namespace": "qstreams-v2.0; paired within seed",
+    "log_every": 50,
+    "dev_save_every": 1000,
+    "retain_rolling": 2,
+    "final": "full model/optimizer/RNG/cursor"
+  },
+  "data": {
+    "source": "bound existing FineWeb-Edu/Mistral train/dev identity",
+    "shuffle": "select 299991040-target prefix before seed shuffle; same within seed across all33 conditions",
+    "dev_prefix_targets": 1048576,
+    "final_dev_targets": 8388608,
+    "old_test_access": false,
+    "new_holdout_scoring": false,
+    "old_model_body_access": false
+  },
+  "evaluation": {
+    "primary_paired_deltas": [
+      "qkv-base",
+      "qkv-merged",
+      "qkv_o-qkv",
+      "o-base"
+    ],
+    "training_replication_unit": "seed, not validation window",
+    "report": "per-family per-seed CE, uncertainty, parameters, timing and numerical status; no pooling away family reversals",
+    "secondary_paired_deltas": [
+      "qkv_o-base",
+      "merged-base"
+    ],
+    "factorial_interaction": "(qkv_o-qkv)-(o-base)",
+    "primary_replication": "all contrasts paired within family and seed; three seed-level differences per family",
+    "claim_boundary": "qkv vs merged matches parameters, selected streams, normalization and C/post/FFN. Averaging changes signal scale/correlation, so it isolates this routing choice, not abstract semantic specialization.",
+    "final_eval_precondition": "all99 training runs and final hard audits complete",
+    "lora_paired_deltas": [
+      "o_lora-base",
+      "qkv_lora-qkv",
+      "o_lora-o",
+      "qkv_lora-qkv_o",
+      "qkv_lora-o_lora"
+    ],
+    "lora_factorial_interaction": "(qkv_lora-qkv)-(o_lora-base)",
+    "lora_claim_boundary": "Low-rank sharing changes parameterization, gradient sharing and factor regularization; report achieved CE-cost tradeoff without presuming equivalence or a speed gain.",
+    "ffn_lora_paired_deltas": [
+      "o_ffn_lora-o_lora",
+      "qkv_ffn_lora-qkv_lora",
+      "qkv_ffn_lora-o_ffn_lora",
+      "ffn_lora-base",
+      "qkv_ffn_only_lora-qkv",
+      "qkv_ffn_only_lora-ffn_lora",
+      "o_ffn_lora-ffn_lora",
+      "qkv_ffn_lora-qkv_ffn_only_lora"
+    ],
+    "ffn_lora_read_interaction": "(qkv_ffn_lora-qkv_lora)-(o_ffn_lora-o_lora)",
+    "ffn_lora_claim_boundary": "All eight cells are now present. Report conditional and averaged main effects, all pair interactions and the three-way interaction within each family and seed. These contrasts describe the chosen interventions, including parameter/cost and attention-pre changes; three seeds do not establish broad generality or semantic stream roles.",
+    "factorial_reporting": "Use the predeclared weights in factorial.contrasts on matched final-dev CE within family/seed; show raw cells and all three seed contrasts, mean and variation. Validation windows are not training replications. Keep original primary/extra control contrasts; new factorial contrasts are predeclared secondary mechanistic comparisons, not outcome-selected winners."
+  },
+  "execution": {
+    "precondition": "F1 original queue and final audit/evaluation/backup/acceptance complete; GPU idle and no writer locks",
+    "candidate_backends": [
+      "eager micro32",
+      "eager micro16"
+    ],
+    "selection": "one common qualified choice for all33 conditions, frozen before training; no compiled candidate or post-freeze fallback",
+    "gpu_qualification": "not_run",
+    "source_freeze": "not_done",
+    "production_training_entry": "not_implemented",
+    "operational_adaptation_pending": [
+      "new run identity binding family/mode, attention/FFN LoRA placement, FFN down-only target, rank/scale, base training and initialization policy; distinguish FFN-only from dual-LoRA and bind the explicit three-factor cell",
+      "full optimizer/RNG/cursor checkpoints and same-identity recovery",
+      "GPU qualification and measured complete resource quote",
+      "stream/depth diagnostics and branch-opening audits adapted to fixed reads, four outputs, attention LoRA and FFN down-only LoRA",
+      "unique queue and backup/second SHA/report acceptance"
+    ]
+  },
+  "resource": {
+    "new_numeric_cap_authorized": null,
+    "F1_cap_hours_unchanged": 200,
+    "clock_reset_or_automatic_additional_budget": false,
+    "complete_quote_hours": null,
+    "historical_timing_reference": "expansion-ffn-lora-20260927/historical-timing-reference.json",
+    "historical_reference_is_admission_quote": false,
+    "note": "Preserve F1 closing work and its ledger; obtain a complete current quote and resolve resource coverage before starting the new GPU matrix.",
+    "historical_63_base_pure_steps_hours": 52.67273055058923,
+    "historical_81_base_pure_steps_hours": 67.72208213647187
+  },
+  "last_scope_update_date": "2026-09-28",
+  "ffn_lora": {
+    "modes": [
+      "o_ffn_lora",
+      "qkv_ffn_lora",
+      "ffn_lora",
+      "qkv_ffn_only_lora"
+    ],
+    "experimental": true,
+    "rank": 16,
+    "alpha": 16,
+    "scale": 1.0,
+    "target": "down_only",
+    "read": "one unchanged host FFN read plus original norm, shared by all outputs",
+    "formula": "z=GELU(W_up*x); f0=W_down*z; fi=W_down*z+B_i*A_i*z for i=1,2,3; H_next=C_F*H+post_F_i*fi",
+    "base_up_trainable": true,
+    "base_down_trainable": true,
+    "main_stream": 0,
+    "side_streams": [
+      1,
+      2,
+      3
+    ],
+    "A_shape": [
+      16,
+      1024
+    ],
+    "B_shape": [
+      256,
+      16
+    ],
+    "A_initialization": "FP32 U(-1/sqrt(4D),1/sqrt(4D)), private per-seed/layer/stream/ffn-down namespace, paired across read modes and families. Distinct from attention-output namespace.",
+    "B_initialization": "zero",
+    "global_rng_consumed_by_added_factors": false,
+    "shared_up_GELU_down_evaluated_once": true,
+    "bias": false,
+    "dropout": 0.0,
+    "runtime_weight_merge": false,
+    "last_layer_deltas_active": true,
+    "weight_decay": "0.1 on both factors and trainable base matrices using existing matrix policy",
+    "first_A_gradient_zero_expected": true,
+    "parameter_extra_vs_attention_lora": 983040,
+    "parameter_extra_including_attention_lora": 1376256,
+    "parameter_formula": "16 layers * 3 branches * r * (4D+D) = 983040",
+    "up_projection_lora": false,
+    "branch_read_changed": false,
+    "initial_function": "ffn_lora==base and qkv_ffn_only_lora==qkv; dual-LoRA o_ffn_lora==o_lora==base and qkv_ffn_lora==qkv_lora==qkv at zero deltas",
+    "scope_boundary": "All eight cells are now present. Report conditional and averaged main effects, all pair interactions and the three-way interaction within each family and seed. These contrasts describe the chosen interventions, including parameter/cost and attention-pre changes; three seeds do not establish broad generality or semantic stream roles.",
+    "ffn_only_modes": [
+      "ffn_lora",
+      "qkv_ffn_only_lora"
+    ],
+    "parameter_extra_vs_corresponding_no_ffn_lora": 983040
+  },
+  "run_order_policy": {
+    "1001": "family-major forward, old nine modes then two FFN-only modes",
+    "2002": "reverse all 33 conditions",
+    "3003": "rotate all 33 conditions left by 16",
+    "outcome_dependent_changes": false
+  },
+  "factorial": {
+    "factor_order": [
+      "mqkv_read",
+      "attention_output_lora",
+      "ffn_down_lora"
+    ],
+    "factor_levels": {
+      "mqkv_read": [
+        "host_native",
+        "fixed_slots_1_2_3"
+      ],
+      "attention_output_lora": [
+        "absent",
+        "three_r16_deltas"
+      ],
+      "ffn_down_lora": [
+        "absent",
+        "three_r16_down_only_deltas"
+      ]
+    },
+    "cells": [
+      {
+        "mqkv_read": 0,
+        "attention_output_lora": 0,
+        "ffn_down_lora": 0,
+        "mode": "base"
+      },
+      {
+        "mqkv_read": 0,
+        "attention_output_lora": 0,
+        "ffn_down_lora": 1,
+        "mode": "ffn_lora"
+      },
+      {
+        "mqkv_read": 0,
+        "attention_output_lora": 1,
+        "ffn_down_lora": 0,
+        "mode": "o_lora"
+      },
+      {
+        "mqkv_read": 0,
+        "attention_output_lora": 1,
+        "ffn_down_lora": 1,
+        "mode": "o_ffn_lora"
+      },
+      {
+        "mqkv_read": 1,
+        "attention_output_lora": 0,
+        "ffn_down_lora": 0,
+        "mode": "qkv"
+      },
+      {
+        "mqkv_read": 1,
+        "attention_output_lora": 0,
+        "ffn_down_lora": 1,
+        "mode": "qkv_ffn_only_lora"
+      },
+      {
+        "mqkv_read": 1,
+        "attention_output_lora": 1,
+        "ffn_down_lora": 0,
+        "mode": "qkv_lora"
+      },
+      {
+        "mqkv_read": 1,
+        "attention_output_lora": 1,
+        "ffn_down_lora": 1,
+        "mode": "qkv_ffn_lora"
+      }
+    ],
+    "extra_control_modes": [
+      "merged",
+      "o",
+      "qkv_o"
+    ],
+    "factorial_runs": 72,
+    "extra_control_runs": 27,
+    "contrast_metric": "matched final-dev CE; switch effects are on-minus-off, negative is lower CE",
+    "contrast_scaling": "Average marginal effects over the other switch levels; conditional effects keep the stated levels fixed. Pair and triple contrasts use ordinary differences of differences, not regression coefficients.",
+    "contrasts": {
+      "mqkv_read": {
+        "base": -0.25,
+        "ffn_lora": -0.25,
+        "o_lora": -0.25,
+        "o_ffn_lora": -0.25,
+        "qkv": 0.25,
+        "qkv_ffn_only_lora": 0.25,
+        "qkv_lora": 0.25,
+        "qkv_ffn_lora": 0.25
+      },
+      "mqkv_read|attention_output_lora=0,ffn_down_lora=0": {
+        "base": -1.0,
+        "qkv": 1.0
+      },
+      "mqkv_read|attention_output_lora=0,ffn_down_lora=1": {
+        "ffn_lora": -1.0,
+        "qkv_ffn_only_lora": 1.0
+      },
+      "mqkv_read|attention_output_lora=1,ffn_down_lora=0": {
+        "o_lora": -1.0,
+        "qkv_lora": 1.0
+      },
+      "mqkv_read|attention_output_lora=1,ffn_down_lora=1": {
+        "o_ffn_lora": -1.0,
+        "qkv_ffn_lora": 1.0
+      },
+      "attention_output_lora": {
+        "base": -0.25,
+        "ffn_lora": -0.25,
+        "o_lora": 0.25,
+        "o_ffn_lora": 0.25,
+        "qkv": -0.25,
+        "qkv_ffn_only_lora": -0.25,
+        "qkv_lora": 0.25,
+        "qkv_ffn_lora": 0.25
+      },
+      "attention_output_lora|mqkv_read=0,ffn_down_lora=0": {
+        "base": -1.0,
+        "o_lora": 1.0
+      },
+      "attention_output_lora|mqkv_read=0,ffn_down_lora=1": {
+        "ffn_lora": -1.0,
+        "o_ffn_lora": 1.0
+      },
+      "attention_output_lora|mqkv_read=1,ffn_down_lora=0": {
+        "qkv": -1.0,
+        "qkv_lora": 1.0
+      },
+      "attention_output_lora|mqkv_read=1,ffn_down_lora=1": {
+        "qkv_ffn_only_lora": -1.0,
+        "qkv_ffn_lora": 1.0
+      },
+      "ffn_down_lora": {
+        "base": -0.25,
+        "ffn_lora": 0.25,
+        "o_lora": -0.25,
+        "o_ffn_lora": 0.25,
+        "qkv": -0.25,
+        "qkv_ffn_only_lora": 0.25,
+        "qkv_lora": -0.25,
+        "qkv_ffn_lora": 0.25
+      },
+      "ffn_down_lora|mqkv_read=0,attention_output_lora=0": {
+        "base": -1.0,
+        "ffn_lora": 1.0
+      },
+      "ffn_down_lora|mqkv_read=0,attention_output_lora=1": {
+        "o_lora": -1.0,
+        "o_ffn_lora": 1.0
+      },
+      "ffn_down_lora|mqkv_read=1,attention_output_lora=0": {
+        "qkv": -1.0,
+        "qkv_ffn_only_lora": 1.0
+      },
+      "ffn_down_lora|mqkv_read=1,attention_output_lora=1": {
+        "qkv_lora": -1.0,
+        "qkv_ffn_lora": 1.0
+      },
+      "mqkv_read*attention_output_lora": {
+        "base": 0.5,
+        "ffn_lora": 0.5,
+        "o_lora": -0.5,
+        "o_ffn_lora": -0.5,
+        "qkv": -0.5,
+        "qkv_ffn_only_lora": -0.5,
+        "qkv_lora": 0.5,
+        "qkv_ffn_lora": 0.5
+      },
+      "mqkv_read*attention_output_lora|ffn_down_lora=0": {
+        "base": 1.0,
+        "o_lora": -1.0,
+        "qkv": -1.0,
+        "qkv_lora": 1.0
+      },
+      "mqkv_read*attention_output_lora|ffn_down_lora=1": {
+        "ffn_lora": 1.0,
+        "o_ffn_lora": -1.0,
+        "qkv_ffn_only_lora": -1.0,
+        "qkv_ffn_lora": 1.0
+      },
+      "mqkv_read*ffn_down_lora": {
+        "base": 0.5,
+        "ffn_lora": -0.5,
+        "o_lora": 0.5,
+        "o_ffn_lora": -0.5,
+        "qkv": -0.5,
+        "qkv_ffn_only_lora": 0.5,
+        "qkv_lora": -0.5,
+        "qkv_ffn_lora": 0.5
+      },
+      "mqkv_read*ffn_down_lora|attention_output_lora=0": {
+        "base": 1.0,
+        "ffn_lora": -1.0,
+        "qkv": -1.0,
+        "qkv_ffn_only_lora": 1.0
+      },
+      "mqkv_read*ffn_down_lora|attention_output_lora=1": {
+        "o_lora": 1.0,
+        "o_ffn_lora": -1.0,
+        "qkv_lora": -1.0,
+        "qkv_ffn_lora": 1.0
+      },
+      "attention_output_lora*ffn_down_lora": {
+        "base": 0.5,
+        "ffn_lora": -0.5,
+        "o_lora": -0.5,
+        "o_ffn_lora": 0.5,
+        "qkv": 0.5,
+        "qkv_ffn_only_lora": -0.5,
+        "qkv_lora": -0.5,
+        "qkv_ffn_lora": 0.5
+      },
+      "attention_output_lora*ffn_down_lora|mqkv_read=0": {
+        "base": 1.0,
+        "ffn_lora": -1.0,
+        "o_lora": -1.0,
+        "o_ffn_lora": 1.0
+      },
+      "attention_output_lora*ffn_down_lora|mqkv_read=1": {
+        "qkv": 1.0,
+        "qkv_ffn_only_lora": -1.0,
+        "qkv_lora": -1.0,
+        "qkv_ffn_lora": 1.0
+      },
+      "mqkv_read*attention_output_lora*ffn_down_lora": {
+        "base": -1.0,
+        "ffn_lora": 1.0,
+        "o_lora": 1.0,
+        "o_ffn_lora": -1.0,
+        "qkv": 1.0,
+        "qkv_ffn_only_lora": -1.0,
+        "qkv_lora": -1.0,
+        "qkv_ffn_lora": 1.0
+      }
+    },
+    "replication": "three seeds, evaluated separately within HC/MHC/GR; never pool validation windows as seeds",
+    "mode_name_compatibility": "Existing qkv_ffn_lora retains BOTH attention and FFN LoRA; qkv_ffn_only_lora is the new FFN-only cell. No existing mode is redefined."
+  }
+}

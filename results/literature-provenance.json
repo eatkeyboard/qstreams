@@ -1,0 +1,87 @@
+{
+  "purpose": "Versioned primary literature and inspected reference implementation identities; no new baselines executed.",
+  "consulted_date": "2026-10-14",
+  "papers": [
+    {
+      "key": "hc",
+      "version": "2409.19606v3",
+      "url": "https://arxiv.org/abs/2409.19606v3",
+      "implementation": "Existing accepted local HC implementation; controller LayerNorm retained"
+    },
+    {
+      "key": "mhc",
+      "version": "2512.24880v2",
+      "url": "https://arxiv.org/abs/2512.24880v2",
+      "implementation": "Existing accepted local implementation, 20 log-space Sinkhorn iterations"
+    },
+    {
+      "key": "gr",
+      "version": "2608.30320v1",
+      "url": "https://arxiv.org/abs/2608.30320v1",
+      "implementation": "Existing accepted local gated-residual implementation"
+    },
+    {
+      "key": "mudd",
+      "version": "2502.12170v2",
+      "url": "https://arxiv.org/html/2502.12170v2",
+      "implementation_commit": "43400701dc77f9f666ea4223b7cfd3c64ad2f485",
+      "adaptation": "Q/K/V/R depth reads, PrePost normalization, common decoder and no FFN reallocation"
+    },
+    {
+      "key": "attnres",
+      "version": "2603.15031v1",
+      "url": "https://arxiv.org/abs/2603.15031v1",
+      "implementation_commit": "85e22310fe5ee860b4a023de312d791de8a5a5e6",
+      "implementation_url": "https://github.com/MoonshotAI/Attention-Residuals/tree/85e22310fe5ee860b4a023de312d791de8a5a5e6",
+      "adaptation": "Full variant in common decoder"
+    },
+    {
+      "key": "depth",
+      "version": "2606.05014v2",
+      "url": "https://arxiv.org/html/2606.05014v2",
+      "implementation_commit": "9d7496963c780ab8c15cf03f7b8424d4d54bcca3",
+      "implementation_url": "https://github.com/LUMIA-Group/Depth-Attention/tree/9d7496963c780ab8c15cf03f7b8424d4d54bcca3",
+      "adaptation": "Fixed completed anchors at zero-based multiples of eight and current layer once; current Q scores historical K, historical already-mixed V is reused"
+    },
+    {
+      "key": "sat",
+      "version": "2605.03953v1",
+      "url": "https://arxiv.org/html/2605.03953v1",
+      "implementation_commit": "b001648a5c2190012094aeb260daff9c6efcd651",
+      "implementation_url": "https://github.com/SkyeGunasekaran/SATFormer/blob/b001648a5c2190012094aeb260daff9c6efcd651/models/satformer/attn_satformer.py",
+      "inspection": "ValueResidualMixing: V + alpha(h) V1; default ReLU gate per token and KV head. Literature only."
+    },
+    {
+      "key": "rdattnres",
+      "version": "2608.01075v1",
+      "url": "https://arxiv.org/html/2608.01075v1",
+      "implementation_commit": null,
+      "implementation_status": "No official code identity established from consulted paper; equations only, no experimental adaptation."
+    },
+    {
+      "key": "msar",
+      "version": "2610.13630v1",
+      "url": "https://arxiv.org/html/2610.13630v1",
+      "implementation_commit": null,
+      "implementation_status": "No official code identity established from consulted paper; literature-only comparison."
+    },
+    {
+      "key": "yang2026more",
+      "version": "2607.16254v1",
+      "url": "https://arxiv.org/html/2607.16254v1",
+      "implementation": "SD1 is an independent local adaptation to negative next-token CE and actual four-stream FFN destinations; original retrieval-margin setting differs."
+    },
+    {
+      "key": "lora",
+      "version": "2106.09685",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "implementation": "Rank-16 branches trained from scratch with shared trainable main matrices."
+    },
+    {
+      "key": "mhcstudy",
+      "version": "2609.05309v1",
+      "url": "https://arxiv.org/abs/2609.05309v1",
+      "implementation": "Context for geometry only; distinct model and feature locations."
+    }
+  ]
+}

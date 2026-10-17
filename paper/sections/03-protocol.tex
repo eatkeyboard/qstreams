@@ -1,0 +1,35 @@
+\section{Experimental protocol and evidence sources}
+\label{sec:protocol}
+\subsection{AT1: paired training under a common recipe}
+AT1 comprises 54 conditions with seeds 1001, 2002, and 3003. Its 162 runs were executed as 99 initial runs, a 45-run extension, and 18 main-read host runs. The completed host matrix crosses two attention reads, three output forms, and two FFN down choices, with matched merged reads, readout variants, and reference architectures providing further controls. Extensions followed earlier observations; the complete suite is an exploratory study. Every condition remains in Appendix~\ref{app:matrix}.
+
+All models have 16 layers, width 256, four attention heads, context 1,024, and tied embeddings with a 32,000-token vocabulary. They use the same frozen FineWeb-Edu~\citep{finewebedu} sample-10BT data and Mistral-7B-v0.1~\citep{mistral7b} tokenizer identities. The shared decoder has RoPE, RMSNorm, a two-matrix tanh-approximate GELU FFN, bias-free main linear maps, and no dropout, query/key normalization, or SwiGLU. Host-specific controller normalization is retained. Reference architectures are adapted to this common recipe; their original large-model experiments establish context rather than directly comparable scores.
+
+Each model trains from scratch for 9,155 updates, or 299,991,040 targets, at effective batch $32\times1,024$. AdamW uses $(\beta_1,\beta_2)=(0.9,0.95)$, $\epsilon=10^{-8}$, matrix weight decay 0.1, and global clipping at 1. The learning rate warms up for 458 updates to $10^{-3}$ and decays by a cosine schedule to $10^{-4}$. Execution uses eager BF16 main operations with FP32 parameters, gradients, residual/normalization computation, and output head; microbatch is 32 and prefetch is disabled. Compatible variants share initial values and data order by seed. All shared matrices and low-rank factors train from scratch.
+
+Eleven fixed-prefix development evaluations and four diagnostic checkpoints (updates 0, 916, 4,578, and 9,155) describe training progress. Final development scores use eager batch-1 full sequences with an FP32 head: 8,388,608 targets in 8,192 windows. The original audit labels and batch-specific scoring decisions accompany these scores. Costs below are the recorded training wall times, including validation, saving, and diagnostics.
+
+\subsection{T1: independent text evaluation of every frozen model}
+After completing exploration, we fixed all 162 final models and evaluated every one on a newly constructed test set. T1 contains 8,388,608 targets (8,192 windows of 1,024 targets), using the same corpus/tokenizer versions and a new deterministic sampling namespace. The full sweep therefore measures 1,358,954,496 model--targets. No architecture is omitted on the basis of its development score or original finite numerical-failure label.
+
+Data construction first excludes 2,683,291 normalized whole-document hashes from the historical train, development, old test, and F1 holdout indexes. It scans 7,764 documents, excludes 161, and retains 7,603; the accepted normalized-document overlap check is zero. An independent CPU process checks the complete exclusion join and token/index identities before scoring begins. This construction gives new text under the same data distribution, with exact normalized-document separation. Its deduplication scope is discussed alongside external validity in Section~\ref{sec:discussion}.
+
+All 162 models first reproduce their saved development-window 0--7 forward scores and pass the new repeatability, causality, state/RNG, backend, and resource checks. The largest observed CE reproduction difference is $1.64\times10^{-8}$. Only then is the test endpoint opened. Scoring uses the original eager complete-sequence, batch-1 path, without optimizer updates or cached autoregressive decoding. This is independent text evaluation after an exploratory architecture study, rather than a retroactive preregistration of the architecture choices.
+
+Test CE is the primary architectural endpoint throughout this version. Development results remain visible to show the research trajectory and the consistency of the comparisons. The same final parameters are evaluated on both sets. Selection history, seed pairing, and the distinction between training and scoring qualification are consequently explicit parts of the interpretation.
+
+\subsection{Effects, replication, and preserved comparisons}
+For host $h$, seed $s$, and configurations $a,b$, we use
+\begin{equation}
+\Delta_{h,s}(a,b)=\CE_{h,s,a}-\CE_{h,s,b}.
+\end{equation}
+Negative differences favor the first configuration. Means and sample standard deviations summarize the three paired seed differences; every seed point is shown in the main effect figures. The seed is the replication unit. More evaluation windows refine a model's score without increasing the number of independently trained solutions.
+
+We retain all 279 named comparisons from the original analysis, including conditional effects, interactions, and repeated names for the same algebraic quantity. Each is recomputed on test using its original weights and direction. These are descriptive summaries without newly selected significance tests. The final matrix includes both matched-capacity comparisons and treatments that add parameters; the latter are reported with their parameter increments and measured costs. Appendix~\ref{app:contrasts} and the machine-readable supplement preserve the full definitions.
+
+\subsection{Two frozen-model studies and separate F1 support}
+The read/write intervention study selects \texttt{qkv}, \texttt{merged}, and \texttt{qkv\_o} from each host and seed: 27 models. Each has an unmodified baseline plus four layer scopes crossed with raw or RMS-matched replacement. This yields 243 model--conditions, including 216 non-baseline interventions, on development windows 16--271. Scopes are layers 1--5, 6--10, 11--16, and all 16, assessed separately. Baseline and treatment use the same 256 windows within each model.
+
+SD1 instead selects joint and independent FFNs with sum and main readout, each with three seeds: 12 models. It measures FFN writes by actual destination and layer on development windows 16--47. Its 5,628 model--conditions, including 12 baselines, and native activation gradients are defined in Section~\ref{sec:sd1}. Both studies first qualify their adapters on windows 0--7, freeze model weights, and retain the original full-sequence evaluation path. Their reused development windows and restricted baselines remain separate from either 8M architectural endpoint.
+
+F1 has its own protocol: 39 models, nine width-256 32-layer conditions and four width-256 16-layer conditions, each with three seeds and 999,981,056 training targets. Its prescribed primary comparisons and independent holdout results are presented in Section~\ref{sec:cost}. F1, AT1/T1, and the two intervention studies answer different questions with their own data and statistical units; their scores are never pooled.

@@ -1,0 +1,32 @@
+\section{SD1: where FFN writes push the computation}
+\label{sec:sd1}\label{sd1:start}
+\subsection{From a residual write to a signed local effect}
+The preceding interventions show that trained models use differentiated vectors. A complementary question is where an FFN's contribution pushes the subsequent computation. We adapt the task-conditioned signed-write perspective of \citet{yang2026more}, originally studied for long-context retrieval, to next-token cross-entropy and the actual destinations of a four-stream FFN. The objective is to connect a local directional measurement with finite changes in write magnitude.
+
+Let $w_{\ell,i}$ denote the native FFN write to destination $i$ at layer $\ell$, at the residual-addition boundary after the original output cast. With the mean next-token loss $\mathcal L$, define
+\begin{equation}
+ S_{\ell,i}=-\left\langle w_{\ell,i},\nabla_{w_{\ell,i}}\mathcal L\right\rangle,
+ \qquad
+ \Delta\mathcal L(\alpha)\approx(1-\alpha)S_{\ell,i}.
+ \label{eq:signed}
+\end{equation}
+The inner product includes the token and feature entries of that write in a window. At the native point $\alpha=1$, positive $S$ predicts a loss decrease for an infinitesimal amplification. For multiple destinations changed together, the first-order prediction sums their native $S$ values. The finite intervention replaces $w$ by $\alpha w$, then recomputes all downstream operations with frozen parameters.
+
+SD1 selects joint/independent FFNs crossed with sum/main readout and three seeds, totaling 12 models. Each live layer--destination and each all-destination write is scaled by $\alpha\in\{0,0.5,0.9,1.1,1.5,2\}$, with a native baseline. Sum-read models have 481 conditions each; main-read models have 457 because the final FFN contains only the live main destination. The final-layer ``all'' alias is evaluated once. Across models this gives 5,628 conditions, 180,096 forward windows on development windows 16--47, and 384 native activation-backward windows. New qualification checks include the gain derivative and FP32 finite differences; no parameter update occurs.
+
+\subsection{Amplitude is calibrated with the downstream network}
+Broad gain changes consistently raise loss. For gains $0$, $0.5$, $1.5$, and $2$, all 1,248 layer--target--gain groups have positive three-seed mean $\Delta\CE$. The 60 negative group means occur only at $0.9$ or $1.1$, and 13 of them are negative in every seed. Figure~\ref{fig:sd1}A summarizes the all-destination responses by first averaging separate interventions over layers 1--15 within each seed. The native gain lies near the low-loss region, with sharply greater sensitivity to complete removal.
+
+This pattern supports calibration of write magnitude with the computation that follows it. Small local adjustments occasionally help, while larger changes commonly move the downstream network away from its trained operating regime. The complete gain scan makes both parts of this response visible.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{generated/sd1_overview.pdf}
+\caption{Signed FFN writes and finite responses on 32 matched development windows. A: all-destination gain responses, averaged over separate interventions at layers 1--15 within each seed; thin curves retain every seed. B: destination-specific ablations over the same layers, with seed points and sample SD. C: layerwise main and V ablations in main-read models; the inset expands layers 12--15. D: signs of native $S$ across seeds for every live layer--slot group. Layer averages summarize separate interventions, rather than simultaneous removals.}
+\label{fig:sd1}
+\end{figure}
+
+\subsection{Destination and depth shape the response}
+V-destination removal has the largest mean effect over layers 1--15 in all four backgrounds: $0.1660$, $0.1438$, $0.2244$, and $0.2945$ nats for joint/sum, joint/main, independent/sum, and independent/main. The layer profile reveals a strong first-layer contribution to these averages. In both main-read architectures, removing the main write has the largest destination effect at layers 14 and 15. The important destination therefore changes with depth and with the route by which the prediction head receives information.
+
+Native directions give a finer but less uniform picture. Among 250 live layer--slot groups, 34 have positive $S$ in every seed, 51 have negative $S$ in every seed, and 165 have mixed signs or include zero. A native derivative is a local property of a particular trained solution; a finite ablation traverses a larger part of the loss surface and alters later states. Frequent finite loss increases can therefore coexist with variable native signs. Appendix~\ref{app:sd1} retains the complete responses, signs, and joint effects.
+\label{sd1:end}

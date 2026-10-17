@@ -1,0 +1,2 @@
+--extra-index-url https://download.pytorch.org/whl/cu130
+-r qstreams-v2-32-cloud-lock.txt

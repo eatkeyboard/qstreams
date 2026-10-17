@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "tests": 680,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 142.438,
+  "junit_sha256": "cfade1eef7685fe80c28fe39b9a7836a07d8473bae5970e8f2ee64434b1f3dfa",
+  "warning": "One historical tensor-to-scalar warning; assertions passed.",
+  "scope": "Unchanged scientific CPU tests executed from the exported tree. No trained model or GPU used."
+}

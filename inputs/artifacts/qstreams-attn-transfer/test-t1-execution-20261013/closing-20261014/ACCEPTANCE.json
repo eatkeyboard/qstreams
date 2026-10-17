@@ -1,0 +1,71 @@
+{
+  "status": "accepted",
+  "delivery_complete": true,
+  "version": "qstreams-at1-independent-test-t1",
+  "at": "2026-10-14T15:00:34.007508+00:00",
+  "independent_pid": 39360,
+  "checks": 494,
+  "models": 162,
+  "conditions": 54,
+  "seeds": [
+    1001,
+    2002,
+    3003
+  ],
+  "paired_comparisons": 279,
+  "targets_per_model": 8388608,
+  "test_windows": 1327104,
+  "all_model_targets": 1358954496,
+  "qualification_models_passed": 162,
+  "original_numeric_labels": {
+    "numerical_failure": 71,
+    "passed": 91
+  },
+  "cloud_results_review_pid": 895491,
+  "cloud_results_review_checks": 1327915,
+  "local_saved_result_review_pid": 59884,
+  "local_saved_result_checks": 1339563,
+  "local_report_review_pid": 48556,
+  "local_report_checks": 11696,
+  "terminal_archive_sha256": "e20ab24671ded4f61b0d7db6d94b6efeac08718d25d69ae4133c3b14062972ec",
+  "new_evidence_members": 1309,
+  "reused_startup_members": 23,
+  "supplement_sha256": "fc1c30596ee0f89284d9cdb2544002fe3cd29f8a2055763a778544dd5138e722",
+  "supplement_bytes": 1611700,
+  "supplement_members": 52,
+  "supplement_first_sha_pid": 45768,
+  "supplement_second_sha_pid": 39360,
+  "plan_sha256": "313b5e193f407f248e7564c8542f2ca1e958bfa9cdc69bae2b8378da82f70b34",
+  "test_manifest_sha256": "d9672a2a695fdd57c6ea67560ee07695ed28e960f626e1179a33e3077011efbb",
+  "files": {
+    "terminal-independent-review.json": "b4c33ce0e3def8dc7a075e5306efaaa39a80f6297dda22d861081ba0ec190100",
+    "report-independent-review.json": "2a5257ea4ac788984a513ca8b463e0c3a493f0f448b9f1251d1db395c9c520ac",
+    "visual-review.json": "848924eb7a6c3470c8f89b3ef24a716a9d5c49fe9a72ce79bcf8e22787e8806e",
+    "final-inspection.json": "af95569d6e0b5eb47618a2c458a08d832fea4e241538aab02c21f7c3968af01b",
+    "provenance.json": "65056ceaf27a42c5d1e2521858456a036d01a99b575b1544d164a7aabd516308",
+    "closing-manifest.json": "f4ce064eb7c660934569a8346566effc288562e1e63e23b911ea8a2f67d7182b",
+    "closing-package.json": "a7a0f0c71f4cc01a9be1d13000c4a57b9067e3d89e867547a4022d80bdc41aaf",
+    "report/index.html": "284cf824348300e361faae1da488d7841368b9dcc16ac70fa90a89b8d68927d4",
+    "report/RESULTS.md": "bf6c587bebd71970ae9155567de54e989593698100c4b6a3f4e6ce0f3fca56e9",
+    "report/analysis.json": "936670570a5daa40fab63f8971f72f0bedc1334815ddbfc333c112413e4fea81"
+  },
+  "budget": {
+    "cap_hours": 36,
+    "original_start": "2026-10-13T07:20:15.075254+00:00",
+    "acceptance_elapsed_hours": 31.67192562611111,
+    "remaining_hours_at_acceptance": 4.328074373888889,
+    "clock_closed_or_reset": false,
+    "final_cloud_sample": "2026-10-14T14:58:00.288405+00:00"
+  },
+  "cloud_delivery_false_is_completed_local_boundary": true,
+  "all_authorized_T1_work_complete": true,
+  "original_science_acceptances_and_frozen_v2_preserved": true,
+  "no_model_or_token_transfer_or_backup_in_closing": true,
+  "new_training_or_automation_or_publication_or_shutdown": false,
+  "limits": [
+    "Exact normalized-document isolation; not semantic/near-duplicate exclusion",
+    "Three training seeds; sample SD; correlated279 contrasts; no new significance selection",
+    "Old91/71 labels and SA1/SA2/SA3 remain; new T1 forward reproduction is not a training/cache equivalence claim",
+    "Local reviews recompute saved CE and summaries; cloud second-process data token/index/exclusion audit reused by SHA"
+  ]
+}

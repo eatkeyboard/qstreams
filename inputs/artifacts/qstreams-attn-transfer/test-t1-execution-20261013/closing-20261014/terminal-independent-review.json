@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "pid": 59884,
+  "checks": 1339563,
+  "archive_sha256": "e20ab24671ded4f61b0d7db6d94b6efeac08718d25d69ae4133c3b14062972ec",
+  "capture_pid": 45912,
+  "new_members": 1309,
+  "reused_members": 23,
+  "models": 162,
+  "conditions": 54,
+  "contrasts": 279,
+  "test_windows": 1327104,
+  "test_targets": 1358954496,
+  "cloud_review_pid": 895491,
+  "cloud_review_checks": 1327915,
+  "cloud_review_sha256": "326cac283df151ac367b78290b2eabe9609c82eaa8d46d3381f87cd9cd62274c",
+  "statistics_sha256": "27baaedb8bb5c4a35345e0a243c55d638496ac92f2ef6a13498e4c5518854378",
+  "max_qualification_ce_difference": 1.6434569261036813e-08,
+  "original_numeric_labels": {
+    "numerical_failure": 71,
+    "passed": 91
+  },
+  "score_job_hours": 22.460130138562267,
+  "score_started_at": "2026-10-13T08:05:21.536382+00:00",
+  "score_completed_at": "2026-10-14T06:32:58.435563+00:00",
+  "all_scores_after_full_qualification_and_data_admission": true,
+  "scope": "Second local archive/member SHA and saved CE/paired-seed arithmetic. Cloud second-process data token/index/exclusion join audit is reused by SHA; no local token/model bodies or activation reconstruction."
+}

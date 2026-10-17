@@ -1,0 +1,8272 @@
+{
+  "version": "qstreams-attn-transfer-r7-host-main-cpu-v1",
+  "date": "2026-10-10",
+  "status": "CPU_preparation_not_GPU_qualified_not_production_frozen",
+  "authorization": {
+    "user_request": "\u6211\u5c31\u518d\u6269\u6700\u540e\u4e00\u8f6e\uff0c\u518d\u6269\u6211\u662f\u72d7\uff0c\u628a \u53ea\u8bfb\u4e3b\u6d41\u7248\u672c \u52a0\u5230 \u4e09\u5bbf\u4e3bbase\u548c full\u7248 \u4e0a",
+    "full_definition_question": "full = MQKV + four full attention outputs + FFN down-only LoRA; six conditions x three seeds, 18 additional, 162 combined",
+    "user_confirmation": "\u662f\uff0cfull \u6307\u8fd9\u4e00\u7248",
+    "last_structural_expansion_preference": true,
+    "new_numeric_GPU_budget": null,
+    "active_supplement45_queue_changed": false
+  },
+  "lineage": {
+    "frozen_source93_sha256": "2acee91337821e276edd8babccc80b12e9f9e023a0089a1a20f9a639ee57dbdd",
+    "prior_protocol_sha256": {
+      "protocol/qstreams-attn-transfer-r1.json": "c1268749bd4b238e1e5893d59d984d996e148fb5d92edac59c38a87b812ab588",
+      "protocol/qstreams-attn-transfer-r2.json": "3794212c0ccad058b98724827242599da921ef4f0e9a8d14fae2d4c491e5f67b",
+      "protocol/qstreams-attn-transfer-r3.json": "3b0c2f4f72a2fb83c15e30ced1d03265a7c7155979fa2b8da2104c3fe5cf5528",
+      "protocol/qstreams-attn-transfer-r4.json": "99b4899564a7a1fb6643058ca4c61971bdc5cfaca3d0594a6f35a13edd726de3",
+      "protocol/qstreams-attn-transfer-r5.json": "abfbbdcfe65d338d6c2a7a82a2cd4a7229ae7b1fc6fa4423ede9cd2131638b38",
+      "protocol/qstreams-attn-transfer-r6.json": "aaa6371361aa254e61c1518cbdb7774297535daa7c52501358fe8c7b6129fda3",
+      "protocol/qstreams-attn-transfer-tc1.json": "a8b92ab7dfb5f86fc3b64f505b0ac8d40f23b4770c58e286fc82036dce908961",
+      "protocol/qstreams-v2-32.json": "8644a3a5020e75b7f0efb5e811ce4b86219e355708ebeacdb6fa2ee06811ee97"
+    },
+    "original144_identities_order_and_sources_unchanged": true,
+    "old_TC1_main_conditions_retained": true
+  },
+  "scope": {
+    "additional_conditions": 6,
+    "additional_runs": 18,
+    "combined_conditions": 54,
+    "combined_runs": 162,
+    "additional_targets": 5399838720,
+    "combined_targets": 48598548480,
+    "seeds": [
+      1001,
+      2002,
+      3003
+    ],
+    "all_new_from_scratch": true
+  },
+  "architectures": {
+    "HC_base_main": {
+      "method": {
+        "version": "qstreams-attn-transfer-r7-host-main-cpu-v1",
+        "family": "HC",
+        "attention_mode": "base_main",
+        "qkv_slots": null,
+        "merged_read": null,
+        "output_projections": 1,
+        "effective_output_maps": 1,
+        "low_rank_branch_count": 0,
+        "output_parameterization": "shared",
+        "lora_rank": null,
+        "lora_alpha": null,
+        "shared_output_trainable": true,
+        "ffn_parameterization": "host_single_ffn",
+        "ffn_lora_rank": null,
+        "ffn_lora_alpha": null,
+        "ffn_low_rank_branch_count": 0,
+        "ffn_lora_target": null,
+        "ffn_read": "one_host_read_and_norm_shared_by_all_four_outputs",
+        "shared_ffn_trainable": true,
+        "post_write": "host_unchanged_except_terminal_dead_outputs_removed",
+        "final_read": "stream_zero_then_final_norm",
+        "initialization_namespace": "qstreams-v2.0",
+        "production_training_ready": false,
+        "mode": "base_main",
+        "parent_mode": "base",
+        "terminal_pruning": {
+          "last_ffn_only": true,
+          "attention_side_outputs_retained": false,
+          "ffn_output_slots": [
+            0
+          ],
+          "controller_output_slots": [
+            0
+          ],
+          "mhc_all_residual_logits_and_20_iterations_retained": false,
+          "physical_removed_parameters": 783,
+          "initializer": "exact_parent_slices_no_resampling_or_scaling",
+          "old_sum_or_untrimmed_checkpoint_accepted": false,
+          "GPU_equivalence_pending": true
+        },
+        "ffn_low_rank_branch_count_by_layer": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "main_stream_is_fixed_slot_not_semantic_guarantee": true,
+        "parameters": 20848945
+      },
+      "parameters": 20848945,
+      "removed_parameters": 783,
+      "sum_reference": "HC_base",
+      "parameter_shapes": {
+        "embedding.weight": [
+          32000,
+          256
+        ],
+        "layers.0.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.0.output.weight": [
+          256,
+          256
+        ],
+        "layers.0.attention_norm.weight": [
+          256
+        ],
+        "layers.0.ffn_norm.weight": [
+          256
+        ],
+        "layers.0.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.0.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.0.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.0.controllers.0.static_beta": [
+          4
+        ],
+        "layers.0.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.0.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.0.controllers.0.alpha_scale": [],
+        "layers.0.controllers.0.beta_scale": [],
+        "layers.0.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.0.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.0.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.0.controllers.1.static_beta": [
+          4
+        ],
+        "layers.0.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.0.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.0.controllers.1.alpha_scale": [],
+        "layers.0.controllers.1.beta_scale": [],
+        "layers.0.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.0.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.1.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.1.output.weight": [
+          256,
+          256
+        ],
+        "layers.1.attention_norm.weight": [
+          256
+        ],
+        "layers.1.ffn_norm.weight": [
+          256
+        ],
+        "layers.1.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.1.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.1.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.1.controllers.0.static_beta": [
+          4
+        ],
+        "layers.1.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.1.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.1.controllers.0.alpha_scale": [],
+        "layers.1.controllers.0.beta_scale": [],
+        "layers.1.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.1.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.1.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.1.controllers.1.static_beta": [
+          4
+        ],
+        "layers.1.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.1.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.1.controllers.1.alpha_scale": [],
+        "layers.1.controllers.1.beta_scale": [],
+        "layers.1.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.1.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.2.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.2.output.weight": [
+          256,
+          256
+        ],
+        "layers.2.attention_norm.weight": [
+          256
+        ],
+        "layers.2.ffn_norm.weight": [
+          256
+        ],
+        "layers.2.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.2.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.2.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.2.controllers.0.static_beta": [
+          4
+        ],
+        "layers.2.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.2.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.2.controllers.0.alpha_scale": [],
+        "layers.2.controllers.0.beta_scale": [],
+        "layers.2.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.2.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.2.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.2.controllers.1.static_beta": [
+          4
+        ],
+        "layers.2.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.2.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.2.controllers.1.alpha_scale": [],
+        "layers.2.controllers.1.beta_scale": [],
+        "layers.2.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.2.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.3.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.3.output.weight": [
+          256,
+          256
+        ],
+        "layers.3.attention_norm.weight": [
+          256
+        ],
+        "layers.3.ffn_norm.weight": [
+          256
+        ],
+        "layers.3.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.3.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.3.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.3.controllers.0.static_beta": [
+          4
+        ],
+        "layers.3.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.3.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.3.controllers.0.alpha_scale": [],
+        "layers.3.controllers.0.beta_scale": [],
+        "layers.3.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.3.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.3.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.3.controllers.1.static_beta": [
+          4
+        ],
+        "layers.3.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.3.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.3.controllers.1.alpha_scale": [],
+        "layers.3.controllers.1.beta_scale": [],
+        "layers.3.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.3.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.4.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.4.output.weight": [
+          256,
+          256
+        ],
+        "layers.4.attention_norm.weight": [
+          256
+        ],
+        "layers.4.ffn_norm.weight": [
+          256
+        ],
+        "layers.4.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.4.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.4.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.4.controllers.0.static_beta": [
+          4
+        ],
+        "layers.4.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.4.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.4.controllers.0.alpha_scale": [],
+        "layers.4.controllers.0.beta_scale": [],
+        "layers.4.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.4.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.4.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.4.controllers.1.static_beta": [
+          4
+        ],
+        "layers.4.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.4.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.4.controllers.1.alpha_scale": [],
+        "layers.4.controllers.1.beta_scale": [],
+        "layers.4.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.4.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.5.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.5.output.weight": [
+          256,
+          256
+        ],
+        "layers.5.attention_norm.weight": [
+          256
+        ],
+        "layers.5.ffn_norm.weight": [
+          256
+        ],
+        "layers.5.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.5.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.5.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.5.controllers.0.static_beta": [
+          4
+        ],
+        "layers.5.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.5.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.5.controllers.0.alpha_scale": [],
+        "layers.5.controllers.0.beta_scale": [],
+        "layers.5.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.5.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.5.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.5.controllers.1.static_beta": [
+          4
+        ],
+        "layers.5.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.5.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.5.controllers.1.alpha_scale": [],
+        "layers.5.controllers.1.beta_scale": [],
+        "layers.5.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.5.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.6.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.6.output.weight": [
+          256,
+          256
+        ],
+        "layers.6.attention_norm.weight": [
+          256
+        ],
+        "layers.6.ffn_norm.weight": [
+          256
+        ],
+        "layers.6.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.6.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.6.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.6.controllers.0.static_beta": [
+          4
+        ],
+        "layers.6.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.6.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.6.controllers.0.alpha_scale": [],
+        "layers.6.controllers.0.beta_scale": [],
+        "layers.6.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.6.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.6.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.6.controllers.1.static_beta": [
+          4
+        ],
+        "layers.6.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.6.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.6.controllers.1.alpha_scale": [],
+        "layers.6.controllers.1.beta_scale": [],
+        "layers.6.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.6.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.7.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.7.output.weight": [
+          256,
+          256
+        ],
+        "layers.7.attention_norm.weight": [
+          256
+        ],
+        "layers.7.ffn_norm.weight": [
+          256
+        ],
+        "layers.7.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.7.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.7.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.7.controllers.0.static_beta": [
+          4
+        ],
+        "layers.7.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.7.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.7.controllers.0.alpha_scale": [],
+        "layers.7.controllers.0.beta_scale": [],
+        "layers.7.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.7.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.7.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.7.controllers.1.static_beta": [
+          4
+        ],
+        "layers.7.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.7.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.7.controllers.1.alpha_scale": [],
+        "layers.7.controllers.1.beta_scale": [],
+        "layers.7.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.7.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.8.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.8.output.weight": [
+          256,
+          256
+        ],
+        "layers.8.attention_norm.weight": [
+          256
+        ],
+        "layers.8.ffn_norm.weight": [
+          256
+        ],
+        "layers.8.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.8.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.8.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.8.controllers.0.static_beta": [
+          4
+        ],
+        "layers.8.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.8.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.8.controllers.0.alpha_scale": [],
+        "layers.8.controllers.0.beta_scale": [],
+        "layers.8.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.8.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.8.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.8.controllers.1.static_beta": [
+          4
+        ],
+        "layers.8.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.8.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.8.controllers.1.alpha_scale": [],
+        "layers.8.controllers.1.beta_scale": [],
+        "layers.8.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.8.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.9.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.9.output.weight": [
+          256,
+          256
+        ],
+        "layers.9.attention_norm.weight": [
+          256
+        ],
+        "layers.9.ffn_norm.weight": [
+          256
+        ],
+        "layers.9.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.9.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.9.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.9.controllers.0.static_beta": [
+          4
+        ],
+        "layers.9.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.9.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.9.controllers.0.alpha_scale": [],
+        "layers.9.controllers.0.beta_scale": [],
+        "layers.9.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.9.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.9.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.9.controllers.1.static_beta": [
+          4
+        ],
+        "layers.9.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.9.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.9.controllers.1.alpha_scale": [],
+        "layers.9.controllers.1.beta_scale": [],
+        "layers.9.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.9.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.10.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.10.output.weight": [
+          256,
+          256
+        ],
+        "layers.10.attention_norm.weight": [
+          256
+        ],
+        "layers.10.ffn_norm.weight": [
+          256
+        ],
+        "layers.10.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.10.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.10.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.10.controllers.0.static_beta": [
+          4
+        ],
+        "layers.10.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.10.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.10.controllers.0.alpha_scale": [],
+        "layers.10.controllers.0.beta_scale": [],
+        "layers.10.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.10.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.10.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.10.controllers.1.static_beta": [
+          4
+        ],
+        "layers.10.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.10.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.10.controllers.1.alpha_scale": [],
+        "layers.10.controllers.1.beta_scale": [],
+        "layers.10.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.10.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.11.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.11.output.weight": [
+          256,
+          256
+        ],
+        "layers.11.attention_norm.weight": [
+          256
+        ],
+        "layers.11.ffn_norm.weight": [
+          256
+        ],
+        "layers.11.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.11.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.11.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.11.controllers.0.static_beta": [
+          4
+        ],
+        "layers.11.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.11.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.11.controllers.0.alpha_scale": [],
+        "layers.11.controllers.0.beta_scale": [],
+        "layers.11.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.11.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.11.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.11.controllers.1.static_beta": [
+          4
+        ],
+        "layers.11.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.11.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.11.controllers.1.alpha_scale": [],
+        "layers.11.controllers.1.beta_scale": [],
+        "layers.11.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.11.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.12.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.12.output.weight": [
+          256,
+          256
+        ],
+        "layers.12.attention_norm.weight": [
+          256
+        ],
+        "layers.12.ffn_norm.weight": [
+          256
+        ],
+        "layers.12.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.12.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.12.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.12.controllers.0.static_beta": [
+          4
+        ],
+        "layers.12.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.12.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.12.controllers.0.alpha_scale": [],
+        "layers.12.controllers.0.beta_scale": [],
+        "layers.12.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.12.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.12.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.12.controllers.1.static_beta": [
+          4
+        ],
+        "layers.12.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.12.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.12.controllers.1.alpha_scale": [],
+        "layers.12.controllers.1.beta_scale": [],
+        "layers.12.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.12.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.13.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.13.output.weight": [
+          256,
+          256
+        ],
+        "layers.13.attention_norm.weight": [
+          256
+        ],
+        "layers.13.ffn_norm.weight": [
+          256
+        ],
+        "layers.13.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.13.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.13.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.13.controllers.0.static_beta": [
+          4
+        ],
+        "layers.13.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.13.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.13.controllers.0.alpha_scale": [],
+        "layers.13.controllers.0.beta_scale": [],
+        "layers.13.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.13.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.13.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.13.controllers.1.static_beta": [
+          4
+        ],
+        "layers.13.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.13.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.13.controllers.1.alpha_scale": [],
+        "layers.13.controllers.1.beta_scale": [],
+        "layers.13.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.13.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.14.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.14.output.weight": [
+          256,
+          256
+        ],
+        "layers.14.attention_norm.weight": [
+          256
+        ],
+        "layers.14.ffn_norm.weight": [
+          256
+        ],
+        "layers.14.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.14.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.14.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.14.controllers.0.static_beta": [
+          4
+        ],
+        "layers.14.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.14.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.14.controllers.0.alpha_scale": [],
+        "layers.14.controllers.0.beta_scale": [],
+        "layers.14.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.14.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.14.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.14.controllers.1.static_beta": [
+          4
+        ],
+        "layers.14.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.14.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.14.controllers.1.alpha_scale": [],
+        "layers.14.controllers.1.beta_scale": [],
+        "layers.14.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.14.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.15.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.15.output.weight": [
+          256,
+          256
+        ],
+        "layers.15.attention_norm.weight": [
+          256
+        ],
+        "layers.15.ffn_norm.weight": [
+          256
+        ],
+        "layers.15.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.15.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.15.controllers.0.static_alpha": [
+          4,
+          5
+        ],
+        "layers.15.controllers.0.static_beta": [
+          4
+        ],
+        "layers.15.controllers.0.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.15.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.15.controllers.0.alpha_scale": [],
+        "layers.15.controllers.0.beta_scale": [],
+        "layers.15.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.15.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.15.controllers.1.static_alpha": [
+          4,
+          2
+        ],
+        "layers.15.controllers.1.alpha_projection": [
+          256,
+          2
+        ],
+        "layers.15.controllers.1.static_beta": [
+          1
+        ],
+        "layers.15.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.15.controllers.1.alpha_scale": [],
+        "layers.15.controllers.1.beta_scale": [],
+        "layers.15.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.15.controllers.1.norm.bias": [
+          256
+        ],
+        "final_norm.weight": [
+          256
+        ]
+      }
+    },
+    "HC_qkv_o_full_ffn_lora_main": {
+      "method": {
+        "version": "qstreams-attn-transfer-r7-host-main-cpu-v1",
+        "family": "HC",
+        "attention_mode": "qkv_o_full_ffn_lora_main",
+        "qkv_slots": [
+          1,
+          2,
+          3
+        ],
+        "merged_read": null,
+        "output_projections": 4,
+        "effective_output_maps": 4,
+        "low_rank_branch_count": 0,
+        "output_parameterization": "four_independent_full",
+        "lora_rank": null,
+        "lora_alpha": null,
+        "shared_output_trainable": true,
+        "ffn_parameterization": "shared_ffn_plus_three_low_rank_down_deltas",
+        "ffn_lora_rank": 16,
+        "ffn_lora_alpha": 16,
+        "ffn_low_rank_branch_count": 3,
+        "ffn_lora_target": "down_only",
+        "ffn_read": "one_host_read_and_norm_shared_by_all_four_outputs",
+        "shared_ffn_trainable": true,
+        "post_write": "host_unchanged_except_terminal_dead_outputs_removed",
+        "final_read": "stream_zero_then_final_norm",
+        "initialization_namespace": "qstreams-v2.0",
+        "production_training_ready": false,
+        "attention_lora_present": false,
+        "mode": "qkv_o_full_ffn_lora_main",
+        "parent_mode": "qkv_o_full_ffn_lora",
+        "terminal_pruning": {
+          "last_ffn_only": true,
+          "attention_side_outputs_retained": true,
+          "ffn_output_slots": [
+            0
+          ],
+          "controller_output_slots": [
+            0
+          ],
+          "mhc_all_residual_logits_and_20_iterations_retained": false,
+          "physical_removed_parameters": 62223,
+          "initializer": "exact_parent_slices_no_resampling_or_scaling",
+          "old_sum_or_untrimmed_checkpoint_accepted": false,
+          "GPU_equivalence_pending": true
+        },
+        "ffn_low_rank_branch_count_by_layer": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0
+        ],
+        "main_stream_is_fixed_slot_not_semantic_guarantee": true,
+        "parameters": 24912113
+      },
+      "parameters": 24912113,
+      "removed_parameters": 62223,
+      "sum_reference": "HC_qkv_o_full_ffn_lora",
+      "parameter_shapes": {
+        "embedding.weight": [
+          32000,
+          256
+        ],
+        "layers.0.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.0.output.weight": [
+          256,
+          256
+        ],
+        "layers.0.attention_norm.weight": [
+          256
+        ],
+        "layers.0.ffn_norm.weight": [
+          256
+        ],
+        "layers.0.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.0.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.0.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.0.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.0.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.0.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.0.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.0.controllers.0.alpha_scale": [],
+        "layers.0.controllers.0.static_beta": [
+          4
+        ],
+        "layers.0.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.0.controllers.0.beta_scale": [],
+        "layers.0.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.0.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.0.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.0.controllers.1.static_beta": [
+          4
+        ],
+        "layers.0.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.0.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.0.controllers.1.alpha_scale": [],
+        "layers.0.controllers.1.beta_scale": [],
+        "layers.0.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.0.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.0.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.0.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.0.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.0.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.0.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.0.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.1.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.1.output.weight": [
+          256,
+          256
+        ],
+        "layers.1.attention_norm.weight": [
+          256
+        ],
+        "layers.1.ffn_norm.weight": [
+          256
+        ],
+        "layers.1.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.1.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.1.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.1.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.1.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.1.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.1.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.1.controllers.0.alpha_scale": [],
+        "layers.1.controllers.0.static_beta": [
+          4
+        ],
+        "layers.1.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.1.controllers.0.beta_scale": [],
+        "layers.1.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.1.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.1.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.1.controllers.1.static_beta": [
+          4
+        ],
+        "layers.1.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.1.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.1.controllers.1.alpha_scale": [],
+        "layers.1.controllers.1.beta_scale": [],
+        "layers.1.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.1.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.1.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.1.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.1.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.1.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.1.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.1.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.2.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.2.output.weight": [
+          256,
+          256
+        ],
+        "layers.2.attention_norm.weight": [
+          256
+        ],
+        "layers.2.ffn_norm.weight": [
+          256
+        ],
+        "layers.2.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.2.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.2.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.2.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.2.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.2.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.2.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.2.controllers.0.alpha_scale": [],
+        "layers.2.controllers.0.static_beta": [
+          4
+        ],
+        "layers.2.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.2.controllers.0.beta_scale": [],
+        "layers.2.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.2.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.2.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.2.controllers.1.static_beta": [
+          4
+        ],
+        "layers.2.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.2.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.2.controllers.1.alpha_scale": [],
+        "layers.2.controllers.1.beta_scale": [],
+        "layers.2.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.2.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.2.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.2.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.2.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.2.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.2.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.2.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.3.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.3.output.weight": [
+          256,
+          256
+        ],
+        "layers.3.attention_norm.weight": [
+          256
+        ],
+        "layers.3.ffn_norm.weight": [
+          256
+        ],
+        "layers.3.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.3.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.3.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.3.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.3.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.3.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.3.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.3.controllers.0.alpha_scale": [],
+        "layers.3.controllers.0.static_beta": [
+          4
+        ],
+        "layers.3.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.3.controllers.0.beta_scale": [],
+        "layers.3.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.3.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.3.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.3.controllers.1.static_beta": [
+          4
+        ],
+        "layers.3.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.3.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.3.controllers.1.alpha_scale": [],
+        "layers.3.controllers.1.beta_scale": [],
+        "layers.3.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.3.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.3.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.3.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.3.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.3.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.3.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.3.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.4.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.4.output.weight": [
+          256,
+          256
+        ],
+        "layers.4.attention_norm.weight": [
+          256
+        ],
+        "layers.4.ffn_norm.weight": [
+          256
+        ],
+        "layers.4.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.4.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.4.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.4.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.4.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.4.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.4.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.4.controllers.0.alpha_scale": [],
+        "layers.4.controllers.0.static_beta": [
+          4
+        ],
+        "layers.4.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.4.controllers.0.beta_scale": [],
+        "layers.4.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.4.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.4.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.4.controllers.1.static_beta": [
+          4
+        ],
+        "layers.4.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.4.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.4.controllers.1.alpha_scale": [],
+        "layers.4.controllers.1.beta_scale": [],
+        "layers.4.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.4.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.4.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.4.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.4.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.4.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.4.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.4.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.5.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.5.output.weight": [
+          256,
+          256
+        ],
+        "layers.5.attention_norm.weight": [
+          256
+        ],
+        "layers.5.ffn_norm.weight": [
+          256
+        ],
+        "layers.5.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.5.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.5.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.5.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.5.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.5.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.5.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.5.controllers.0.alpha_scale": [],
+        "layers.5.controllers.0.static_beta": [
+          4
+        ],
+        "layers.5.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.5.controllers.0.beta_scale": [],
+        "layers.5.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.5.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.5.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.5.controllers.1.static_beta": [
+          4
+        ],
+        "layers.5.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.5.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.5.controllers.1.alpha_scale": [],
+        "layers.5.controllers.1.beta_scale": [],
+        "layers.5.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.5.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.5.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.5.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.5.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.5.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.5.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.5.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.6.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.6.output.weight": [
+          256,
+          256
+        ],
+        "layers.6.attention_norm.weight": [
+          256
+        ],
+        "layers.6.ffn_norm.weight": [
+          256
+        ],
+        "layers.6.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.6.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.6.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.6.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.6.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.6.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.6.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.6.controllers.0.alpha_scale": [],
+        "layers.6.controllers.0.static_beta": [
+          4
+        ],
+        "layers.6.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.6.controllers.0.beta_scale": [],
+        "layers.6.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.6.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.6.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.6.controllers.1.static_beta": [
+          4
+        ],
+        "layers.6.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.6.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.6.controllers.1.alpha_scale": [],
+        "layers.6.controllers.1.beta_scale": [],
+        "layers.6.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.6.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.6.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.6.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.6.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.6.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.6.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.6.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.7.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.7.output.weight": [
+          256,
+          256
+        ],
+        "layers.7.attention_norm.weight": [
+          256
+        ],
+        "layers.7.ffn_norm.weight": [
+          256
+        ],
+        "layers.7.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.7.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.7.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.7.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.7.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.7.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.7.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.7.controllers.0.alpha_scale": [],
+        "layers.7.controllers.0.static_beta": [
+          4
+        ],
+        "layers.7.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.7.controllers.0.beta_scale": [],
+        "layers.7.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.7.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.7.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.7.controllers.1.static_beta": [
+          4
+        ],
+        "layers.7.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.7.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.7.controllers.1.alpha_scale": [],
+        "layers.7.controllers.1.beta_scale": [],
+        "layers.7.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.7.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.7.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.7.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.7.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.7.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.7.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.7.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.8.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.8.output.weight": [
+          256,
+          256
+        ],
+        "layers.8.attention_norm.weight": [
+          256
+        ],
+        "layers.8.ffn_norm.weight": [
+          256
+        ],
+        "layers.8.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.8.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.8.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.8.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.8.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.8.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.8.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.8.controllers.0.alpha_scale": [],
+        "layers.8.controllers.0.static_beta": [
+          4
+        ],
+        "layers.8.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.8.controllers.0.beta_scale": [],
+        "layers.8.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.8.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.8.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.8.controllers.1.static_beta": [
+          4
+        ],
+        "layers.8.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.8.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.8.controllers.1.alpha_scale": [],
+        "layers.8.controllers.1.beta_scale": [],
+        "layers.8.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.8.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.8.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.8.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.8.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.8.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.8.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.8.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.9.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.9.output.weight": [
+          256,
+          256
+        ],
+        "layers.9.attention_norm.weight": [
+          256
+        ],
+        "layers.9.ffn_norm.weight": [
+          256
+        ],
+        "layers.9.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.9.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.9.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.9.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.9.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.9.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.9.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.9.controllers.0.alpha_scale": [],
+        "layers.9.controllers.0.static_beta": [
+          4
+        ],
+        "layers.9.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.9.controllers.0.beta_scale": [],
+        "layers.9.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.9.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.9.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.9.controllers.1.static_beta": [
+          4
+        ],
+        "layers.9.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.9.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.9.controllers.1.alpha_scale": [],
+        "layers.9.controllers.1.beta_scale": [],
+        "layers.9.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.9.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.9.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.9.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.9.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.9.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.9.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.9.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.10.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.10.output.weight": [
+          256,
+          256
+        ],
+        "layers.10.attention_norm.weight": [
+          256
+        ],
+        "layers.10.ffn_norm.weight": [
+          256
+        ],
+        "layers.10.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.10.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.10.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.10.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.10.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.10.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.10.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.10.controllers.0.alpha_scale": [],
+        "layers.10.controllers.0.static_beta": [
+          4
+        ],
+        "layers.10.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.10.controllers.0.beta_scale": [],
+        "layers.10.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.10.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.10.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.10.controllers.1.static_beta": [
+          4
+        ],
+        "layers.10.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.10.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.10.controllers.1.alpha_scale": [],
+        "layers.10.controllers.1.beta_scale": [],
+        "layers.10.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.10.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.10.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.10.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.10.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.10.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.10.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.10.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.11.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.11.output.weight": [
+          256,
+          256
+        ],
+        "layers.11.attention_norm.weight": [
+          256
+        ],
+        "layers.11.ffn_norm.weight": [
+          256
+        ],
+        "layers.11.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.11.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.11.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.11.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.11.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.11.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.11.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.11.controllers.0.alpha_scale": [],
+        "layers.11.controllers.0.static_beta": [
+          4
+        ],
+        "layers.11.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.11.controllers.0.beta_scale": [],
+        "layers.11.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.11.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.11.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.11.controllers.1.static_beta": [
+          4
+        ],
+        "layers.11.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.11.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.11.controllers.1.alpha_scale": [],
+        "layers.11.controllers.1.beta_scale": [],
+        "layers.11.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.11.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.11.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.11.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.11.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.11.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.11.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.11.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.12.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.12.output.weight": [
+          256,
+          256
+        ],
+        "layers.12.attention_norm.weight": [
+          256
+        ],
+        "layers.12.ffn_norm.weight": [
+          256
+        ],
+        "layers.12.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.12.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.12.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.12.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.12.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.12.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.12.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.12.controllers.0.alpha_scale": [],
+        "layers.12.controllers.0.static_beta": [
+          4
+        ],
+        "layers.12.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.12.controllers.0.beta_scale": [],
+        "layers.12.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.12.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.12.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.12.controllers.1.static_beta": [
+          4
+        ],
+        "layers.12.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.12.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.12.controllers.1.alpha_scale": [],
+        "layers.12.controllers.1.beta_scale": [],
+        "layers.12.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.12.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.12.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.12.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.12.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.12.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.12.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.12.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.13.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.13.output.weight": [
+          256,
+          256
+        ],
+        "layers.13.attention_norm.weight": [
+          256
+        ],
+        "layers.13.ffn_norm.weight": [
+          256
+        ],
+        "layers.13.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.13.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.13.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.13.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.13.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.13.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.13.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.13.controllers.0.alpha_scale": [],
+        "layers.13.controllers.0.static_beta": [
+          4
+        ],
+        "layers.13.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.13.controllers.0.beta_scale": [],
+        "layers.13.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.13.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.13.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.13.controllers.1.static_beta": [
+          4
+        ],
+        "layers.13.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.13.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.13.controllers.1.alpha_scale": [],
+        "layers.13.controllers.1.beta_scale": [],
+        "layers.13.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.13.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.13.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.13.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.13.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.13.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.13.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.13.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.14.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.14.output.weight": [
+          256,
+          256
+        ],
+        "layers.14.attention_norm.weight": [
+          256
+        ],
+        "layers.14.ffn_norm.weight": [
+          256
+        ],
+        "layers.14.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.14.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.14.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.14.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.14.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.14.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.14.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.14.controllers.0.alpha_scale": [],
+        "layers.14.controllers.0.static_beta": [
+          4
+        ],
+        "layers.14.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.14.controllers.0.beta_scale": [],
+        "layers.14.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.14.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.14.controllers.1.static_alpha": [
+          4,
+          5
+        ],
+        "layers.14.controllers.1.static_beta": [
+          4
+        ],
+        "layers.14.controllers.1.alpha_projection": [
+          256,
+          5
+        ],
+        "layers.14.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.14.controllers.1.alpha_scale": [],
+        "layers.14.controllers.1.beta_scale": [],
+        "layers.14.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.14.controllers.1.norm.bias": [
+          256
+        ],
+        "layers.14.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.14.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.14.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.14.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.14.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.14.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.15.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.15.output.weight": [
+          256,
+          256
+        ],
+        "layers.15.attention_norm.weight": [
+          256
+        ],
+        "layers.15.ffn_norm.weight": [
+          256
+        ],
+        "layers.15.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.15.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.15.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.15.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.15.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.15.controllers.0.static_alpha": [
+          4,
+          4
+        ],
+        "layers.15.controllers.0.alpha_projection": [
+          256,
+          4
+        ],
+        "layers.15.controllers.0.alpha_scale": [],
+        "layers.15.controllers.0.static_beta": [
+          4
+        ],
+        "layers.15.controllers.0.beta_projection": [
+          256
+        ],
+        "layers.15.controllers.0.beta_scale": [],
+        "layers.15.controllers.0.norm.weight": [
+          256
+        ],
+        "layers.15.controllers.0.norm.bias": [
+          256
+        ],
+        "layers.15.controllers.1.static_alpha": [
+          4,
+          2
+        ],
+        "layers.15.controllers.1.alpha_projection": [
+          256,
+          2
+        ],
+        "layers.15.controllers.1.static_beta": [
+          1
+        ],
+        "layers.15.controllers.1.beta_projection": [
+          256
+        ],
+        "layers.15.controllers.1.alpha_scale": [],
+        "layers.15.controllers.1.beta_scale": [],
+        "layers.15.controllers.1.norm.weight": [
+          256
+        ],
+        "layers.15.controllers.1.norm.bias": [
+          256
+        ],
+        "final_norm.weight": [
+          256
+        ]
+      }
+    },
+    "MHC_base_main": {
+      "method": {
+        "version": "qstreams-attn-transfer-r7-host-main-cpu-v1",
+        "family": "MHC",
+        "attention_mode": "base_main",
+        "qkv_slots": null,
+        "merged_read": null,
+        "output_projections": 1,
+        "effective_output_maps": 1,
+        "low_rank_branch_count": 0,
+        "output_parameterization": "shared",
+        "lora_rank": null,
+        "lora_alpha": null,
+        "shared_output_trainable": true,
+        "ffn_parameterization": "host_single_ffn",
+        "ffn_lora_rank": null,
+        "ffn_lora_alpha": null,
+        "ffn_low_rank_branch_count": 0,
+        "ffn_lora_target": null,
+        "ffn_read": "one_host_read_and_norm_shared_by_all_four_outputs",
+        "shared_ffn_trainable": true,
+        "post_write": "host_unchanged_except_terminal_dead_outputs_removed",
+        "final_read": "stream_zero_then_final_norm",
+        "initialization_namespace": "qstreams-v2.0",
+        "production_training_ready": false,
+        "mode": "base_main",
+        "parent_mode": "base",
+        "terminal_pruning": {
+          "last_ffn_only": true,
+          "attention_side_outputs_retained": false,
+          "ffn_output_slots": [
+            0
+          ],
+          "controller_output_slots": [
+            0
+          ],
+          "mhc_all_residual_logits_and_20_iterations_retained": true,
+          "physical_removed_parameters": 3075,
+          "initializer": "exact_parent_slices_no_resampling_or_scaling",
+          "old_sum_or_untrimmed_checkpoint_accepted": false,
+          "GPU_equivalence_pending": true
+        },
+        "ffn_low_rank_branch_count_by_layer": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "main_stream_is_fixed_slot_not_semantic_guarantee": true,
+        "parameters": 21567581
+      },
+      "parameters": 21567581,
+      "removed_parameters": 3075,
+      "sum_reference": "MHC_base",
+      "parameter_shapes": {
+        "embedding.weight": [
+          32000,
+          256
+        ],
+        "layers.0.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.0.output.weight": [
+          256,
+          256
+        ],
+        "layers.0.attention_norm.weight": [
+          256
+        ],
+        "layers.0.ffn_norm.weight": [
+          256
+        ],
+        "layers.0.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.0.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.0.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.0.controllers.0.scales": [
+          3
+        ],
+        "layers.0.controllers.0.bias": [
+          24
+        ],
+        "layers.0.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.0.controllers.1.scales": [
+          3
+        ],
+        "layers.0.controllers.1.bias": [
+          24
+        ],
+        "layers.1.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.1.output.weight": [
+          256,
+          256
+        ],
+        "layers.1.attention_norm.weight": [
+          256
+        ],
+        "layers.1.ffn_norm.weight": [
+          256
+        ],
+        "layers.1.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.1.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.1.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.1.controllers.0.scales": [
+          3
+        ],
+        "layers.1.controllers.0.bias": [
+          24
+        ],
+        "layers.1.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.1.controllers.1.scales": [
+          3
+        ],
+        "layers.1.controllers.1.bias": [
+          24
+        ],
+        "layers.2.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.2.output.weight": [
+          256,
+          256
+        ],
+        "layers.2.attention_norm.weight": [
+          256
+        ],
+        "layers.2.ffn_norm.weight": [
+          256
+        ],
+        "layers.2.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.2.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.2.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.2.controllers.0.scales": [
+          3
+        ],
+        "layers.2.controllers.0.bias": [
+          24
+        ],
+        "layers.2.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.2.controllers.1.scales": [
+          3
+        ],
+        "layers.2.controllers.1.bias": [
+          24
+        ],
+        "layers.3.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.3.output.weight": [
+          256,
+          256
+        ],
+        "layers.3.attention_norm.weight": [
+          256
+        ],
+        "layers.3.ffn_norm.weight": [
+          256
+        ],
+        "layers.3.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.3.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.3.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.3.controllers.0.scales": [
+          3
+        ],
+        "layers.3.controllers.0.bias": [
+          24
+        ],
+        "layers.3.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.3.controllers.1.scales": [
+          3
+        ],
+        "layers.3.controllers.1.bias": [
+          24
+        ],
+        "layers.4.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.4.output.weight": [
+          256,
+          256
+        ],
+        "layers.4.attention_norm.weight": [
+          256
+        ],
+        "layers.4.ffn_norm.weight": [
+          256
+        ],
+        "layers.4.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.4.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.4.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.4.controllers.0.scales": [
+          3
+        ],
+        "layers.4.controllers.0.bias": [
+          24
+        ],
+        "layers.4.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.4.controllers.1.scales": [
+          3
+        ],
+        "layers.4.controllers.1.bias": [
+          24
+        ],
+        "layers.5.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.5.output.weight": [
+          256,
+          256
+        ],
+        "layers.5.attention_norm.weight": [
+          256
+        ],
+        "layers.5.ffn_norm.weight": [
+          256
+        ],
+        "layers.5.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.5.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.5.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.5.controllers.0.scales": [
+          3
+        ],
+        "layers.5.controllers.0.bias": [
+          24
+        ],
+        "layers.5.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.5.controllers.1.scales": [
+          3
+        ],
+        "layers.5.controllers.1.bias": [
+          24
+        ],
+        "layers.6.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.6.output.weight": [
+          256,
+          256
+        ],
+        "layers.6.attention_norm.weight": [
+          256
+        ],
+        "layers.6.ffn_norm.weight": [
+          256
+        ],
+        "layers.6.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.6.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.6.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.6.controllers.0.scales": [
+          3
+        ],
+        "layers.6.controllers.0.bias": [
+          24
+        ],
+        "layers.6.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.6.controllers.1.scales": [
+          3
+        ],
+        "layers.6.controllers.1.bias": [
+          24
+        ],
+        "layers.7.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.7.output.weight": [
+          256,
+          256
+        ],
+        "layers.7.attention_norm.weight": [
+          256
+        ],
+        "layers.7.ffn_norm.weight": [
+          256
+        ],
+        "layers.7.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.7.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.7.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.7.controllers.0.scales": [
+          3
+        ],
+        "layers.7.controllers.0.bias": [
+          24
+        ],
+        "layers.7.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.7.controllers.1.scales": [
+          3
+        ],
+        "layers.7.controllers.1.bias": [
+          24
+        ],
+        "layers.8.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.8.output.weight": [
+          256,
+          256
+        ],
+        "layers.8.attention_norm.weight": [
+          256
+        ],
+        "layers.8.ffn_norm.weight": [
+          256
+        ],
+        "layers.8.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.8.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.8.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.8.controllers.0.scales": [
+          3
+        ],
+        "layers.8.controllers.0.bias": [
+          24
+        ],
+        "layers.8.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.8.controllers.1.scales": [
+          3
+        ],
+        "layers.8.controllers.1.bias": [
+          24
+        ],
+        "layers.9.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.9.output.weight": [
+          256,
+          256
+        ],
+        "layers.9.attention_norm.weight": [
+          256
+        ],
+        "layers.9.ffn_norm.weight": [
+          256
+        ],
+        "layers.9.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.9.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.9.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.9.controllers.0.scales": [
+          3
+        ],
+        "layers.9.controllers.0.bias": [
+          24
+        ],
+        "layers.9.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.9.controllers.1.scales": [
+          3
+        ],
+        "layers.9.controllers.1.bias": [
+          24
+        ],
+        "layers.10.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.10.output.weight": [
+          256,
+          256
+        ],
+        "layers.10.attention_norm.weight": [
+          256
+        ],
+        "layers.10.ffn_norm.weight": [
+          256
+        ],
+        "layers.10.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.10.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.10.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.10.controllers.0.scales": [
+          3
+        ],
+        "layers.10.controllers.0.bias": [
+          24
+        ],
+        "layers.10.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.10.controllers.1.scales": [
+          3
+        ],
+        "layers.10.controllers.1.bias": [
+          24
+        ],
+        "layers.11.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.11.output.weight": [
+          256,
+          256
+        ],
+        "layers.11.attention_norm.weight": [
+          256
+        ],
+        "layers.11.ffn_norm.weight": [
+          256
+        ],
+        "layers.11.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.11.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.11.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.11.controllers.0.scales": [
+          3
+        ],
+        "layers.11.controllers.0.bias": [
+          24
+        ],
+        "layers.11.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.11.controllers.1.scales": [
+          3
+        ],
+        "layers.11.controllers.1.bias": [
+          24
+        ],
+        "layers.12.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.12.output.weight": [
+          256,
+          256
+        ],
+        "layers.12.attention_norm.weight": [
+          256
+        ],
+        "layers.12.ffn_norm.weight": [
+          256
+        ],
+        "layers.12.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.12.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.12.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.12.controllers.0.scales": [
+          3
+        ],
+        "layers.12.controllers.0.bias": [
+          24
+        ],
+        "layers.12.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.12.controllers.1.scales": [
+          3
+        ],
+        "layers.12.controllers.1.bias": [
+          24
+        ],
+        "layers.13.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.13.output.weight": [
+          256,
+          256
+        ],
+        "layers.13.attention_norm.weight": [
+          256
+        ],
+        "layers.13.ffn_norm.weight": [
+          256
+        ],
+        "layers.13.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.13.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.13.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.13.controllers.0.scales": [
+          3
+        ],
+        "layers.13.controllers.0.bias": [
+          24
+        ],
+        "layers.13.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.13.controllers.1.scales": [
+          3
+        ],
+        "layers.13.controllers.1.bias": [
+          24
+        ],
+        "layers.14.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.14.output.weight": [
+          256,
+          256
+        ],
+        "layers.14.attention_norm.weight": [
+          256
+        ],
+        "layers.14.ffn_norm.weight": [
+          256
+        ],
+        "layers.14.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.14.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.14.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.14.controllers.0.scales": [
+          3
+        ],
+        "layers.14.controllers.0.bias": [
+          24
+        ],
+        "layers.14.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.14.controllers.1.scales": [
+          3
+        ],
+        "layers.14.controllers.1.bias": [
+          24
+        ],
+        "layers.15.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.15.output.weight": [
+          256,
+          256
+        ],
+        "layers.15.attention_norm.weight": [
+          256
+        ],
+        "layers.15.ffn_norm.weight": [
+          256
+        ],
+        "layers.15.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.15.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.15.controllers.0.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.15.controllers.0.scales": [
+          3
+        ],
+        "layers.15.controllers.0.bias": [
+          24
+        ],
+        "layers.15.controllers.1.dynamic_projection": [
+          1024,
+          21
+        ],
+        "layers.15.controllers.1.bias": [
+          21
+        ],
+        "layers.15.controllers.1.scales": [
+          3
+        ],
+        "final_norm.weight": [
+          256
+        ]
+      }
+    },
+    "MHC_qkv_o_full_ffn_lora_main": {
+      "method": {
+        "version": "qstreams-attn-transfer-r7-host-main-cpu-v1",
+        "family": "MHC",
+        "attention_mode": "qkv_o_full_ffn_lora_main",
+        "qkv_slots": [
+          1,
+          2,
+          3
+        ],
+        "merged_read": null,
+        "output_projections": 4,
+        "effective_output_maps": 4,
+        "low_rank_branch_count": 0,
+        "output_parameterization": "four_independent_full",
+        "lora_rank": null,
+        "lora_alpha": null,
+        "shared_output_trainable": true,
+        "ffn_parameterization": "shared_ffn_plus_three_low_rank_down_deltas",
+        "ffn_lora_rank": 16,
+        "ffn_lora_alpha": 16,
+        "ffn_low_rank_branch_count": 3,
+        "ffn_lora_target": "down_only",
+        "ffn_read": "one_host_read_and_norm_shared_by_all_four_outputs",
+        "shared_ffn_trainable": true,
+        "post_write": "host_unchanged_except_terminal_dead_outputs_removed",
+        "final_read": "stream_zero_then_final_norm",
+        "initialization_namespace": "qstreams-v2.0",
+        "production_training_ready": false,
+        "attention_lora_present": false,
+        "mode": "qkv_o_full_ffn_lora_main",
+        "parent_mode": "qkv_o_full_ffn_lora",
+        "terminal_pruning": {
+          "last_ffn_only": true,
+          "attention_side_outputs_retained": true,
+          "ffn_output_slots": [
+            0
+          ],
+          "controller_output_slots": [
+            0
+          ],
+          "mhc_all_residual_logits_and_20_iterations_retained": true,
+          "physical_removed_parameters": 64515,
+          "initializer": "exact_parent_slices_no_resampling_or_scaling",
+          "old_sum_or_untrimmed_checkpoint_accepted": false,
+          "GPU_equivalence_pending": true
+        },
+        "ffn_low_rank_branch_count_by_layer": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0
+        ],
+        "main_stream_is_fixed_slot_not_semantic_guarantee": true,
+        "parameters": 25569293
+      },
+      "parameters": 25569293,
+      "removed_parameters": 64515,
+      "sum_reference": "MHC_qkv_o_full_ffn_lora",
+      "parameter_shapes": {
+        "embedding.weight": [
+          32000,
+          256
+        ],
+        "layers.0.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.0.output.weight": [
+          256,
+          256
+        ],
+        "layers.0.attention_norm.weight": [
+          256
+        ],
+        "layers.0.ffn_norm.weight": [
+          256
+        ],
+        "layers.0.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.0.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.0.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.0.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.0.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.0.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.0.controllers.0.bias": [
+          20
+        ],
+        "layers.0.controllers.0.scales": [
+          2
+        ],
+        "layers.0.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.0.controllers.1.scales": [
+          3
+        ],
+        "layers.0.controllers.1.bias": [
+          24
+        ],
+        "layers.0.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.0.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.0.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.0.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.0.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.0.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.1.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.1.output.weight": [
+          256,
+          256
+        ],
+        "layers.1.attention_norm.weight": [
+          256
+        ],
+        "layers.1.ffn_norm.weight": [
+          256
+        ],
+        "layers.1.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.1.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.1.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.1.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.1.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.1.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.1.controllers.0.bias": [
+          20
+        ],
+        "layers.1.controllers.0.scales": [
+          2
+        ],
+        "layers.1.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.1.controllers.1.scales": [
+          3
+        ],
+        "layers.1.controllers.1.bias": [
+          24
+        ],
+        "layers.1.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.1.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.1.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.1.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.1.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.1.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.2.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.2.output.weight": [
+          256,
+          256
+        ],
+        "layers.2.attention_norm.weight": [
+          256
+        ],
+        "layers.2.ffn_norm.weight": [
+          256
+        ],
+        "layers.2.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.2.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.2.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.2.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.2.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.2.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.2.controllers.0.bias": [
+          20
+        ],
+        "layers.2.controllers.0.scales": [
+          2
+        ],
+        "layers.2.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.2.controllers.1.scales": [
+          3
+        ],
+        "layers.2.controllers.1.bias": [
+          24
+        ],
+        "layers.2.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.2.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.2.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.2.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.2.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.2.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.3.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.3.output.weight": [
+          256,
+          256
+        ],
+        "layers.3.attention_norm.weight": [
+          256
+        ],
+        "layers.3.ffn_norm.weight": [
+          256
+        ],
+        "layers.3.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.3.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.3.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.3.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.3.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.3.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.3.controllers.0.bias": [
+          20
+        ],
+        "layers.3.controllers.0.scales": [
+          2
+        ],
+        "layers.3.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.3.controllers.1.scales": [
+          3
+        ],
+        "layers.3.controllers.1.bias": [
+          24
+        ],
+        "layers.3.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.3.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.3.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.3.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.3.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.3.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.4.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.4.output.weight": [
+          256,
+          256
+        ],
+        "layers.4.attention_norm.weight": [
+          256
+        ],
+        "layers.4.ffn_norm.weight": [
+          256
+        ],
+        "layers.4.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.4.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.4.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.4.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.4.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.4.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.4.controllers.0.bias": [
+          20
+        ],
+        "layers.4.controllers.0.scales": [
+          2
+        ],
+        "layers.4.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.4.controllers.1.scales": [
+          3
+        ],
+        "layers.4.controllers.1.bias": [
+          24
+        ],
+        "layers.4.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.4.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.4.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.4.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.4.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.4.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.5.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.5.output.weight": [
+          256,
+          256
+        ],
+        "layers.5.attention_norm.weight": [
+          256
+        ],
+        "layers.5.ffn_norm.weight": [
+          256
+        ],
+        "layers.5.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.5.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.5.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.5.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.5.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.5.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.5.controllers.0.bias": [
+          20
+        ],
+        "layers.5.controllers.0.scales": [
+          2
+        ],
+        "layers.5.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.5.controllers.1.scales": [
+          3
+        ],
+        "layers.5.controllers.1.bias": [
+          24
+        ],
+        "layers.5.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.5.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.5.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.5.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.5.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.5.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.6.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.6.output.weight": [
+          256,
+          256
+        ],
+        "layers.6.attention_norm.weight": [
+          256
+        ],
+        "layers.6.ffn_norm.weight": [
+          256
+        ],
+        "layers.6.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.6.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.6.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.6.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.6.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.6.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.6.controllers.0.bias": [
+          20
+        ],
+        "layers.6.controllers.0.scales": [
+          2
+        ],
+        "layers.6.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.6.controllers.1.scales": [
+          3
+        ],
+        "layers.6.controllers.1.bias": [
+          24
+        ],
+        "layers.6.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.6.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.6.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.6.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.6.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.6.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.7.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.7.output.weight": [
+          256,
+          256
+        ],
+        "layers.7.attention_norm.weight": [
+          256
+        ],
+        "layers.7.ffn_norm.weight": [
+          256
+        ],
+        "layers.7.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.7.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.7.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.7.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.7.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.7.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.7.controllers.0.bias": [
+          20
+        ],
+        "layers.7.controllers.0.scales": [
+          2
+        ],
+        "layers.7.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.7.controllers.1.scales": [
+          3
+        ],
+        "layers.7.controllers.1.bias": [
+          24
+        ],
+        "layers.7.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.7.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.7.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.7.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.7.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.7.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.8.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.8.output.weight": [
+          256,
+          256
+        ],
+        "layers.8.attention_norm.weight": [
+          256
+        ],
+        "layers.8.ffn_norm.weight": [
+          256
+        ],
+        "layers.8.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.8.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.8.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.8.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.8.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.8.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.8.controllers.0.bias": [
+          20
+        ],
+        "layers.8.controllers.0.scales": [
+          2
+        ],
+        "layers.8.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.8.controllers.1.scales": [
+          3
+        ],
+        "layers.8.controllers.1.bias": [
+          24
+        ],
+        "layers.8.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.8.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.8.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.8.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.8.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.8.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.9.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.9.output.weight": [
+          256,
+          256
+        ],
+        "layers.9.attention_norm.weight": [
+          256
+        ],
+        "layers.9.ffn_norm.weight": [
+          256
+        ],
+        "layers.9.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.9.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.9.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.9.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.9.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.9.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.9.controllers.0.bias": [
+          20
+        ],
+        "layers.9.controllers.0.scales": [
+          2
+        ],
+        "layers.9.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.9.controllers.1.scales": [
+          3
+        ],
+        "layers.9.controllers.1.bias": [
+          24
+        ],
+        "layers.9.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.9.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.9.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.9.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.9.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.9.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.10.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.10.output.weight": [
+          256,
+          256
+        ],
+        "layers.10.attention_norm.weight": [
+          256
+        ],
+        "layers.10.ffn_norm.weight": [
+          256
+        ],
+        "layers.10.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.10.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.10.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.10.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.10.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.10.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.10.controllers.0.bias": [
+          20
+        ],
+        "layers.10.controllers.0.scales": [
+          2
+        ],
+        "layers.10.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.10.controllers.1.scales": [
+          3
+        ],
+        "layers.10.controllers.1.bias": [
+          24
+        ],
+        "layers.10.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.10.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.10.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.10.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.10.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.10.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.11.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.11.output.weight": [
+          256,
+          256
+        ],
+        "layers.11.attention_norm.weight": [
+          256
+        ],
+        "layers.11.ffn_norm.weight": [
+          256
+        ],
+        "layers.11.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.11.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.11.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.11.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.11.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.11.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.11.controllers.0.bias": [
+          20
+        ],
+        "layers.11.controllers.0.scales": [
+          2
+        ],
+        "layers.11.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.11.controllers.1.scales": [
+          3
+        ],
+        "layers.11.controllers.1.bias": [
+          24
+        ],
+        "layers.11.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.11.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.11.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.11.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.11.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.11.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.12.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.12.output.weight": [
+          256,
+          256
+        ],
+        "layers.12.attention_norm.weight": [
+          256
+        ],
+        "layers.12.ffn_norm.weight": [
+          256
+        ],
+        "layers.12.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.12.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.12.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.12.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.12.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.12.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.12.controllers.0.bias": [
+          20
+        ],
+        "layers.12.controllers.0.scales": [
+          2
+        ],
+        "layers.12.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.12.controllers.1.scales": [
+          3
+        ],
+        "layers.12.controllers.1.bias": [
+          24
+        ],
+        "layers.12.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.12.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.12.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.12.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.12.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.12.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.13.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.13.output.weight": [
+          256,
+          256
+        ],
+        "layers.13.attention_norm.weight": [
+          256
+        ],
+        "layers.13.ffn_norm.weight": [
+          256
+        ],
+        "layers.13.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.13.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.13.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.13.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.13.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.13.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.13.controllers.0.bias": [
+          20
+        ],
+        "layers.13.controllers.0.scales": [
+          2
+        ],
+        "layers.13.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.13.controllers.1.scales": [
+          3
+        ],
+        "layers.13.controllers.1.bias": [
+          24
+        ],
+        "layers.13.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.13.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.13.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.13.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.13.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.13.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.14.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.14.output.weight": [
+          256,
+          256
+        ],
+        "layers.14.attention_norm.weight": [
+          256
+        ],
+        "layers.14.ffn_norm.weight": [
+          256
+        ],
+        "layers.14.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.14.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.14.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.14.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.14.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.14.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.14.controllers.0.bias": [
+          20
+        ],
+        "layers.14.controllers.0.scales": [
+          2
+        ],
+        "layers.14.controllers.1.dynamic_projection": [
+          1024,
+          24
+        ],
+        "layers.14.controllers.1.scales": [
+          3
+        ],
+        "layers.14.controllers.1.bias": [
+          24
+        ],
+        "layers.14.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.14.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.14.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.14.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.14.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.14.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.15.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.15.output.weight": [
+          256,
+          256
+        ],
+        "layers.15.attention_norm.weight": [
+          256
+        ],
+        "layers.15.ffn_norm.weight": [
+          256
+        ],
+        "layers.15.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.15.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.15.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.15.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.15.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.15.controllers.0.dynamic_projection": [
+          1024,
+          20
+        ],
+        "layers.15.controllers.0.bias": [
+          20
+        ],
+        "layers.15.controllers.0.scales": [
+          2
+        ],
+        "layers.15.controllers.1.dynamic_projection": [
+          1024,
+          21
+        ],
+        "layers.15.controllers.1.bias": [
+          21
+        ],
+        "layers.15.controllers.1.scales": [
+          3
+        ],
+        "final_norm.weight": [
+          256
+        ]
+      }
+    },
+    "GR_base_main": {
+      "method": {
+        "version": "qstreams-attn-transfer-r7-host-main-cpu-v1",
+        "family": "GR",
+        "attention_mode": "base_main",
+        "qkv_slots": null,
+        "merged_read": null,
+        "output_projections": 1,
+        "effective_output_maps": 1,
+        "low_rank_branch_count": 0,
+        "output_parameterization": "shared",
+        "lora_rank": null,
+        "lora_alpha": null,
+        "shared_output_trainable": true,
+        "ffn_parameterization": "host_single_ffn",
+        "ffn_lora_rank": null,
+        "ffn_lora_alpha": null,
+        "ffn_low_rank_branch_count": 0,
+        "ffn_lora_target": null,
+        "ffn_read": "one_host_read_and_norm_shared_by_all_four_outputs",
+        "shared_ffn_trainable": true,
+        "post_write": "host_unchanged_except_terminal_dead_outputs_removed",
+        "final_read": "stream_zero_then_final_norm",
+        "initialization_namespace": "qstreams-v2.0",
+        "production_training_ready": false,
+        "mode": "base_main",
+        "parent_mode": "base",
+        "terminal_pruning": {
+          "last_ffn_only": true,
+          "attention_side_outputs_retained": false,
+          "ffn_output_slots": [
+            0
+          ],
+          "controller_output_slots": [
+            0
+          ],
+          "mhc_all_residual_logits_and_20_iterations_retained": false,
+          "physical_removed_parameters": 3072,
+          "initializer": "exact_parent_slices_no_resampling_or_scaling",
+          "old_sum_or_untrimmed_checkpoint_accepted": false,
+          "GPU_equivalence_pending": true
+        },
+        "ffn_low_rank_branch_count_by_layer": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "main_stream_is_fixed_slot_not_semantic_guarantee": true,
+        "parameters": 23033088
+      },
+      "parameters": 23033088,
+      "removed_parameters": 3072,
+      "sum_reference": "GR_base",
+      "parameter_shapes": {
+        "embedding.weight": [
+          32000,
+          256
+        ],
+        "layers.0.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.0.output.weight": [
+          256,
+          256
+        ],
+        "layers.0.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.0.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.0.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.0.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.0.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.0.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.0.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.0.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.0.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.0.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.1.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.1.output.weight": [
+          256,
+          256
+        ],
+        "layers.1.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.1.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.1.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.1.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.1.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.1.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.1.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.1.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.1.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.1.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.2.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.2.output.weight": [
+          256,
+          256
+        ],
+        "layers.2.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.2.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.2.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.2.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.2.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.2.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.2.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.2.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.2.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.2.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.3.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.3.output.weight": [
+          256,
+          256
+        ],
+        "layers.3.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.3.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.3.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.3.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.3.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.3.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.3.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.3.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.3.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.3.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.4.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.4.output.weight": [
+          256,
+          256
+        ],
+        "layers.4.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.4.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.4.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.4.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.4.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.4.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.4.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.4.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.4.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.4.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.5.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.5.output.weight": [
+          256,
+          256
+        ],
+        "layers.5.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.5.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.5.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.5.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.5.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.5.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.5.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.5.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.5.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.5.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.6.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.6.output.weight": [
+          256,
+          256
+        ],
+        "layers.6.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.6.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.6.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.6.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.6.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.6.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.6.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.6.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.6.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.6.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.7.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.7.output.weight": [
+          256,
+          256
+        ],
+        "layers.7.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.7.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.7.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.7.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.7.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.7.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.7.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.7.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.7.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.7.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.8.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.8.output.weight": [
+          256,
+          256
+        ],
+        "layers.8.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.8.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.8.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.8.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.8.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.8.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.8.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.8.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.8.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.8.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.9.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.9.output.weight": [
+          256,
+          256
+        ],
+        "layers.9.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.9.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.9.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.9.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.9.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.9.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.9.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.9.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.9.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.9.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.10.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.10.output.weight": [
+          256,
+          256
+        ],
+        "layers.10.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.10.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.10.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.10.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.10.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.10.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.10.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.10.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.10.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.10.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.11.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.11.output.weight": [
+          256,
+          256
+        ],
+        "layers.11.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.11.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.11.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.11.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.11.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.11.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.11.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.11.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.11.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.11.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.12.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.12.output.weight": [
+          256,
+          256
+        ],
+        "layers.12.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.12.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.12.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.12.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.12.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.12.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.12.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.12.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.12.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.12.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.13.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.13.output.weight": [
+          256,
+          256
+        ],
+        "layers.13.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.13.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.13.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.13.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.13.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.13.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.13.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.13.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.13.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.13.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.14.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.14.output.weight": [
+          256,
+          256
+        ],
+        "layers.14.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.14.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.14.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.14.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.14.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.14.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.14.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.14.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.14.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.14.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.15.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.15.output.weight": [
+          256,
+          256
+        ],
+        "layers.15.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.15.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.15.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.15.controllers.0.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.15.controllers.0.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.15.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.15.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.15.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.15.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.15.controllers.1.write.weight": [
+          1,
+          1024
+        ],
+        "final_norm.weight": [
+          256
+        ]
+      }
+    },
+    "GR_qkv_o_full_ffn_lora_main": {
+      "method": {
+        "version": "qstreams-attn-transfer-r7-host-main-cpu-v1",
+        "family": "GR",
+        "attention_mode": "qkv_o_full_ffn_lora_main",
+        "qkv_slots": [
+          1,
+          2,
+          3
+        ],
+        "merged_read": null,
+        "output_projections": 4,
+        "effective_output_maps": 4,
+        "low_rank_branch_count": 0,
+        "output_parameterization": "four_independent_full",
+        "lora_rank": null,
+        "lora_alpha": null,
+        "shared_output_trainable": true,
+        "ffn_parameterization": "shared_ffn_plus_three_low_rank_down_deltas",
+        "ffn_lora_rank": 16,
+        "ffn_lora_alpha": 16,
+        "ffn_low_rank_branch_count": 3,
+        "ffn_lora_target": "down_only",
+        "ffn_read": "one_host_read_and_norm_shared_by_all_four_outputs",
+        "shared_ffn_trainable": true,
+        "post_write": "host_unchanged_except_terminal_dead_outputs_removed",
+        "final_read": "stream_zero_then_final_norm",
+        "initialization_namespace": "qstreams-v2.0",
+        "production_training_ready": false,
+        "attention_lora_present": false,
+        "mode": "qkv_o_full_ffn_lora_main",
+        "parent_mode": "qkv_o_full_ffn_lora",
+        "terminal_pruning": {
+          "last_ffn_only": true,
+          "attention_side_outputs_retained": true,
+          "ffn_output_slots": [
+            0
+          ],
+          "controller_output_slots": [
+            0
+          ],
+          "mhc_all_residual_logits_and_20_iterations_retained": false,
+          "physical_removed_parameters": 64512,
+          "initializer": "exact_parent_slices_no_resampling_or_scaling",
+          "old_sum_or_untrimmed_checkpoint_accepted": false,
+          "GPU_equivalence_pending": true
+        },
+        "ffn_low_rank_branch_count_by_layer": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0
+        ],
+        "main_stream_is_fixed_slot_not_semantic_guarantee": true,
+        "parameters": 26051840
+      },
+      "parameters": 26051840,
+      "removed_parameters": 64512,
+      "sum_reference": "GR_qkv_o_full_ffn_lora",
+      "parameter_shapes": {
+        "embedding.weight": [
+          32000,
+          256
+        ],
+        "layers.0.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.0.output.weight": [
+          256,
+          256
+        ],
+        "layers.0.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.0.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.0.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.0.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.0.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.0.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.0.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.0.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.0.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.0.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.0.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.0.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.0.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.0.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.0.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.0.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.0.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.1.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.1.output.weight": [
+          256,
+          256
+        ],
+        "layers.1.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.1.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.1.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.1.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.1.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.1.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.1.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.1.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.1.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.1.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.1.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.1.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.1.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.1.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.1.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.1.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.1.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.2.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.2.output.weight": [
+          256,
+          256
+        ],
+        "layers.2.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.2.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.2.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.2.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.2.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.2.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.2.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.2.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.2.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.2.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.2.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.2.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.2.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.2.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.2.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.2.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.2.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.3.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.3.output.weight": [
+          256,
+          256
+        ],
+        "layers.3.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.3.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.3.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.3.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.3.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.3.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.3.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.3.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.3.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.3.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.3.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.3.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.3.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.3.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.3.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.3.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.3.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.4.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.4.output.weight": [
+          256,
+          256
+        ],
+        "layers.4.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.4.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.4.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.4.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.4.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.4.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.4.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.4.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.4.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.4.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.4.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.4.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.4.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.4.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.4.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.4.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.4.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.5.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.5.output.weight": [
+          256,
+          256
+        ],
+        "layers.5.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.5.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.5.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.5.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.5.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.5.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.5.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.5.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.5.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.5.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.5.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.5.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.5.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.5.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.5.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.5.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.5.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.6.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.6.output.weight": [
+          256,
+          256
+        ],
+        "layers.6.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.6.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.6.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.6.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.6.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.6.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.6.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.6.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.6.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.6.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.6.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.6.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.6.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.6.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.6.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.6.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.6.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.7.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.7.output.weight": [
+          256,
+          256
+        ],
+        "layers.7.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.7.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.7.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.7.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.7.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.7.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.7.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.7.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.7.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.7.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.7.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.7.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.7.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.7.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.7.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.7.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.7.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.8.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.8.output.weight": [
+          256,
+          256
+        ],
+        "layers.8.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.8.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.8.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.8.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.8.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.8.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.8.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.8.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.8.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.8.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.8.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.8.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.8.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.8.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.8.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.8.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.8.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.9.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.9.output.weight": [
+          256,
+          256
+        ],
+        "layers.9.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.9.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.9.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.9.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.9.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.9.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.9.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.9.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.9.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.9.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.9.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.9.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.9.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.9.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.9.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.9.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.9.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.10.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.10.output.weight": [
+          256,
+          256
+        ],
+        "layers.10.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.10.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.10.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.10.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.10.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.10.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.10.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.10.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.10.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.10.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.10.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.10.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.10.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.10.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.10.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.10.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.10.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.11.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.11.output.weight": [
+          256,
+          256
+        ],
+        "layers.11.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.11.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.11.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.11.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.11.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.11.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.11.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.11.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.11.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.11.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.11.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.11.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.11.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.11.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.11.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.11.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.11.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.12.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.12.output.weight": [
+          256,
+          256
+        ],
+        "layers.12.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.12.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.12.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.12.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.12.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.12.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.12.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.12.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.12.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.12.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.12.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.12.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.12.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.12.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.12.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.12.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.12.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.13.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.13.output.weight": [
+          256,
+          256
+        ],
+        "layers.13.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.13.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.13.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.13.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.13.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.13.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.13.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.13.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.13.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.13.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.13.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.13.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.13.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.13.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.13.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.13.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.13.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.14.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.14.output.weight": [
+          256,
+          256
+        ],
+        "layers.14.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.14.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.14.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.14.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.14.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.14.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.14.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.14.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.14.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.14.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.14.controllers.1.write.weight": [
+          4,
+          1024
+        ],
+        "layers.14.ffn_lora.0.down_projection": [
+          16,
+          1024
+        ],
+        "layers.14.ffn_lora.0.up_projection": [
+          256,
+          16
+        ],
+        "layers.14.ffn_lora.1.down_projection": [
+          16,
+          1024
+        ],
+        "layers.14.ffn_lora.1.up_projection": [
+          256,
+          16
+        ],
+        "layers.14.ffn_lora.2.down_projection": [
+          16,
+          1024
+        ],
+        "layers.14.ffn_lora.2.up_projection": [
+          256,
+          16
+        ],
+        "layers.15.qkv.weight": [
+          768,
+          256
+        ],
+        "layers.15.output.weight": [
+          256,
+          256
+        ],
+        "layers.15.ffns.0.up.weight": [
+          1024,
+          256
+        ],
+        "layers.15.ffns.0.down.weight": [
+          256,
+          1024
+        ],
+        "layers.15.side_outputs.0.weight": [
+          256,
+          256
+        ],
+        "layers.15.side_outputs.1.weight": [
+          256,
+          256
+        ],
+        "layers.15.side_outputs.2.weight": [
+          256,
+          256
+        ],
+        "layers.15.controllers.0.norm_gain": [
+          4,
+          256
+        ],
+        "layers.15.controllers.0.write.weight": [
+          4,
+          1024
+        ],
+        "layers.15.controllers.1.norm_gain": [
+          4,
+          256
+        ],
+        "layers.15.controllers.1.read_down.weight": [
+          32,
+          1024
+        ],
+        "layers.15.controllers.1.read_up.weight": [
+          1024,
+          32
+        ],
+        "layers.15.controllers.1.write.weight": [
+          1,
+          1024
+        ],
+        "final_norm.weight": [
+          256
+        ]
+      }
+    }
+  },
+  "recipe": {
+    "model": {
+      "layers": 16,
+      "width": 256,
+      "heads": 4,
+      "context": 1024,
+      "vocab": 32000,
+      "rope_theta": 10000.0,
+      "norm_eps": 1e-06,
+      "init_std": 0.02,
+      "streams": 4,
+      "sinkhorn_iterations": 20
+    },
+    "steps": 9155,
+    "targets": 299991040,
+    "warmup_steps": 458,
+    "lr": 0.001,
+    "end_lr": 0.0001,
+    "effective_batch": 32,
+    "context": 1024,
+    "runtime_candidate": {
+      "micro_batch": 32,
+      "compiled": false,
+      "precision": "bf16",
+      "head_precision": "fp32",
+      "output_chunk": 2048,
+      "checkpoint_head": true,
+      "prefetch": 0
+    },
+    "optimizer": "original_AT1_AdamW_parameter_groups_and_schedule",
+    "clip": 1.0,
+    "matrix_weight_decay": 0.1,
+    "periodic_dev_targets": 1048576,
+    "periodic_dev_count": 11,
+    "final_dev_targets": 8388608,
+    "final_dev_batch": 1,
+    "diagnostic_steps": [
+      0,
+      916,
+      4578,
+      9155
+    ],
+    "checkpoint": "full_model_optimizer_RNG_cursor_scheduler; last_two_rolling_plus_final",
+    "data": "existing_SHA_stat_bound_AT1_train_dev_only; paired_prefix_seed_order",
+    "forbidden": [
+      "old_test",
+      "holdout",
+      "old_Qread_Qroles_S7_weights",
+      "third_body_data_hash_or_redownload"
+    ]
+  },
+  "numerical_gates": {
+    "tensor_gradient": ".12*reference_L2+2e-6*sqrt(numel)",
+    "whole_gradient_relative_L2": 0.025,
+    "logits_relative_L2": 0.01,
+    "CE_abs_mean": 0.0005,
+    "CE_mean_abs": 0.0005,
+    "cache": "full_1024_and_token_and_8x128; both_CE_aggregates",
+    "finite_numerical_failure": "retain_failure_finish_fixed_audit_inventory_block_new18_scores",
+    "hard_error": "stop_and_preserve",
+    "SA1_CE1_EA1_inherited": false,
+    "mhc_sinkhorn_iterations": 20,
+    "mhc_bias_init_or_algorithm_change": false,
+    "automatic_fallback_retry_threshold_increase": false
+  },
+  "resources": {
+    "existing_total_cap_hours": 240,
+    "new_cap_granted": false,
+    "unchanged_anchor": "2026-10-01T05:24:11.139456Z",
+    "allocated_GiB_candidate": 28,
+    "reserved_GiB_candidate": 30,
+    "exclude_wait_or_idle": false,
+    "old_F1_budget_transfer": false,
+    "new_actual_qualification_cost_and_complete_quote_required": true,
+    "instance_shutdown": "human_only"
+  },
+  "statistics": {
+    "endpoint": "uniform_final_8M_dev_CE",
+    "direction": "main_minus_sum; negative_lower_CE",
+    "contrasts": {
+      "HC_base_main_minus_sum": {
+        "HC_base_main": 1,
+        "HC_base": -1
+      },
+      "HC_qkv_o_full_ffn_lora_main_minus_sum": {
+        "HC_qkv_o_full_ffn_lora_main": 1,
+        "HC_qkv_o_full_ffn_lora": -1
+      },
+      "HC_readout_by_full_background": {
+        "HC_qkv_o_full_ffn_lora_main": 1,
+        "HC_qkv_o_full_ffn_lora": -1,
+        "HC_base_main": -1,
+        "HC_base": 1
+      },
+      "MHC_base_main_minus_sum": {
+        "MHC_base_main": 1,
+        "MHC_base": -1
+      },
+      "MHC_qkv_o_full_ffn_lora_main_minus_sum": {
+        "MHC_qkv_o_full_ffn_lora_main": 1,
+        "MHC_qkv_o_full_ffn_lora": -1
+      },
+      "MHC_readout_by_full_background": {
+        "MHC_qkv_o_full_ffn_lora_main": 1,
+        "MHC_qkv_o_full_ffn_lora": -1,
+        "MHC_base_main": -1,
+        "MHC_base": 1
+      },
+      "GR_base_main_minus_sum": {
+        "GR_base_main": 1,
+        "GR_base": -1
+      },
+      "GR_qkv_o_full_ffn_lora_main_minus_sum": {
+        "GR_qkv_o_full_ffn_lora_main": 1,
+        "GR_qkv_o_full_ffn_lora": -1
+      },
+      "GR_readout_by_full_background": {
+        "GR_qkv_o_full_ffn_lora_main": 1,
+        "GR_qkv_o_full_ffn_lora": -1,
+        "GR_base_main": -1,
+        "GR_base": 1
+      }
+    },
+    "multiple_testing": "Holm_across_new9_if_pvalues_reported",
+    "unit": "paired_training_seed_within_host; never_dev_window",
+    "report": [
+      "three_seed_values",
+      "paired_deltas",
+      "mean",
+      "sample_SD",
+      "uncertainty",
+      "parameters",
+      "time",
+      "memory",
+      "numerical_status"
+    ],
+    "sum_control_reuse": "existing_final_dev_receipt_by_SHA_with_its_original_audit_status_and_SA1_disclosure_where_applicable",
+    "new_main_scores_cannot_borrow_old_sum_audit_admission": true,
+    "limits": "exploratory_after_interim_results; not_retroactive_162_preregistration; trimmed_main_not_parameter_matched; full_is_composite_intervention"
+  },
+  "additional_order": [
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "base_main",
+      "condition": "HC_base_main"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "HC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "base_main",
+      "condition": "MHC_base_main"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "MHC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "base_main",
+      "condition": "GR_base_main"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "GR_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "GR_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "base_main",
+      "condition": "GR_base_main"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "MHC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "base_main",
+      "condition": "MHC_base_main"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "HC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "base_main",
+      "condition": "HC_base_main"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "MHC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "base_main",
+      "condition": "GR_base_main"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "GR_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "base_main",
+      "condition": "HC_base_main"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "HC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "base_main",
+      "condition": "MHC_base_main"
+    }
+  ],
+  "combined_order": [
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_lora",
+      "condition": "MHC_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_lora",
+      "condition": "MHC_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_ffn_lora",
+      "condition": "MHC_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_ffn_lora",
+      "condition": "MHC_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "ffn_lora",
+      "condition": "MHC_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "MHC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "base",
+      "condition": "GR_base"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "merged",
+      "condition": "GR_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv",
+      "condition": "GR_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o",
+      "condition": "GR_o"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_o",
+      "condition": "GR_qkv_o"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_lora",
+      "condition": "GR_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_lora",
+      "condition": "GR_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_ffn_lora",
+      "condition": "GR_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_ffn_lora",
+      "condition": "GR_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "ffn_lora",
+      "condition": "GR_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "GR_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "base",
+      "condition": "HC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "merged",
+      "condition": "HC_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv",
+      "condition": "HC_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o",
+      "condition": "HC_o"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_o",
+      "condition": "HC_qkv_o"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_lora",
+      "condition": "HC_o_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_lora",
+      "condition": "HC_qkv_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_ffn_lora",
+      "condition": "HC_o_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_ffn_lora",
+      "condition": "HC_qkv_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "ffn_lora",
+      "condition": "HC_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_ffn_only_lora",
+      "condition": "HC_qkv_ffn_only_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "base",
+      "condition": "MHC_base"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "merged",
+      "condition": "MHC_merged"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv",
+      "condition": "MHC_qkv"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o",
+      "condition": "MHC_o"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_o",
+      "condition": "MHC_qkv_o"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 1001,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 1001,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "o_full_ffn_lora",
+      "condition": "GR_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "GR_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MUDD",
+      "mode": "baseline",
+      "condition": "MUDD_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "ATTNRES_FULL",
+      "mode": "baseline",
+      "condition": "ATTNRES_FULL_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "DEPTH_ATTN",
+      "mode": "baseline",
+      "condition": "DEPTH_ATTN_baseline"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "o_full_ffn_lora",
+      "condition": "HC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "HC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "o_full_ffn_lora",
+      "condition": "MHC_o_full_ffn_lora"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora",
+      "condition": "MHC_qkv_o_full_ffn_lora"
+    },
+    {
+      "seed": 1001,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck",
+      "condition": "JOINT_FFN_qkv_o_bottleneck"
+    },
+    {
+      "seed": 2002,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck",
+      "condition": "JOINT_FFN_qkv_o_bottleneck"
+    },
+    {
+      "seed": 3003,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck",
+      "condition": "JOINT_FFN_qkv_o_bottleneck"
+    },
+    {
+      "seed": 1001,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck_main",
+      "condition": "JOINT_FFN_qkv_o_bottleneck_main"
+    },
+    {
+      "seed": 2002,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck_main",
+      "condition": "JOINT_FFN_qkv_o_bottleneck_main"
+    },
+    {
+      "seed": 3003,
+      "family": "JOINT_FFN",
+      "mode": "qkv_o_bottleneck_main",
+      "condition": "JOINT_FFN_qkv_o_bottleneck_main"
+    },
+    {
+      "seed": 1001,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent"
+    },
+    {
+      "seed": 1001,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent_main",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent_main"
+    },
+    {
+      "seed": 1001,
+      "family": "SINGLE_MATCHED",
+      "mode": "ffn_5p5d",
+      "condition": "SINGLE_MATCHED_ffn_5p5d"
+    },
+    {
+      "seed": 2002,
+      "family": "SINGLE_MATCHED",
+      "mode": "ffn_5p5d",
+      "condition": "SINGLE_MATCHED_ffn_5p5d"
+    },
+    {
+      "seed": 2002,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent_main",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent_main"
+    },
+    {
+      "seed": 2002,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent"
+    },
+    {
+      "seed": 3003,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent_main",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent_main"
+    },
+    {
+      "seed": 3003,
+      "family": "SINGLE_MATCHED",
+      "mode": "ffn_5p5d",
+      "condition": "SINGLE_MATCHED_ffn_5p5d"
+    },
+    {
+      "seed": 3003,
+      "family": "INDEPENDENT_FFN",
+      "mode": "qkv_o_independent",
+      "condition": "INDEPENDENT_FFN_qkv_o_independent"
+    },
+    {
+      "seed": 1001,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "condition": "SINGLE_STANDARD_ffn_4d"
+    },
+    {
+      "seed": 2002,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "condition": "SINGLE_STANDARD_ffn_4d"
+    },
+    {
+      "seed": 3003,
+      "family": "SINGLE_STANDARD",
+      "mode": "ffn_4d",
+      "condition": "SINGLE_STANDARD_ffn_4d"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "base_main",
+      "condition": "HC_base_main"
+    },
+    {
+      "seed": 1001,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "HC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "base_main",
+      "condition": "MHC_base_main"
+    },
+    {
+      "seed": 1001,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "MHC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "base_main",
+      "condition": "GR_base_main"
+    },
+    {
+      "seed": 1001,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "GR_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "GR_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 2002,
+      "family": "GR",
+      "mode": "base_main",
+      "condition": "GR_base_main"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "MHC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 2002,
+      "family": "MHC",
+      "mode": "base_main",
+      "condition": "MHC_base_main"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "HC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 2002,
+      "family": "HC",
+      "mode": "base_main",
+      "condition": "HC_base_main"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "MHC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "base_main",
+      "condition": "GR_base_main"
+    },
+    {
+      "seed": 3003,
+      "family": "GR",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "GR_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "base_main",
+      "condition": "HC_base_main"
+    },
+    {
+      "seed": 3003,
+      "family": "HC",
+      "mode": "qkv_o_full_ffn_lora_main",
+      "condition": "HC_qkv_o_full_ffn_lora_main"
+    },
+    {
+      "seed": 3003,
+      "family": "MHC",
+      "mode": "base_main",
+      "condition": "MHC_base_main"
+    }
+  ],
+  "execution_sequence": [
+    "finish_current45_original_delivery",
+    "confirm_queue_exit_GPU_idle_locks_free",
+    "new6_production_identity_restore_diagnostics_and_bounded_GPU_qualification_plan",
+    "bounded_GPU_resource_coverage_and_actual_qualification",
+    "complete18_quote_and_required_numeric_resource_decision",
+    "new_freeze_and_one18_queue",
+    "18_final_audits_and_all18_admission",
+    "uniform8Mdev_combined162_report",
+    "independent_CPU_and18_final_unique_backup_second_SHA",
+    "all_figures_HTML_visual_acceptance"
+  ],
+  "CPU_scope": "synthetic forward_retained_gradient_cache_opening_model_optimizer_RNG_restart_and_meta_shapes; not production_cursor_restore_or_GPU_qualification"
+}

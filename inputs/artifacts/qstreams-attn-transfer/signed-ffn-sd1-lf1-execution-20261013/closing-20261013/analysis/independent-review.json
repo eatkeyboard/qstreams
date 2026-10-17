@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "pid": 57116,
+  "checks": 133368,
+  "analysis_sha256": "17ade98e2754bb62f5c067c95cff22eb3961b70d054719093322ca2846795fe8",
+  "cloud_results_review_reused_sha256": "957ba80a131604df83ea47ddd314603e3206d3e212f2f3d64bbdaddf182500a7",
+  "no_raw_activation_or_gradient_recomputation": true,
+  "scope": "New saved norm/cosine/direction, paired gain/CE aggregates, layer averages, readout pairs, three-seed sample SD and sign census."
+}

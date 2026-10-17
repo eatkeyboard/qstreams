@@ -1,0 +1,107 @@
+"""Build the clean upload and the comprehensive source/results distribution."""
+from pathlib import Path
+import argparse, hashlib, json, os, re, shutil, zipfile
+from prepare import copy, text, write, read, sha, REPO, SOURCE
+
+def required(root):
+    found=set();pending=['main.tex']
+    while pending:
+        rel=pending.pop()
+        if rel in found:continue
+        p=root/rel
+        assert p.is_file(),rel
+        found.add(rel)
+        if p.suffix=='.tex':
+            s=p.read_text(encoding='utf-8')
+            for x in re.findall(r'\\(?:input|include)\{([^}]+)\}',s):
+                pending.append(x if Path(x).suffix else x+'.tex')
+            for x in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',s):pending.append(x)
+    found.update(['references.bib','main.bbl'])
+    return sorted(found)
+
+def makezip(path,root,files):
+    assert not path.exists(),path
+    with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9,allowZip64=True) as z:
+        for rel in files:
+            assert not Path(rel).is_absolute() and '..' not in Path(rel).parts
+            p=root/rel
+            info=zipfile.ZipInfo(rel,date_time=(2026,10,15,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
+            info.external_attr=0o644<<16
+            with p.open('rb') as i,z.open(info,'w',force_zip64=p.stat().st_size>=2**31) as o:
+                shutil.copyfileobj(i,o,8*1024*1024)
+
+def upload(out):
+    root=out/'manuscript';files=required(root)
+    assert len([p for p in files if p.endswith('.tex') and '\\documentclass' in (root/p).read_text(encoding='utf-8')])==1
+    assert all(Path(f).suffix in ['.tex','.bib','.bbl','.pdf'] for f in files)
+    assert 'main.pdf' not in files
+    zip_path=out/'qstreams-arxiv-v1-source.zip';makezip(zip_path,root,files)
+    check=out/'upload-clean-room-final';assert not check.exists();check.mkdir()
+    with zipfile.ZipFile(zip_path) as z:z.extractall(check)
+    result=dict(status='packaged',pid=os.getpid(),filename=zip_path.name,bytes=zip_path.stat().st_size,
+        sha256=sha(zip_path),main='main.tex',files={p:sha(root/p) for p in files},
+        note='Clean-room local compilation still required; arXiv server preview is separate.')
+    write(out/'verification/upload-package.json',result)
+    print(json.dumps({k:v for k,v in result.items() if k!='files'}))
+
+def distribution(out):
+    r=out/'reproducibility';m=out/'manuscript';v=out/'verification'
+    for name in ['independent-release-review.json','pdf-review.json','clean-room-review.json','visual-review.json']:
+        record=read(v/name);assert record['status']=='passed',name
+        copy(v/name,r/'verification'/name)
+    for rel in required(m)+['main.pdf']:
+        copy(m/rel,r/'paper'/rel)
+    for name in ['claims-zh.md','CHANGELOG.md']:
+        copy(SOURCE/name,r/'paper'/name)
+    # CPU release checks and packaging logic are included as archival build provenance.
+    for p in Path(__file__).parent.glob('*.py'):copy(p,r/'release-workflow'/p.name)
+    text(r/'release-workflow/README.md','''# Publication preparation history
+
+These scripts preserve how this archive was assembled from the original accepted local
+artifact tree. They retain source paths and refuse to overwrite completed outputs.
+The portable recipient-facing commands are in `tools/`, not this archival directory.
+''')
+    readme=(r/'README.md').read_text(encoding='utf-8')
+    readme=readme.replace('Compile `paper/main.tex` with `pdflatex`, BibTeX, and two more LaTeX passes, or with\nTectonic.',
+        'From `paper/`, run `pdflatex main.tex`, `bibtex main`, then `pdflatex main.tex` twice;\nrerun until references and longtable pagination stabilize. Tectonic is also supported\n(the isolated release check used two Tectonic invocations to stabilize table layout).')
+    text(r/'README.md',readme)
+    text(r/'VERIFICATION.md','''# Release validation
+
+- 680 unchanged scientific CPU tests passed from this exported tree (one recorded warning).
+- 54 exact accepted architecture builders: parameter counts, finite repeated forward and RNG checks.
+- 162 test window means (1,327,104 windows) and all 279 paired comparisons independently recomputed.
+- 243 read/write and 5,628 signed-write conditions retained; saved scalar checks passed.
+- All 16 regenerated figure PNGs match the accepted figure pixels; generated TeX tables match exactly.
+- Both historical document-exclusion SQLite indexes match the accepted SHA-256 identities.
+- New 28-page manuscript compiled from the upload ZIP alone; 14 references and all labels resolve.
+- All 28 rendered pages inspected, including the author block, tables, figures and final data notes.
+
+Machine-readable process receipts are in `verification/`. Checks use saved numerical
+records and fresh random CPU models. They are not new GPU experiments, repeated
+training, reconstructed unsaved activations, or independent human peer review.
+The local Tectonic build does not replace reviewing the PDF generated by arXiv.
+''')
+    meta=read(out/'submission-metadata.json');meta['comments']='28 pages, 16 figures; source and numerical reproduction materials prepared separately'
+    write(out/'submission-metadata.json',meta)
+    text(out/'submission-metadata.txt',
+        'Title: '+meta['title']+'\nAuthors: Jianfeng Chen\nPrimary category: cs.LG\nLicense: CC BY 4.0\nComments: '+meta['comments']+'\n\nAbstract:\n'+meta['abstract']+'\n')
+    guide=(out/'SUBMISSION_GUIDE_ZH.md').read_text(encoding='utf-8')
+    guide+='\n当前本地最终稿为28页（正文15、参考文献1、附录12），含16组图。上传包已脱离原工作区单独编译通过。\n两个历史排除索引已随复现包提供，模型权重与语料/token体未复制。\n'
+    text(out/'SUBMISSION_GUIDE_ZH.md',guide)
+    ignored={'__pycache__','.pytest_cache'}
+    files=sorted(p.relative_to(r).as_posix() for p in r.rglob('*') if p.is_file() and not ignored.intersection(p.parts) and p.suffix not in ['.pyc','.pyo'] and p.name!='MANIFEST.json')
+    manifest={rel:dict(bytes=(r/rel).stat().st_size,sha256=sha(r/rel)) for rel in files}
+    write(r/'MANIFEST.json',dict(schema='qstreams-public-source-results-v1',files=manifest,
+        code_license='Apache-2.0',content_license='CC-BY-4.0',
+        exclusions=['trained model bodies','corpus text','token shards','environments/caches','private credentials'],
+        manifest_self_excluded=True))
+    files.append('MANIFEST.json');files.sort()
+    target=out/'qstreams-reproducibility-v1.zip';makezip(target,r,files)
+    result=dict(status='packaged',pid=os.getpid(),filename=target.name,bytes=target.stat().st_size,
+        sha256=sha(target),files=len(files),uncompressed_bytes=sum((r/x).stat().st_size for x in files),
+        manifest_sha256=sha(r/'MANIFEST.json'))
+    write(v/'repro-package.json',result);print(json.dumps(result))
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['upload','distribution']);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+    (upload if a.action=='upload' else distribution)(a.out)

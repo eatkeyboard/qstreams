@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "pid": 48556,
+  "checks": 11696,
+  "builder_pid": 41768,
+  "analysis_sha256": "936670570a5daa40fab63f8971f72f0bedc1334815ddbfc333c112413e4fea81",
+  "report_sha256": "284cf824348300e361faae1da488d7841368b9dcc16ac70fa90a89b8d68927d4",
+  "markdown_sha256": "bf6c587bebd71970ae9155567de54e989593698100c4b6a3f4e6ce0f3fca56e9",
+  "figure_data_sha256": "a37bd4cce0e1bb83a01aca6dad8ea3855abdc7e7c6e186180782de9a1fc90789",
+  "claims_sha256": "f5300c51096ebfc359dfbab7c849492419559ba597bda1616ea2c6d5592e3084",
+  "models": 162,
+  "conditions": 54,
+  "contrasts": 279,
+  "rank_spearman": 0.9997712978845055,
+  "contrast_mean_sign_changes": [
+    {
+      "name": "accepted144_unchanged/original_R1_unchanged/MHC/factorial:mqkv_read*ffn_down_lora|attention_output_lora=1",
+      "dev": -2.1001572227064003e-05,
+      "test": 3.097906917585528e-05
+    },
+    {
+      "name": "accepted144_unchanged/original_R1_unchanged/MHC/ffn_lora_read_interaction_given_attention_lora",
+      "dev": -2.1001572227064003e-05,
+      "test": 3.097906917585528e-05
+    }
+  ],
+  "scope": "Saved score/provenance, seed sample SD, all original weighted contrasts, dev-test differences, ranks, timing, report tables and figure inventory. No new GPU or model/token body reads."
+}

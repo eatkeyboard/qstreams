@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying Qstreams manuscript if you use this code or these results."
+type: software
+title: "Qstreams: Role-Biased Residual Streams for Transformers"
+version: "arxiv-submission-v1"
+date-released: "2026-10-15"
+authors:
+  - family-names: Chen
+    given-names: Jianfeng
+    affiliation: Independent Researcher
+    email: gg.eat.keyboard@gmail.com
+license: Apache-2.0
+abstract: "Implementations, fixed protocols, saved measurements, and reproduction tools for role-biased residual streams."

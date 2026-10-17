@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "qstreams-research"
+version = "0.1.0"
+description = "Role-biased residual streams: research implementations and reproduction tools"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+authors = [{name="Jianfeng Chen", email="gg.eat.keyboard@gmail.com"}]
+dependencies = ["torch>=2.8", "numpy>=1.26", "scipy>=1.17", "matplotlib>=3.10"]
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+data = ["tokenizers==0.20.3", "pyarrow==24.0.0", "huggingface-hub"]
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests-public"]
+addopts = "-ra"

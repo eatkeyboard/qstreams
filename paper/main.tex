@@ -1,0 +1,46 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs,longtable,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{caption,placeins,needspace}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.78}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\rms}{\operatorname{RMS}}
+\newcommand{\norm}{\operatorname{Norm}}
+\newcommand{\attn}{\operatorname{Attention}}
+\newcommand{\gelu}{\operatorname{GELU}}
+\title{Qstreams: Role-Biased Residual Streams for Transformers}
+\author{Jianfeng Chen\\Independent Researcher\\\texttt{gg.eat.keyboard@gmail.com}}
+\date{15 October 2026}
+\hypersetup{pdftitle={Qstreams: Role-Biased Residual Streams for Transformers},pdfauthor={Jianfeng Chen}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How should a Transformer preserve information for different uses later in depth? Qstreams maintains multiple evolving residual states and gives attention explicit query, key, and value reading roles through their connections to those states. We study this role-biased organization across HC, mHC, and Gated Residual hosts, separating the effects of reading, output projections, FFNs, and prediction readout. An exploratory suite contains 54 conditions and 162 models, each trained for approximately 300 million targets. Subsequent evaluation of every frozen model on an independent 8M-target test set finds lower cross-entropy for separate reads than for a matched merged-read control in all nine host--seed pairs, with mean improvements of 0.0129--0.0149 nats. Four full output projections improve further, with explicit capacity and measured-cost trade-offs. Main-stream prediction helps a joint FFN but hurts its independent-FFN counterpart. Interventions on 27 trained models reveal dependence on the learned read and output differences even after local RMS matching. A separate 12-model study of signed FFN writes connects destination and depth to gain sensitivity: broad amplitude changes raise loss, while local directional signs vary across seeds. These findings support role-biased persistent streams as a useful design framework, with their benefits shaped by how information is written, combined, and ultimately read for prediction.
+\end{abstract}
+\input{sections/01-introduction.tex}
+\input{sections/02-method.tex}
+\input{sections/03-protocol.tex}
+\input{sections/04-results.tex}
+\input{sections/05-interventions.tex}
+\input{sections/06-sd1.tex}
+\input{sections/07-cost.tex}
+\input{sections/08-discussion.tex}
+\input{sections/10-availability.tex}
+\label{maintext:end}
+\FloatBarrier
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\appendix
+\input{sections/09-appendix.tex}
+\end{document}

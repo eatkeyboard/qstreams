@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "pid": 57412,
+  "checks": 187,
+  "pdf_sha256": "cf92d954cf38394b71ba2382cde4f0b9b9ba13b1752b20d4b5c11716024b4c46",
+  "main_pages": 15,
+  "reference_pages": 1,
+  "appendix_pages": 12,
+  "total_pages": 28,
+  "references": 14,
+  "author": "Jianfeng Chen",
+  "figures": 16,
+  "page_info": [
+    {
+      "page": 1,
+      "characters": 4016,
+      "render_sha256": "b8edc93c0e492723464e5c216341413c6d6254763db0a3d86b9ec0a8dbdd095e"
+    },
+    {
+      "page": 2,
+      "characters": 4266,
+      "render_sha256": "a6b9c63dfe1311d9ba844495bea630fbd00a3b5fb7b764b820736647d3bef129"
+    },
+    {
+      "page": 3,
+      "characters": 3105,
+      "render_sha256": "4335799e6b084ae49de0ca0622ef930e1f807810c8d25cd4253715a21aed5078"
+    },
+    {
+      "page": 4,
+      "characters": 3545,
+      "render_sha256": "55889eb268bf7f7ed4e1d6422075929dbfade01331997a42a6bd89d33b9852cd"
+    },
+    {
+      "page": 5,
+      "characters": 4738,
+      "render_sha256": "7eceaf631bd25541746e5b42c5c68205a4ae1b388502534bd01632750d85d8c9"
+    },
+    {
+      "page": 6,
+      "characters": 4060,
+      "render_sha256": "8d28a7a4b3da474bf005836b023c058e0c14312fb0f4844b3e2fe31d275cfda0"
+    },
+    {
+      "page": 7,
+      "characters": 3804,
+      "render_sha256": "41689b5d57dcc42b3b75ca789837adc32f956fbd25eb27ce75b1f0cef3242c5b"
+    },
+    {
+      "page": 8,
+      "characters": 3466,
+      "render_sha256": "fdc7c2fc88859cda33cdbc6917b1c70cd17b75fac9cfbc549f7c8be232341953"
+    },
+    {
+      "page": 9,
+      "characters": 3776,
+      "render_sha256": "6c96760c0b762f98dbf7b98fbc3ab7e87b290777f9068b7404603e64bf7b0007"
+    },
+    {
+      "page": 10,
+      "characters": 2353,
+      "render_sha256": "90f4821c83f8a7e9d120c06f6d85aee97ccf878c663425d876503a1f97d4db80"
+    },
+    {
+      "page": 11,
+      "characters": 3838,
+      "render_sha256": "a5124ec8277b1e73c9f64ae790b13d44bc52ae643fc0511456df9eec273bc82b"
+    },
+    {
+      "page": 12,
+      "characters": 3197,
+      "render_sha256": "93ec8f16ae5b0fd0707d784c93719cbb21d21fbfc6d4ed4eb5e86a2641b66097"
+    },
+    {
+      "page": 13,
+      "characters": 3610,
+      "render_sha256": "abdc87073b55a922e58465a78ef47b5b38870ffa7be68e75d6c2837592006dfe"
+    },
+    {
+      "page": 14,
+      "characters": 4294,
+      "render_sha256": "fe59f082ac3fb188649c16fc92b0c2fc46a14a75a66148a463d7ea543f407533"
+    },
+    {
+      "page": 15,
+      "characters": 4216,
+      "render_sha256": "6405d4dc12dc60342f0ed7c5983374281ca55c7ff148761ae84a92d488e6f094"
+    },
+    {
+      "page": 16,
+      "characters": 3218,
+      "render_sha256": "3c739ab7e9f1c7dc7f8d890f02a38dae726c5274e17aee39a43be7dc0cdccd88"
+    },
+    {
+      "page": 17,
+      "characters": 5602,
+      "render_sha256": "708bdb0c0b257bb668f41731605d1475629abbc52cd087d891fb1087f7f18a09"
+    },
+    {
+      "page": 18,
+      "characters": 3588,
+      "render_sha256": "32b45266a5bd181bb627d3fd17059f6590d7b9bd6f50296e6c3f73cbf1c25d27"
+    },
+    {
+      "page": 19,
+      "characters": 5350,
+      "render_sha256": "6dec4485d516d391ba0a7ae560a62ea9d21f46dedcae3a0773a068191ed5d028"
+    },
+    {
+      "page": 20,
+      "characters": 970,
+      "render_sha256": "8e6635ee44ac387085908b27ecee66e87044fc4f552708094210b7cb49d823a5"
+    },
+    {
+      "page": 21,
+      "characters": 557,
+      "render_sha256": "b5c8267b84b79644f9aed6036630acda0dc5087cadcb2da50e082b22a1d78932"
+    },
+    {
+      "page": 22,
+      "characters": 2280,
+      "render_sha256": "6434c0f92e66327f65a1614e20b0e9b084e3268e7fbfb8a1722995ec14180191"
+    },
+    {
+      "page": 23,
+      "characters": 881,
+      "render_sha256": "effd79593b87f1bcd42ee95c4440558c785b4b7422b72383b70372ac35774bc7"
+    },
+    {
+      "page": 24,
+      "characters": 795,
+      "render_sha256": "e7f6b1912728030cf6c8c039e980f445e0c64b14cd26557792e4570bd856bafb"
+    },
+    {
+      "page": 25,
+      "characters": 670,
+      "render_sha256": "da4391e206e5269109cf39f006b1a0150f0c644f184b424b3aabc693ee0075ce"
+    },
+    {
+      "page": 26,
+      "characters": 1634,
+      "render_sha256": "5ce14df38db21682000fd687cbd2cb69b46b96a978a7cb3ba42e6013fb8db77b"
+    },
+    {
+      "page": 27,
+      "characters": 2829,
+      "render_sha256": "3e984dbf39815feaf4e9169986672f8ca19abe8c088255dfd59b98fd3830c430"
+    },
+    {
+      "page": 28,
+      "characters": 4569,
+      "render_sha256": "ffc6dc7e326b45b701abb8e5ced07796ca9e13f8641c537faa02f307863d3e8d"
+    }
+  ],
+  "compiler": "Tectonic local preflight; arXiv server preview remains required",
+  "scope": "Structure, resolved labels, page bounds, author, all renders. Visual inspection recorded separately."
+}

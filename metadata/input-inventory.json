@@ -1,0 +1,137 @@
+[
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/closing-162-20261012/report/combined-statistics.json",
+    "sha256": "f03858e73423523171a0ea7dc00d6f66618351d073648cc15fcf9d3072bfcaf9",
+    "bytes": 247113
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/closing-162-20261012/report/delivery-data.json",
+    "sha256": "ce726bbc468bb6fdbaf7571392e52a6a84c3af055cc771bf987a23695f59787e",
+    "bytes": 566730
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/closing-144-20261010/report/delivery-data.json",
+    "sha256": "e8589c13a25f697355d051dac5623c2f5cad67a1540d3d57643e73064ddaf5f5",
+    "bytes": 1100467
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/closing-162-20261012/ACCEPTANCE.json",
+    "sha256": "b8b508bf30755938a5418ac7f131a2b125a42ecd846d2ae4e98df1f371c30bb7",
+    "bytes": 8369
+  },
+  {
+    "path": "inputs/artifacts/qstreams-v2/formal-f1/closing-20261001/evidence/report/statistics.json",
+    "sha256": "e38483a093b03ec3793713057cd6a1245d442df0ef0b7b7082d4fe808088fb10",
+    "bytes": 88643
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/expansion-126-20261004/references/manifest.json",
+    "sha256": "536784a0d6576049585747a07d4c615b79f40ca54b470fabd11519175fa4389b",
+    "bytes": 2028
+  },
+  {
+    "path": "inputs/repository/protocol/qstreams-v2-32.json",
+    "sha256": "8644a3a5020e75b7f0efb5e811ce4b86219e355708ebeacdb6fa2ee06811ee97",
+    "bytes": 16323
+  },
+  {
+    "path": "inputs/repository/protocol/qstreams-attn-transfer-r2.json",
+    "sha256": "3794212c0ccad058b98724827242599da921ef4f0e9a8d14fae2d4c491e5f67b",
+    "bytes": 38337
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/paper-v1-20261012/FREEZE.json",
+    "sha256": "f3dd9d92383bad53a9de5e306592a71741406c50bf906b15b4fde7bb2ca5f844",
+    "bytes": 2501
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/paper-v1-20261012/generated/paper-data.json",
+    "sha256": "cc7ecb3d65e49c590884b7107f810310a38342820b22a4f3e751018dc9cca594",
+    "bytes": 122247
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/mechanism-v1-execution-20261012/closing-20261012/ACCEPTANCE.json",
+    "sha256": "679088d821606abaab64c5b4ff103ce98b5a474607f1d466f17ee53abf38b1fc",
+    "bytes": 5060
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/mechanism-v1-execution-20261012/closing-20261012/analysis/independent-review.json",
+    "sha256": "d233642bf5f964a9a3c5da6cc87a6b669d6ce7aff5d8f1b9167fb355468a45c6",
+    "bytes": 533
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/mechanism-v1-execution-20261012/closing-20261012/analysis/analysis.json",
+    "sha256": "5bf85fda6d6333bf6ad887eb675dbb0dfcc3034ff768a15ce82b419594d7cfdf",
+    "bytes": 210958
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/mechanism-v1-execution-20261012/closing-20261012/analysis/geometry.json",
+    "sha256": "375c96f5877a1a377faeff21592d2edae46ae67db5d1c2ed98046d7b3ee4ae87",
+    "bytes": 43329706
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/mechanism-v1-execution-20261012/closing-20261012/report-independent-review.json",
+    "sha256": "774d7ba8546905f35db4df3f7060f14677ef939d8f70fd7d4b1efb6d37c4fbea",
+    "bytes": 447
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/mechanism-v1-execution-20261012/closing-20261012/terminal-independent-review.json",
+    "sha256": "1058d179114fb223e9b1d42244b1505793b8838b25d697f0157cf7683dbc0280",
+    "bytes": 664
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/paper-v2-20261013/FREEZE.json",
+    "sha256": "56836ea43c0959cf48f9d3e7b0c668f62aa0cd02c6fd7a71098e632b115082ad",
+    "bytes": 8901
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/paper-v2-20261013/generated/paper-data.json",
+    "sha256": "fd4c2a006d486714cabc2e27542dda1470e375aa3f6857a0ecd230935aaf02bb",
+    "bytes": 721143
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/expansion-126-20261004/references/manifest.json",
+    "sha256": "536784a0d6576049585747a07d4c615b79f40ca54b470fabd11519175fa4389b",
+    "bytes": 2028
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/test-t1-execution-20261013/closing-20261014/ACCEPTANCE.json",
+    "sha256": "23d04ef2a10905fb35953871f05ca4819ce7adae5c318ac61fade5fb8085f815",
+    "bytes": 3333
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/test-t1-execution-20261013/closing-20261014/terminal-independent-review.json",
+    "sha256": "b4c33ce0e3def8dc7a075e5306efaaa39a80f6297dda22d861081ba0ec190100",
+    "bytes": 1169
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/test-t1-execution-20261013/closing-20261014/report-independent-review.json",
+    "sha256": "2a5257ea4ac788984a513ca8b463e0c3a493f0f448b9f1251d1db395c9c520ac",
+    "bytes": 1269
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/test-t1-execution-20261013/closing-20261014/report/analysis.json",
+    "sha256": "936670570a5daa40fab63f8971f72f0bedc1334815ddbfc333c112413e4fea81",
+    "bytes": 482063
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/signed-ffn-sd1-lf1-execution-20261013/closing-20261013/ACCEPTANCE.json",
+    "sha256": "ef39a640c3325ca1718ac62ce6b22af4a5a351a58cf08bb71f9df984fdd30b65",
+    "bytes": 6114
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/signed-ffn-sd1-lf1-execution-20261013/closing-20261013/terminal-independent-review.json",
+    "sha256": "aeca4889e836562c113be010fdd528c34cffc274537da8472a3456eebc4ca544",
+    "bytes": 712
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/signed-ffn-sd1-lf1-execution-20261013/closing-20261013/analysis/independent-review.json",
+    "sha256": "62a1918bf914f08c32ff35687d1854073493e15468909672af1f2e36fccf2f83",
+    "bytes": 463
+  },
+  {
+    "path": "inputs/artifacts/qstreams-attn-transfer/signed-ffn-sd1-lf1-execution-20261013/closing-20261013/analysis/analysis.json",
+    "sha256": "17ade98e2754bb62f5c067c95cff22eb3961b70d054719093322ca2846795fe8",
+    "bytes": 7819081
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "scope": "hashes and source coordinates only; no corpus text or token shards",
+  "files": [
+    {
+      "id": "all-pre-F1-history",
+      "path": "data-indexes/excluded.sqlite",
+      "sha256": "32d702bc4da02a8e4e9949cd57529e00990c626f22808168865be380d1561cf9",
+      "bytes": 203943936,
+      "rows": 2675515,
+      "table": "excluded",
+      "schema": "CREATE TABLE excluded (hash TEXT PRIMARY KEY) WITHOUT ROWID"
+    },
+    {
+      "id": "F1-new-holdout",
+      "path": "data-indexes/new-holdout/documents.sqlite",
+      "sha256": "05f184968ef76f5712732e83838d11ce93efa103ea860e4d500e7fc7d6383d4b",
+      "bytes": 2093056,
+      "rows": 7776,
+      "table": "docs",
+      "schema": "CREATE TABLE docs(hash TEXT PRIMARY KEY,source TEXT,row_id INTEGER,raw_hash TEXT,encoded INTEGER,kept INTEGER)"
+    }
+  ]
+}

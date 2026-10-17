@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "pid": 2560,
+  "checks": 1807,
+  "scientific_source_files": 257,
+  "model_identities": 162,
+  "figure_pixel_matches": 16,
+  "index_rows": 2683291,
+  "text_files_scanned": 796,
+  "credential_patterns_found": [],
+  "base_frozen_files": 145,
+  "scope": "Export/source identities, all model identity contracts, exact figure pixels/table bytes, hash-only indexes and distribution scan. No GPU or trained-weight read."
+}

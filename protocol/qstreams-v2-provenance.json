@@ -1,0 +1,36 @@
+{
+  "copied_sources": {
+    "src/qstreams/artifacts.py": "b653ece9e87e20acd2d61d041cb3d8ba984f96e8423af9d0344342baaef0f649",
+    "src/qstreams/types.py": "bb5d9a54b0e3f3dd27ae7ada5e02dde531e355116fc6322c3bfce585b38f6a9b",
+    "src/qstreams/data.py": "b818629b7c9ac92ace73afef3be20ee1bb4519a06988bfc66c9bb5276e48446b",
+    "src/qstreams/controllers.py": "83be174eeb710dd5257dedeccca7ec6fb1b4de612429c6f8dd35be5a21337c39",
+    "src/qstreams/model.py": "3c79dba3989b4a443a52593ca601c3873c9b1ece5c2a8eb96d4d8100594d3505",
+    "src/qstreams/training.py": "7c32204820dd9d4030b32217380bcf602cfd462332408f6702e81a933a6d217c",
+    "src/qstreams/numerical_helpers.py": "20cbe8f04f19b5ac5ab776f1bdebd1a1c038216e04ebd36b07f7ad60188f9075",
+    "src/qstreams/diagnostics.py": "3a3b2553c068adfcd48cb01a027eb08325d2fb0cdf854cad1323fdde102c5bec",
+    "src/qstreams_s7/full_numerical.py": "d4e8eb0b8a38f099543c70a282fd5ac88721eec173eaa4e5961bfcd8f22dbd99",
+    "src/qstreams_s7/runtime.py": "b973e72091ac1d4362f485106c00905c99c1d343257e3010b7f76df36659a9f5",
+    "src/qstreams_s7/backend.py": "213f9f9e28683cd0fc5d2c6167be9d26093658d8a06c66c3f0d4cc0885f3fa13",
+    "src/qstreams_s2/geometry.py": "0195aba628a7f00363af8dfb9f0882bee1c663bf5cf208a7c69bd0cd792f7909",
+    "tests/qstreams/test_data_training.py": "536dfcdc7ad189e4e9841ad87ebf20df72e057991fab10cab668a71c1cf7a781",
+    "tests/qstreams/test_controllers.py": "8055517c5fc9bd321ae2dc0f033a3863c85fd0153f4d4504e32fc1ea5cf4dc91",
+    "tests/qstreams/conftest.py": "485285ed4d0eef77d47717f689d5b5de2e870fc2a001f83324f78429ff2f4d96",
+    "src/qstreams_s6/model.py": "b704d65e3232fe28395991c4ae1154ed21525ad310744e4baef38f6ceac7712c",
+    "src/qstreams_s7/model.py": "8e1229330ac8a6b03a8138f16e21be1e8241e900025a5151ff995f107c5629a2"
+  },
+  "policy": "Independent copies; no imports from prior scientific packages; all prior source files unchanged.",
+  "upstream_references": {
+    "MUDDFormer": {
+      "revision": "43400701dc77f9f666ea4223b7cfd3c64ad2f485",
+      "path": "jax/MaxText/layers/mudd.py",
+      "mode": "Independent PyTorch translation of fixed deep-narrow normalized Compose"
+    }
+  },
+  "adaptations": [
+    "full independent v2 implementation; no prior scheduler imports",
+    "gated main-FFN broadcast",
+    "merged QKV read before normalization",
+    "S7 opaque materialization boundaries retained independently",
+    "CPU data/training/controller tests copied then extended; no original tests modified"
+  ]
+}
