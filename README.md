@@ -1,7 +1,14 @@
+> **Theory paper and original experiments**
+>
+> For the results on finite-round mixing, contrast transport through depth, co-adaptation and port observability,
+> see [The Fate of Contrast in Multi-Stream Residual Networks](https://doi.org/10.5281/zenodo.24625585).
+> This repository accompanies the original Qstreams experiments. For their code,
+> protocols, and saved results, cite the [v1.0.0 reproducibility archive](https://doi.org/10.5281/zenodo.23441838).
+
 # Qstreams
 
 **Qstreams: Role-Biased Residual Streams for Transformers**  
-Jianfeng Chen · Independent Researcher · gg.eat.keyboard@gmail.com
+Jianfeng Chen · Independent Researcher · 26115901225@wzbc.edu.cn
 
 Qstreams maintains multiple residual streams with explicit Q/K/V read-role biases.
 This repository releases the implementations, fixed protocols and saved measurements
