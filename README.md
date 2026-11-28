@@ -8,7 +8,7 @@
 # Qstreams
 
 **Qstreams: Role-Biased Residual Streams for Transformers**  
-Jianfeng Chen · Independent Researcher · 26115901225@wzbc.edu.cn
+Jianfeng Chen · Wenzhou Business College · 26115901225@wzbc.edu.cn
 
 Qstreams maintains multiple residual streams with explicit Q/K/V read-role biases.
 This repository releases the implementations, fixed protocols and saved measurements
