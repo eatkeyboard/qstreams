@@ -5,6 +5,7 @@
 > This repository accompanies the original Qstreams experiments. For their code,
 > protocols, and saved results, cite the [v1.0.0 reproducibility archive](https://doi.org/10.5281/zenodo.23441838).
 
+
 # Qstreams
 
 **Qstreams: Role-Biased Residual Streams for Transformers**  
@@ -15,7 +16,7 @@ This repository releases the implementations, fixed protocols and saved measurem
 behind the 54-condition / 162-model AT1 study, independent T1 test, separate F1 study,
 27-model read/write interventions, and 12-model signed-FFN diagnostics.
 
-**[Paper](paper/main.pdf) · [Full reproducibility archive](https://doi.org/10.5281/zenodo.23441838) ·
+**[Original Qstreams paper](paper/main.pdf) · [Full reproducibility archive](https://doi.org/10.5281/zenodo.23441838) ·
 [Release downloads](https://github.com/eatkeyboard/qstreams/releases/tag/v1.0.0)**
 
 Original code is Apache-2.0. The manuscript, original figures and derived results are
