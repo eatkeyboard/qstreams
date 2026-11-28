@@ -5,7 +5,6 @@
 > This repository accompanies the original Qstreams experiments. For their code,
 > protocols, and saved results, cite the [v1.0.0 reproducibility archive](https://doi.org/10.5281/zenodo.23441838).
 
-
 # Qstreams
 
 **Qstreams: Role-Biased Residual Streams for Transformers**  
